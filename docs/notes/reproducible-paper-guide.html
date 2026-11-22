@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.9.38">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,13 +12,10 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -71,10 +68,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="reproducible-paper-guide_files/libs/quarto-html/tippy.umd.min.js"></script>
 <script src="reproducible-paper-guide_files/libs/quarto-html/anchor.min.js"></script>
 <link href="reproducible-paper-guide_files/libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="reproducible-paper-guide_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="reproducible-paper-guide_files/libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="reproducible-paper-guide_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="reproducible-paper-guide_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="reproducible-paper-guide_files/libs/bootstrap/bootstrap-917079515d91bccb85b543faf8aa8bb6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="reproducible-paper-guide_files/libs/bootstrap/bootstrap-138a6193a3bd40baf1e627da441a4734.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 
 
 </head>
@@ -88,678 +85,120 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 
-<section id="compiling-your-paper-from-google-docs-and-your-output-files" class="level1">
-<h1>Compiling Your Paper from Google Docs and Your Output Files</h1>
-<p>Your paper pulls every number, table and figure from files in a <code>paper_output</code> folder. You never copy a result in by hand.</p>
-<section id="how-it-works" class="level2">
-<h2 class="anchored" data-anchor-id="how-it-works">How it works</h2>
+<section id="build-your-paper-from-your-google-docs-draft-and-research-outputs" class="level1">
+<h1>Build your paper from your Google Docs draft and research outputs</h1>
+<p>You already have a draft in Google Docs and analysis in your project repo. This guide shows how to connect them so that when your analysis changes, you can rebuild the PDF with the latest numbers, tables, and figures.</p>
+<p>Keep writing and revising your prose in Google Docs, as required by the <a href="../syllabus/syllabus.pdf">course writing policy</a>. The copy in your repo is for building the PDF.</p>
+<p>Use Quarto if you have no preference. The walkthrough uses a <code>paper.qmd</code> file, which holds your prose in Markdown and builds a PDF. If you already prefer writing in LaTeX, use the <a href="#latex-option">LaTeX option</a> with the same result files.</p>
+<section id="try-the-example-first-optional" class="level2">
+<h2 class="anchored" data-anchor-id="try-the-example-first-optional">Try the example first (optional)</h2>
+<p>Use a separate copy of the <a href="https://github.com/jonpcohen/mit-14.33-project-template">project template</a>. Open a terminal in that copy, in the folder containing <code>run_all.sh</code>.</p>
 <ol type="1">
-<li><strong>Your code writes the outputs.</strong> Every statistic, table and figure the paper reports is saved to <code>paper_output</code>. Each time you rerun your code, these files update.</li>
-<li><strong>Your paper reads the outputs.</strong> The paper never contains a result itself. It holds a command that points to a file in <code>paper_output</code>, and each build pulls in the current file.</li>
-<li><strong>You connect the two once.</strong> Go through your draft and replace each hard-coded result with the command for its file.</li>
+<li>Install <a href="https://quarto.org/docs/get-started/">Quarto</a> and <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>. If you need a TeX distribution for Quarto’s PDF build, run <code>quarto install tinytex</code>.</li>
+<li>Run <code>uv sync --locked</code>, then <code>bash run_all.sh</code>. On Windows, run the shell script from Git Bash or WSL. The example generates its own data, so there are no data files to download.</li>
+<li>Open <code>paper/paper.pdf</code> and find the <strong>$5.98</strong> mean posted price. Search for <code>mean-price</code> in <code>paper/paper.qmd</code> and see which file its command reads. Open <code>output/mean-price.txt</code> to check the value.</li>
+<li>In <code>code/analyze.py</code>, change the format for <code>mean-price</code> from <code>.2f</code> to <code>.1f</code>. Predict how the price will print, then run <code>bash run_all.sh</code> again and reopen the PDF. Check your prediction against the output file and the PDF. Restore <code>.2f</code> when you finish.</li>
 </ol>
-<p>After that, rerunning your code and rebuilding the PDF keeps every number, table and figure in sync with your analysis.</p>
-<pre><code>code  →  paper_output/  →  paper.qmd or paper.tex  →  PDF</code></pre>
-<p><strong>Quarto or LaTeX?</strong> Your paper is written in one of two formats, and you build it with the matching tool. Both produce the same kind of PDF, so pick whichever you are comfortable with — you only use one.</p>
+<details>
+<summary>
+Check your prediction
+</summary>
+<p>The output file should say <code>6.0</code>, and the rebuilt PDF should say <strong>$6.0</strong>. The calculation and paper source are the same. The code saved the result with one decimal place, and the paper read that file again.</p>
+</details>
+</section>
+<section id="link-your-first-result-in-your-existing-project" class="level2">
+<h2 class="anchored" data-anchor-id="link-your-first-result-in-your-existing-project">Link your first result in your existing project</h2>
+<p>Install <a href="https://quarto.org/docs/get-started/">Quarto</a> if you skipped the example. If you need a TeX distribution for PDF output, run <code>quarto install tinytex</code>. Keep using the analysis software and environment already set up for your project.</p>
+<section id="put-a-copy-of-your-draft-in-paper" class="level3">
+<h3 class="anchored" data-anchor-id="put-a-copy-of-your-draft-in-paper">1. Put a copy of your draft in <code>paper/</code></h3>
+<p>In Google Docs, choose <strong>File → Download → Plain text (.txt)</strong>. If you need a starter, copy only the template’s <code>paper/paper.qmd</code> into your existing project’s <code>paper/</code> directory. If you already have a Quarto paper, add the <a href="#result-commands-for-an-existing-paper">result commands</a> to it.</p>
+<p>Set your title and author, then replace the sample text below the closing <code>---</code> with your own draft. Keep a blank line between paragraphs and start section headings with <code>#</code>. If your bibliography is ready, put it in <code>paper/references.bib</code>. Otherwise, remove the <code>bibliography:</code> line until you are ready to add it.</p>
+</section>
+<section id="connect-a-number-you-already-report" class="level3">
+<h3 class="anchored" data-anchor-id="connect-a-number-you-already-report">2. Connect a number you already report</h3>
+<p>Pick one number in your draft, such as the mean age in your analysis sample. In the code that already computes that number, add an export that writes the formatted value to <code>output/mean-age.txt</code>. If the file contains <code>20.4</code>, this sentence in your paper will print “The mean age is 20.4 years.”</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>The mean age is \stat{mean-age} years.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Run your analysis as usual. Open the result file to check the value, then build the paper from the project root (the folder containing <code>code/</code>, <code>output/</code>, and <code>paper/</code>).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">(</span><span class="bu">cd</span> paper <span class="kw">&amp;&amp;</span> <span class="ex">quarto</span> render paper.qmd<span class="kw">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Open <code>paper/paper.pdf</code> and check the sentence. Once the first link works, repeat for other results. Keep their units and captions in the paper so you can edit them alongside the surrounding text.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>To insert</th>
+<th>Write in the paper</th>
+<th>File in your existing <code>output/</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A number</td>
+<td><code>\stat{mean-age}</code></td>
+<td><code>mean-age.txt</code>, containing only the formatted number</td>
+</tr>
+<tr class="even">
+<td>A figure</td>
+<td><code>\fig{income-hist}{Household income.}</code></td>
+<td><code>income-hist.pdf</code>, with labeled axes</td>
+</tr>
+<tr class="odd">
+<td>A table</td>
+<td><code>\tbl{regression}{Regression estimates.}</code></td>
+<td><code>regression.tex</code>, containing a LaTeX <code>tabular</code> without a caption</td>
+</tr>
+<tr class="even">
+<td>A figure or table number</td>
+<td><code>Figure \ref{fig:income-hist}</code> or <code>Table \ref{tbl:regression}</code></td>
+<td>Uses the label from the command above</td>
+</tr>
+</tbody>
+</table>
+<p>Use matching filenames without extensions inside the braces. Give each figure or table command its own paragraph. For a caption containing a percent sign, write <code>\%</code> inside the braces.</p>
+</section>
+<section id="add-the-paper-build-to-the-way-you-already-run-your-project" class="level3">
+<h3 class="anchored" data-anchor-id="add-the-paper-build-to-the-way-you-already-run-your-project">3. Add the paper build to the way you already run your project</h3>
+<p><strong>If you already have a master script</strong>, add the paper build after the last successful analysis step. The command above assumes the script is at the project root when it reaches the paper step. If an earlier step fails, the script should stop before it builds the paper.</p>
+<p><strong>If you run scripts by hand</strong>, copy <code>run_all.sh</code> from the template into your project root. Replace everything inside <code>run_analysis() { ... }</code> with the commands you already run, in order. For example, if those commands are <code>Rscript code/clean.R</code> and <code>Rscript code/analyze.R</code>, put those two lines in the function. Use your project’s existing software environment. The template’s Python analysis, <code>pyproject.toml</code>, and <code>uv.lock</code> are for the exercise.</p>
+<p>Run <code>bash run_all.sh</code> from your project root. Make sure each successful analysis run overwrites every result the paper reads. If a step fails, fix it and rerun the script before using the PDF.</p>
+</section>
+</section>
+<section id="formatting-and-citations" class="level2">
+<h2 class="anchored" data-anchor-id="formatting-and-citations">Formatting and citations</h2>
 <ul>
-<li><strong>LaTeX</strong> is a typesetting system long used for technical and economics writing. You write a plain-text <code>.tex</code> file with markup for sections, math, figures and citations, then compile it to a PDF. It gives fine control, but the syntax is heavier.</li>
-<li><strong>Quarto</strong> is a newer publishing tool built on Markdown. You write a <code>.qmd</code> file in a lighter, more readable syntax, and Quarto turns it into a PDF (using LaTeX behind the scenes, which is why both routes need a LaTeX installation). It is easier to write, but it is an extra program to install.</li>
+<li>Use <code># Heading</code> and <code>## Subheading</code> in Quarto. The starter numbers sections, so remove numbers you typed into headings in Google Docs.</li>
+<li>Check equations and footnotes against the Google Doc. Restore inline math with <code>$\beta_1$</code>, display math with <code>$$</code> blocks, and footnotes with <code>text.^[Footnote text.]</code>.</li>
+<li>If you use a reference manager, export your sources as BibTeX to <code>paper/references.bib</code>. Replace the citations in the text with their matching keys, such as <code>[@stigler1961economics]</code> for a parenthetical citation or <code>@stigler1961economics</code> for a citation in the sentence. Quarto builds the bibliography from the cited entries. End the paper with <code># References</code> to give it a heading.</li>
+<li>In ordinary Quarto prose, write <code>%</code> and <code>&amp;</code> normally. Use <code>\$5</code> for money. Captions inside <code>\fig</code> and <code>\tbl</code> use LaTeX syntax, so use <code>\%</code>, <code>\&amp;</code>, and <code>\_</code> there. For italics in those captions, use <code>\emph{word}</code>.</li>
 </ul>
+<p>If you use a coding agent for the conversion, ask it to apply formatting and link results while preserving your wording. Check each link against the analysis output and compare the PDF with your draft.</p>
 </section>
-<section id="step-0-install-the-dependencies" class="level2">
-<h2 class="anchored" data-anchor-id="step-0-install-the-dependencies">Step 0: Install the dependencies</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>You need</th>
-<th>For</th>
-<th>How to install</th>
-<th>Check it works</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>The full TeX Live (<code>scheme-full</code>)</td>
-<td>Building the PDF, for both <code>paper.tex</code> and <code>paper.qmd</code></td>
-<td>Mac: install <a href="https://tug.org/mactex/">MacTeX</a>, which is the full TeX Live. Windows and Linux: run the <a href="https://tug.org/texlive/">TeX Live installer</a> and choose the full scheme (on Ubuntu or Debian, <code>sudo apt install texlive-full</code> also works)</td>
-<td><code>pdflatex --version</code> and <code>latexmk --version</code></td>
-</tr>
-<tr class="even">
-<td><a href="https://quarto.org/docs/get-started/">Quarto</a></td>
-<td><code>paper.qmd</code> only</td>
-<td>Download and run the installer for your system</td>
-<td><code>quarto --version</code></td>
-</tr>
-</tbody>
-</table>
-<p>The full TeX Live includes every LaTeX package the templates use, so there is nothing else to install.</p>
+<section id="result-commands-for-an-existing-paper" class="level2">
+<h2 class="anchored" data-anchor-id="result-commands-for-an-existing-paper">Result commands for an existing paper</h2>
+<p>If you use the supplied starter, these commands are already defined. For your own Quarto file, add the following to the YAML header. If you already have an <code>include-in-header</code> section, add the lines under its existing header setup.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">include-in-header</span><span class="kw">:</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">  text</span><span class="kw">: </span><span class="ch">|</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    \usepackage{graphicx,booktabs,amsmath}</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    \makeatletter\def\input@path{{../output/}}\makeatother</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    \graphicspath{{../output/}}</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    \newcommand{\stat}[1]{\input{#1.txt}\unskip}</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    \newcommand{\fig}[2]{\begin{figure}[htbp]\centering</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>      \includegraphics[width=0.8\textwidth]{#1.pdf}\caption{#2}\label{fig:#1}\end{figure}}</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    \newcommand{\tbl}[2]{\begin{table}[htbp]\centering</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>      \caption{#2}\label{tbl:#1}\input{#1.tex}\end{table}}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>These paths assume the paper is built from <code>paper/</code>. If a result is missing, check the filename in <code>output/</code> and check that the analysis wrote it before building. If a reference prints as <code>??</code>, check the label, including the <code>fig:</code> or <code>tbl:</code> prefix.</p>
 </section>
-<section id="step-1-create-paper_output" class="level2">
-<h2 class="anchored" data-anchor-id="step-1-create-paper_output">Step 1: Create paper_output</h2>
-<p>Create a <code>paper_output</code> folder in your project root. Save every result your paper reports into it:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Result</th>
-<th>File</th>
-<th>Contains</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Statistic</td>
-<td><code>name.txt</code></td>
-<td>Only the number, as it should print: <code>20.4</code>, <code>1,204</code></td>
-</tr>
-<tr class="even">
-<td>Table</td>
-<td><code>name.tex</code></td>
-<td>Only the table, from <code>\begin{tabular}</code> to <code>\end{tabular}</code></td>
-</tr>
-<tr class="odd">
-<td>Figure</td>
-<td><code>name.pdf</code></td>
-<td>Only the figure, with no title</td>
-</tr>
-</tbody>
-</table>
-<p>Names use lowercase letters, digits and hyphens: <code>mean-age</code>, <code>income-hist</code>.</p>
-<section id="modify-your-codebase" class="level3">
-<h3 class="anchored" data-anchor-id="modify-your-codebase">Modify your codebase</h3>
-<p>You will need to modify your codebase so that it writes each result to <code>paper_output</code> in the format above and under the name your paper will use. Your paper finds a file only by its exact name, so <code>\stat{mean-age}</code> works only if your code saves <code>paper_output/mean-age.txt</code>. Change only how results are saved, not how they are computed.</p>
-</section>
-<section id="instructions-for-your-coding-agent" class="level3">
-<h3 class="anchored" data-anchor-id="instructions-for-your-coding-agent">Instructions for your coding agent</h3>
-<p>When you modify your code to produce these outputs, each file must be in exactly the right form for your paper to read it. If you use a coding agent, add the instructions below to the agent instruction file in your project root, so the agent follows them every time. Most agents read <code>AGENTS.md</code>; Claude Code reads <code>CLAUDE.md</code>.</p>
-<p><strong>Paste the block at the end of that file.</strong> Do not replace the file: it holds instructions your project depends on.</p>
-<p>Then ask for each output in plain words, for example: “Save the mean age after cleaning as the paper output <code>mean-age</code>.”</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Paper outputs</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>The paper reads results from the paper_output folder in the project root.</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>When asked to save a result as a paper output, find where the code computes</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>it and add code that writes it to paper_output, following these rules.</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="fu">## Names</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Use the name given, as the file name: lowercase letters, digits and</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  hyphens only (mean-age, income-hist).</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Statistics end in .txt, tables in .tex, figures in .pdf.</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## Statistics (name.txt)</span></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Only the number, formatted exactly as it should print (20.4, 1,204).</span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>No %, units, words, labels, quotes or extra lines.</span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="fu">## Tables (name.tex)</span></span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Only a LaTeX tabular: start with \begin{tabular}, end with \end{tabular}.</span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>No table environment, \caption, \label or \centering.</span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Use booktabs rules (\toprule, \midrule, \bottomrule).</span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Escape _ % &amp; $ # ~ ^ in all cell and header text.</span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="fu">## Figures (name.pdf)</span></span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>A vector PDF, about 6.5 x 4 inches.</span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>No title or caption in the image. Label the axes.</span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="fu">## Always</span></span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Create paper_output if it does not exist.</span>
-<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Change only how results are saved, never how they are computed.</span>
-<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Run the code and confirm the file was written in the right form.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-</section>
-<section id="step-2-paste-your-draft-into-a-template" class="level2">
-<h2 class="anchored" data-anchor-id="step-2-paste-your-draft-into-a-template">Step 2: Paste your draft into a template</h2>
-<ol type="1">
-<li>In Google Docs, choose <strong>File → Download → Plain text (.txt)</strong>.</li>
-<li>In your project root, create <code>paper.qmd</code> or <code>paper.tex</code> from a template below, and add your title and name. In <code>paper.qmd</code>, type the title normally, with no backslashes. In <code>paper.tex</code>, escape the title as in Step 3.</li>
-<li>Replace <code>PASTE YOUR TEXT HERE</code> with your text.</li>
-</ol>
-<p>Use these templates rather than your own. They define the <code>\stat</code>, <code>\fig</code> and <code>\tbl</code> commands, load the packages those commands need, and tell the paper to look in <code>paper_output</code>. Without them, the commands in Step 4 will not work.</p>
-<p>If you must use your own template, copy this whole block into its preamble, before <code>\begin{document}</code>. Keep the <code>\usepackage</code> lines even if your template already loads those packages: figures need <code>graphicx</code>, tables need <code>booktabs</code>, and math needs <code>amsmath</code>. In a <code>.qmd</code> file, put the block under <code>include-in-header:</code>, as in the Quarto template.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode latex code-with-copy"><code class="sourceCode latex"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">% --- Reproducible paper setup: copy this whole block into your preamble ---</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">\usepackage</span>{<span class="ex">graphicx</span>}   <span class="co">% needed by \fig</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="bu">\usepackage</span>{<span class="ex">booktabs</span>}   <span class="co">% needed by the tables in paper_output</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="bu">\usepackage</span>{<span class="ex">amsmath</span>}    <span class="co">% needed for math such as \text{} and \eqref{}</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co">% Find every file by name in the paper_output folder</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="fu">\makeatletter\def\input@path</span>{{paper_output/}}<span class="fu">\makeatother</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">\graphicspath</span>{{paper_output/}}</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co">% \stat{name}: the number in name.txt</span></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="fu">\newcommand</span>{<span class="ex">\stat</span>}[1]{<span class="fu">\input</span>{#1.txt}<span class="fu">\unskip</span>}</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co">% \fig{name}{caption}: name.pdf as a numbered figure</span></span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="fu">\newcommand</span>{<span class="ex">\fig</span>}[2]{<span class="kw">\begin</span>{<span class="ex">figure</span>}[htbp]<span class="fu">\centering</span></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="bu">\includegraphics</span>[width=0.8<span class="fu">\textwidth</span>]{<span class="ex">#1.pdf</span>}<span class="fu">\caption</span>{#2}<span class="kw">\label</span>{<span class="ex">fig:#1</span>}<span class="kw">\end</span>{<span class="ex">figure</span>}}</span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co">% \tbl{name}{caption}: name.tex as a numbered table</span></span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="fu">\newcommand</span>{<span class="ex">\tbl</span>}[2]{<span class="kw">\begin</span>{<span class="ex">table</span>}[htbp]<span class="fu">\centering</span></span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">\caption</span>{#2}<span class="kw">\label</span>{<span class="ex">tbl:#1</span>}<span class="fu">\input</span>{#1.tex}<span class="kw">\end</span>{<span class="ex">table</span>}}</span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co">% --- end of setup ---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>paper.qmd</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Your Title"</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> "Your Name"</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span><span class="co"> pdf</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="an">bibliography:</span><span class="co"> references.bib</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="an">include-in-header:</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co">  text: |</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="co">    \usepackage{booktabs}</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="co">    % Find every file by name in the paper_output folder</span></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co">    \makeatletter\def\input@path{{paper_output/}}\makeatother</span></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="co">    \graphicspath{{paper_output/}}</span></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="co">    % \stat{name}: the number in name.txt</span></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="co">    \newcommand{\stat}[1]{\input{#1.txt}\unskip}</span></span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="co">    % \fig{name}{caption}: name.pdf as a numbered figure</span></span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="co">    \newcommand{\fig}[2]{\begin{figure}[htbp]\centering</span></span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="co">      \includegraphics[width=0.8\textwidth]{#1.pdf}\caption{#2}\label{fig:#1}\end{figure}}</span></span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="co">    % \tbl{name}{caption}: name.tex as a numbered table</span></span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="co">    \newcommand{\tbl}[2]{\begin{table}[htbp]\centering</span></span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="co">      \caption{#2}\label{tbl:#1}\input{#1.tex}\end{table}}</span></span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>PASTE YOUR TEXT HERE</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>paper.tex</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode latex code-with-copy"><code class="sourceCode latex"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">\documentclass</span>[11pt]{<span class="ex">article</span>}</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">\usepackage</span>[margin=1in]{<span class="ex">geometry</span>}</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">\usepackage</span>[round]{<span class="ex">natbib</span>}   <span class="co">% author-year citations, in (round) parentheses</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="bu">\usepackage</span>{<span class="ex">graphicx, booktabs, amsmath, hyperref</span>}</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co">% Find every file by name in the paper_output folder</span></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="fu">\makeatletter\def\input@path</span>{{paper_output/}}<span class="fu">\makeatother</span></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="fu">\graphicspath</span>{{paper_output/}}</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co">% \stat{name}: the number in name.txt</span></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="fu">\newcommand</span>{<span class="ex">\stat</span>}[1]{<span class="fu">\input</span>{#1.txt}<span class="fu">\unskip</span>}</span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="co">% \fig{name}{caption}: name.pdf as a numbered figure</span></span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="fu">\newcommand</span>{<span class="ex">\fig</span>}[2]{<span class="kw">\begin</span>{<span class="ex">figure</span>}[htbp]<span class="fu">\centering</span></span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  <span class="bu">\includegraphics</span>[width=0.8<span class="fu">\textwidth</span>]{<span class="ex">#1.pdf</span>}<span class="fu">\caption</span>{#2}<span class="kw">\label</span>{<span class="ex">fig:#1</span>}<span class="kw">\end</span>{<span class="ex">figure</span>}}</span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="co">% \tbl{name}{caption}: name.tex as a numbered table</span></span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="fu">\newcommand</span>{<span class="ex">\tbl</span>}[2]{<span class="kw">\begin</span>{<span class="ex">table</span>}[htbp]<span class="fu">\centering</span></span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">\caption</span>{#2}<span class="kw">\label</span>{<span class="ex">tbl:#1</span>}<span class="fu">\input</span>{#1.tex}<span class="kw">\end</span>{<span class="ex">table</span>}}</span>
-<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="fu">\title</span>{Your Title}</span>
-<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a><span class="fu">\author</span>{Your Name}</span>
-<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a><span class="kw">\begin</span>{<span class="ex">document</span>}</span>
-<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a><span class="fu">\maketitle</span></span>
-<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>PASTE YOUR TEXT HERE</span>
-<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a><span class="bu">\bibliographystyle</span>{<span class="ex">plainnat</span>}   <span class="co">% author-year citation style</span></span>
-<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a><span class="bu">\bibliography</span>{<span class="ex">references</span>}      <span class="co">% reads references.bib</span></span>
-<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">document</span>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<section id="add-your-bibliography" class="level3">
-<h3 class="anchored" data-anchor-id="add-your-bibliography">Add your bibliography</h3>
-<p>If your paper cites sources, export your references as BibTeX from your reference manager (Zotero, Mendeley, EndNote, Paperpile, …) and save the file as <code>references.bib</code> in your project root, next to your paper file. The templates above already look for it — Quarto through the <code>bibliography:</code> line, LaTeX through <code>\bibliography{references}</code>.</p>
-<p>The reference list is built automatically from the works you cite in your text (covered next), and appears at the end of the paper. In LaTeX the section is titled “References” for you; in Quarto, end your text with a <code># References</code> heading if you want it titled.</p>
-<ul>
-<li><strong>Name the file <code>references.bib</code>,</strong> or change the name in the template (the <code>bibliography:</code> line for Quarto, <code>\bibliography{...}</code> for LaTeX).</li>
-<li><strong>No bibliography?</strong> Delete these lines from your template, or the build will look for a <code>references.bib</code> that isn’t there.</li>
-<li><strong>Check it is wired</strong> before you have added any citations by listing every entry once: add <code>\nocite{*}</code> just before <code>\bibliography</code> (LaTeX), or <code>nocite: '@*'</code> under the header (Quarto). Remove it after you start citing real works.</li>
-</ul>
-</section>
-</section>
-<section id="step-3-format-your-text" class="level2">
-<h2 class="anchored" data-anchor-id="step-3-format-your-text">Step 3: Format your text</h2>
-<p>The plain-text download keeps your words but drops all of Google Docs’ formatting. You put back what your paper needs, in the syntax of your file type:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Lost in the download</th>
-<th>What happens</th>
-<th>Restore it</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Paragraph breaks</td>
-<td>Paragraphs sit on consecutive lines and run together</td>
-<td>An empty line between paragraphs (below)</td>
-</tr>
-<tr class="even">
-<td>Headings</td>
-<td>Heading styles become ordinary lines of text</td>
-<td>Heading syntax (Quarto or LaTeX section)</td>
-</tr>
-<tr class="odd">
-<td>Italics, bold</td>
-<td>The emphasis disappears</td>
-<td>Emphasis syntax (Quarto or LaTeX section)</td>
-</tr>
-<tr class="even">
-<td>Footnotes</td>
-<td>They no longer sit where you placed them</td>
-<td>Footnote syntax (Quarto or LaTeX section)</td>
-</tr>
-<tr class="odd">
-<td>Equations</td>
-<td>Equation-editor content does not come through usably</td>
-<td>Retype in LaTeX math (below)</td>
-</tr>
-</tbody>
-</table>
-<p>Your file type also treats a few ordinary characters as commands, so those need escaping (below).</p>
-<section id="in-both-file-types" class="level3">
-<h3 class="anchored" data-anchor-id="in-both-file-types">In both file types</h3>
-<ul>
-<li><p><strong>Leave an empty line between paragraphs.</strong> Both formats run consecutive lines together into one paragraph.</p></li>
-<li><p><strong>Escape special characters in your text</strong> (not in math; see below):</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Character</th>
-<th>Write</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>%</code> <code>&amp;</code> <code>$</code> <code>#</code> <code>_</code></td>
-<td><code>\%</code> <code>\&amp;</code> <code>\$</code> <code>\#</code> <code>\_</code></td>
-</tr>
-<tr class="even">
-<td><code>~</code> <code>^</code></td>
-<td><code>\textasciitilde{}</code> <code>\textasciicircum{}</code></td>
-</tr>
-</tbody>
-</table>
-<p>Left as they are, they can stop the build or silently delete text.</p></li>
-<li><p><strong>Write math in LaTeX math.</strong> Equations from Google Docs do not survive the plain-text download, so retype each one. Symbols such as <code>≥</code> or <code>α</code> also go in math: <code>$\geq$</code>, <code>$\alpha$</code>. Inside math, do not escape: <code>$\beta_1$</code> and <code>$x^2$</code> use <code>_</code> and <code>^</code> as normal, and a <code>$</code> that opens or closes math stays a plain <code>$</code>. Escape only a dollar sign that means money: <code>\$5</code>.</p></li>
-<li><p><strong>Delete any numbers you typed into headings,</strong> such as “1. Background”. Both formats number headings for you, and in Quarto a typed number turns the heading into a list item.</p></li>
-</ul>
-</section>
-<section id="quarto-paper.qmd" class="level3">
-<h3 class="anchored" data-anchor-id="quarto-paper.qmd">Quarto (<code>paper.qmd</code>)</h3>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>To write</th>
-<th>Use</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Section</td>
-<td><code># Introduction</code></td>
-</tr>
-<tr class="even">
-<td>Subsection</td>
-<td><code>## Background</code></td>
-</tr>
-<tr class="odd">
-<td>Sub-subsection</td>
-<td><code>### Data</code></td>
-</tr>
-<tr class="even">
-<td>Italics, bold</td>
-<td><code>*word*</code>, <code>**word**</code></td>
-</tr>
-<tr class="odd">
-<td>Footnote</td>
-<td><code>text.^[The footnote.]</code></td>
-</tr>
-<tr class="even">
-<td>Inline math</td>
-<td><code>$\beta_1 = 0.4$</code></td>
-</tr>
-<tr class="odd">
-<td>Display math</td>
-<td><code>$$</code> on its own line, the equation, then <code>$$</code> on its own line</td>
-</tr>
-<tr class="even">
-<td>Numbered equation</td>
-<td>Add <code>{#eq-name}</code> after the closing <code>$$</code></td>
-</tr>
-<tr class="odd">
-<td>Equation number in text</td>
-<td><code>@eq-name</code> (prints “Equation 1”, so do not type “Equation” before it)</td>
-</tr>
-</tbody>
-</table>
-<p>Put each heading on its own line, with an empty line above and below. To number your headings (1, 1.1, …), add <code>number-sections: true</code> on its own line below <code>format: pdf</code> in the header.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">## Model</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>We estimate the model in @eq-model.</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>\text{GPA}_i = \beta_0 + \beta_1 \, \text{hours}_i + \varepsilon_i</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>$$ {#eq-model}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="latex-paper.tex" class="level3">
-<h3 class="anchored" data-anchor-id="latex-paper.tex">LaTeX (<code>paper.tex</code>)</h3>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>To write</th>
-<th>Use</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Section</td>
-<td><code>\section{Introduction}</code></td>
-</tr>
-<tr class="even">
-<td>Subsection</td>
-<td><code>\subsection{Background}</code></td>
-</tr>
-<tr class="odd">
-<td>Sub-subsection</td>
-<td><code>\subsubsection{Data}</code></td>
-</tr>
-<tr class="even">
-<td>Unnumbered heading</td>
-<td><code>\section*{Acknowledgments}</code></td>
-</tr>
-<tr class="odd">
-<td>Italics, bold</td>
-<td><code>\emph{word}</code>, <code>\textbf{word}</code></td>
-</tr>
-<tr class="even">
-<td>Footnote</td>
-<td><code>text.\footnote{The footnote.}</code></td>
-</tr>
-<tr class="odd">
-<td>Inline math</td>
-<td><code>$\beta_1 = 0.4$</code></td>
-</tr>
-<tr class="even">
-<td>Display math</td>
-<td><code>\[</code> on its own line, the equation, then <code>\]</code> on its own line</td>
-</tr>
-<tr class="odd">
-<td>Numbered equation</td>
-<td><code>\begin{equation}</code>, the equation, <code>\label{eq:name}</code>, <code>\end{equation}</code></td>
-</tr>
-<tr class="even">
-<td>Equation number in text</td>
-<td><code>Equation \eqref{eq:name}</code> (prints “Equation (1)”)</td>
-</tr>
-</tbody>
-</table>
-<p>Headings are numbered automatically. Escape special characters inside headings too: <code>\section{Results for 18\% of users}</code>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode latex code-with-copy"><code class="sourceCode latex"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">\subsection</span>{Model}</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>We estimate the model in Equation <span class="kw">\eqref</span>{<span class="ex">eq:model</span>}.</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="kw">\begin</span>{<span class="ex">equation</span>}</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="sc">\text</span>{GPA}<span class="ss">_i = </span><span class="sc">\beta</span><span class="ss">_0 + </span><span class="sc">\beta</span><span class="ss">_1 </span><span class="sc">\,</span><span class="ss"> </span><span class="sc">\text</span>{hours}<span class="ss">_i + </span><span class="sc">\varepsilon</span><span class="ss">_i</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="sc">\label</span><span class="ss">{eq:model}</span></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">equation</span>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="cite-your-sources" class="level3">
-<h3 class="anchored" data-anchor-id="cite-your-sources">Cite your sources</h3>
-<p>Cite a work by its <strong>key</strong> in <code>references.bib</code> — the label at the start of the entry, such as <code>stigler1961economics</code>. The key must match exactly, just like the name in <code>\stat{name}</code>. The reference list then builds itself from whatever you cite.</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>To cite</th>
-<th>Quarto (<code>paper.qmd</code>)</th>
-<th>LaTeX (<code>paper.tex</code>)</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>In parentheses — (Author, Year)</td>
-<td><code>[@key]</code></td>
-<td><code>\citep{key}</code></td>
-</tr>
-<tr class="even">
-<td>In the sentence — Author (Year)</td>
-<td><code>@key</code></td>
-<td><code>\citet{key}</code></td>
-</tr>
-<tr class="odd">
-<td>Several at once</td>
-<td><code>[@key1; @key2]</code></td>
-<td><code>\citep{key1,key2}</code></td>
-</tr>
-<tr class="even">
-<td>With a page or note</td>
-<td><code>[@key, p. 5]</code></td>
-<td><code>\citep[p.~5]{key}</code></td>
-</tr>
-</tbody>
-</table>
-<p>For example:</p>
-<ul>
-<li>Quarto: <code>Search was formalized by @stigler1961economics, and dispersion persists [@varian1980model].</code></li>
-<li>LaTeX: <code>Search was formalized by \citet{stigler1961economics}, and dispersion persists \citep{varian1980model}.</code></li>
-</ul>
-<p>Both print the citation in your text and add the work to the reference list at the end — you never type the reference list yourself.</p>
-</section>
-</section>
-<section id="step-4-add-the-commands-and-build" class="level2">
-<h2 class="anchored" data-anchor-id="step-4-add-the-commands-and-build">Step 4: Add the commands and build</h2>
-<p>Replace each result in your text with its command. The first set of braces holds <strong>name</strong>: the file’s name in <code>paper_output</code>, without the extension. It must match the file name exactly.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Result</th>
-<th>Command</th>
-<th>File it reads</th>
-<th>Example</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Statistic</td>
-<td><code>\stat{name}</code></td>
-<td><code>paper_output/name.txt</code></td>
-<td><code>\stat{mean-age}</code> reads <code>mean-age.txt</code></td>
-</tr>
-<tr class="even">
-<td>Figure</td>
-<td><code>\fig{name}{caption}</code></td>
-<td><code>paper_output/name.pdf</code></td>
-<td><code>\fig{income-hist}{Household income.}</code> reads <code>income-hist.pdf</code></td>
-</tr>
-<tr class="odd">
-<td>Table</td>
-<td><code>\tbl{name}{caption}</code></td>
-<td><code>paper_output/name.tex</code></td>
-<td><code>\tbl{regression}{OLS estimates.}</code> reads <code>regression.tex</code></td>
-</tr>
-<tr class="even">
-<td>Figure number</td>
-<td><code>Figure \ref{fig:name}</code></td>
-<td>the <code>\fig</code> with that name</td>
-<td><code>Figure \ref{fig:income-hist}</code></td>
-</tr>
-<tr class="odd">
-<td>Table number</td>
-<td><code>Table \ref{tbl:name}</code></td>
-<td>the <code>\tbl</code> with that name</td>
-<td><code>Table \ref{tbl:regression}</code></td>
-</tr>
-</tbody>
-</table>
-<p>For figures and tables, the second set of braces holds the caption you write. For a figure or table number, put <code>fig:</code> or <code>tbl:</code> before the name.</p>
-<p>Put each <code>\fig</code> and <code>\tbl</code> on its own line, with an empty line above and below. Keep units outside the command, escaped as in Step 3: <code>\stat{share}\%</code>.</p>
-<section id="captions-are-latex-in-both-file-types" class="level3">
-<h3 class="anchored" data-anchor-id="captions-are-latex-in-both-file-types">Captions are LaTeX in both file types</h3>
-<p>The caption inside <code>\fig{name}{caption}</code> and <code>\tbl{name}{caption}</code> is read as LaTeX, even in <code>paper.qmd</code>. Escape special characters in every caption:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>In a caption, write</th>
-<th>Not</th>
-<th>What goes wrong otherwise</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>\%</code></td>
-<td><code>%</code></td>
-<td>Quarto prints the whole <code>\fig</code> or <code>\tbl</code> command as plain text instead of the figure; LaTeX stops the build</td>
-</tr>
-<tr class="even">
-<td><code>\&amp;</code></td>
-<td><code>&amp;</code></td>
-<td>The build stops</td>
-</tr>
-<tr class="odd">
-<td><code>\_</code></td>
-<td><code>_</code></td>
-<td>The build stops</td>
-</tr>
-<tr class="even">
-<td><code>\$</code> and <code>\#</code></td>
-<td><code>$</code> and <code>#</code></td>
-<td>The build stops</td>
-</tr>
-<tr class="odd">
-<td><code>\textasciitilde{}</code></td>
-<td><code>~</code></td>
-<td>The <code>~</code> silently disappears</td>
-</tr>
-<tr class="even">
-<td><code>\emph{word}</code></td>
-<td><code>*word*</code></td>
-<td>The asterisks print</td>
-</tr>
-</tbody>
-</table>
-<p>For example: <code>\fig{first-gen}{Share of first-generation students (20\% sample), by \emph{region}.}</code></p>
-</section>
-<section id="build" class="level3">
-<h3 class="anchored" data-anchor-id="build">Build</h3>
-<p>Build the PDF with <code>quarto render paper.qmd</code> or <code>latexmk -pdf paper.tex</code>. <code>latexmk</code> runs every pass for you, including the <code>bibtex</code> pass a bibliography needs. If <code>latexmk</code> does not run, build by hand: run <code>pdflatex paper.tex</code>, then <code>bibtex paper</code> (only if you have a bibliography), then <code>pdflatex paper.tex</code> twice more — so figure numbers, table numbers, citations and the reference list all resolve.</p>
-</section>
-</section>
-<section id="troubleshooting" class="level2">
-<h2 class="anchored" data-anchor-id="troubleshooting">Troubleshooting</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Problem</th>
-<th>Fix</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>File 'mean-age.txt' not found</code></td>
-<td>The command’s name doesn’t match a file in <code>paper_output</code>.</td>
-</tr>
-<tr class="even">
-<td>Every file not found</td>
-<td><code>paper.qmd</code> or <code>paper.tex</code> must sit in the project root, next to <code>paper_output</code>.</td>
-</tr>
-<tr class="odd">
-<td><code>Figure ??</code></td>
-<td>The name in <code>\ref</code> doesn’t match a <code>\fig</code> or <code>\tbl</code>. Check the <code>fig:</code> or <code>tbl:</code> prefix.</td>
-</tr>
-<tr class="even">
-<td>Paragraphs run together</td>
-<td>Add an empty line between them.</td>
-</tr>
-<tr class="odd">
-<td>Text missing after a <code>%</code>, or an error near <code>&amp;</code>, <code>$</code>, <code>#</code>, <code>_</code> or <code>^</code></td>
-<td>Escape the character as in Step 3, in both file types.</td>
-</tr>
-<tr class="even">
-<td>A <code>\fig</code> or <code>\tbl</code> prints as plain text</td>
-<td>Its caption contains an unescaped <code>%</code>. Write <code>\%</code>.</td>
-</tr>
-<tr class="odd">
-<td>Asterisks appear in a caption</td>
-<td>Captions are LaTeX: write <code>\emph{word}</code>, not <code>*word*</code>.</td>
-</tr>
-<tr class="even">
-<td><code>YAMLException: unknown escape sequence</code></td>
-<td>Remove the backslashes from the title in <code>paper.qmd</code>.</td>
-</tr>
-<tr class="odd">
-<td>A symbol prints as a box, or <code>Unicode character ... not set up</code></td>
-<td>Write the symbol as math, such as <code>$\geq$</code>.</td>
-</tr>
-<tr class="even">
-<td>Error inside a table</td>
-<td>The <code>.tex</code> file has a caption or table environment, or an unescaped <code>_</code>.</td>
-</tr>
-<tr class="odd">
-<td>A citation prints as <code>[?]</code>, <code>(???)</code>, or <code>Citation 'key' undefined</code></td>
-<td>The key doesn’t match an entry in <code>references.bib</code>; or, if building by hand, you skipped the <code>bibtex</code> pass.</td>
-</tr>
-<tr class="even">
-<td>The reference list is empty or missing</td>
-<td>You haven’t cited anything yet, or <code>references.bib</code> is not in the project root.</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="using-a-coding-agent-for-steps-2-to-4" class="level2">
-<h2 class="anchored" data-anchor-id="using-a-coding-agent-for-steps-2-to-4">Using a coding agent for Steps 2 to 4</h2>
-<p>A coding agent with access to your full project can fill in the commands for you: it can read your draft, find each hard-coded result, work out which file in <code>paper_output</code> it comes from, and swap in the command. This is risky. The agent can link a number to the wrong file, and nothing will flag it, because the paper still builds.</p>
-<p><strong>The agent may:</strong> - Replace hard-coded results with commands. - Format your text: add headings, empty lines between paragraphs, and LaTeX code such as <code>\%</code> or <code>\section{}</code>.</p>
-<p><strong>The agent may not:</strong> - Change your wording, fix typos, reorder text, or add or remove sentences. - Change your code or the files in <code>paper_output</code>.</p>
-<p>A prompt to start from:</p>
-<pre><code>In paper.qmd [or paper.tex], replace each hard-coded result with a command
-that reads its file in paper_output: \stat{name} for name.txt,
-\fig{name}{caption} for name.pdf, \tbl{name}{caption} for name.tex, and
-Figure \ref{fig:name} or Table \ref{tbl:name} for figure and table numbers.
-You may also fix formatting and escape special characters (\%, \&amp;, \_),
-including in captions, which are LaTeX: use \emph{word}, not *word*.
-Do not change any wording. List every replacement: the original text, the
-command, and the file.</code></pre>
-<p><strong>Check every replacement yourself.</strong> For each one, open the file it points to and confirm it holds the result your draft reported. Then read the PDF against your original draft to make sure no wording changed.</p>
-</section>
-<section id="rebuilding-the-paper-with-run_all.sh" class="level2">
-<h2 class="anchored" data-anchor-id="rebuilding-the-paper-with-run_all.sh">Rebuilding the paper with <code>run_all.sh</code></h2>
-<p>The template project repository includes a script, <code>run_all.sh</code>, in the project root. It runs your full analysis and then compiles the paper, in one command, so you never run the steps by hand. This is what makes the paper reproducible: change your analysis and rerun the script, and the PDF updates itself.</p>
-<section id="before-you-run-it" class="level3">
-<h3 class="anchored" data-anchor-id="before-you-run-it">Before you run it</h3>
-<ul>
-<li><strong>Finish Steps 0–4.</strong> The dependencies are installed, your code writes every result to <code>paper_output</code>, and your <code>paper.qmd</code> or <code>paper.tex</code> is in the project root with the commands filled in.</li>
-<li><strong>Keep <code>run_all.sh</code> in the project root,</strong> next to <code>paper_output</code>, your <code>code</code>, and your paper file. The script builds whatever is in that folder.</li>
-</ul>
-</section>
-<section id="set-it-up-once" class="level3">
-<h3 class="anchored" data-anchor-id="set-it-up-once">Set it up once</h3>
-<p>Open <code>run_all.sh</code> and edit the two settings near the top:</p>
-<ol type="1">
-<li><p><strong>Your analysis.</strong> In the <code>run_analysis</code> function, put the command(s) that regenerate <code>paper_output</code>. The template runs <code>python3 code/analyze.py</code>; change or add lines to match how your project builds its results.</p></li>
-<li><p><strong>Your pipeline.</strong> Set <code>PIPELINE</code> to match your paper file — there is no autodetection, so you must hard-code it:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="va">PIPELINE</span><span class="op">=</span><span class="st">"quarto"</span>   <span class="co"># builds paper.qmd</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co"># PIPELINE="latex"  # builds paper.tex</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>If you build with <code>quarto</code>, do not keep a <code>paper.tex</code> in the folder: <code>quarto render</code> creates and deletes its own <code>paper.tex</code> and will overwrite yours.</p></li>
-</ol>
-</section>
-<section id="run-it" class="level3">
-<h3 class="anchored" data-anchor-id="run-it">Run it</h3>
-<p>From the project root, run:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> run_all.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Or make it executable once with <code>chmod +x run_all.sh</code>, then run <code>./run_all.sh</code>. (On Windows, run it from Git Bash or WSL, since it is a shell script.) When it finishes, it has written <code>paper.pdf</code>.</p>
-</section>
-<section id="from-now-on" class="level3">
-<h3 class="anchored" data-anchor-id="from-now-on">From now on</h3>
-<p>Whenever you change your analysis code or your data, just run <code>run_all.sh</code> again. It reruns your analysis, refreshes every file in <code>paper_output</code>, and rebuilds <code>paper.pdf</code> — so every number, table and figure in the paper updates to match your latest results, with nothing copied in by hand.</p>
-</section>
+<section id="latex-option" class="level2">
+<h2 class="anchored" data-anchor-id="latex-option">LaTeX option</h2>
+<p>If you prefer LaTeX, copy <code>paper/paper-latex.tex</code> into your project’s <code>paper/</code> directory as a starter. Change the title and author, then replace the sample body between <code>\maketitle</code> and <code>\bibliographystyle{plainnat}</code> with your draft. Keep the preamble, which defines the same result commands and reads from the same <code>output/</code> directory. If you already have a LaTeX paper, copy the LaTeX lines from the YAML example above into your preamble, adding any packages your paper does not already load.</p>
+<p>Use a TeX distribution with <code>latexmk</code>, <code>pdflatex</code>, and <code>bibtex</code> on your terminal’s path. MacTeX includes them. On Debian or Ubuntu, install <code>latexmk texlive-latex-extra texlive-fonts-recommended</code>. On Windows with MiKTeX, install the <code>latexmk</code> package and <a href="https://miktex.org/kb/fix-script-engine-not-found">Perl</a>.</p>
+<p>Set <code>PIPELINE="latex"</code> if you are using the template’s <code>run_all.sh</code>. If you are adding the paper step to an existing master script, run this from the project root.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">(</span><span class="bu">cd</span> paper <span class="kw">&amp;&amp;</span> <span class="ex">latexmk</span> <span class="at">-pdf</span> <span class="at">-interaction</span><span class="op">=</span>nonstopmode <span class="at">-halt-on-error</span> <span class="at">-jobname</span><span class="op">=</span>paper paper-latex.tex<span class="kw">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The PDF is <code>paper/paper.pdf</code>. Keep the name <code>paper-latex.tex</code> if you keep both sources, since Quarto uses <code>paper.tex</code> while building <code>paper.qmd</code>.</p>
+<p>In LaTeX prose, use <code>\section{Heading}</code>, <code>\emph{word}</code>, and <code>\footnote{Footnote text.}</code>. Escape characters such as <code>%</code>, <code>&amp;</code>, and <code>_</code> with a backslash when they appear as ordinary text. The starter uses <code>\citep{key}</code> for parenthetical citations and <code>\citet{key}</code> for citations in the sentence. Use <code>paper/references.bib</code> for your bibliography, or remove the two bibliography commands until the file is ready.</p>
 </section>
 </section>
 
