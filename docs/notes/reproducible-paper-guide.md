@@ -35,6 +35,8 @@ You still decide what each number means. “Sample size” could mean all rows i
 
 This guide covers **Quarto** and **LaTeX**, two options for building your paper from a script. If you have no preference, use Quarto for the steps below. If you prefer LaTeX, see the [LaTeX option](#latex-option) for installation, draft formatting, and the build command. Both options use the same result files.
 
+Both sample papers and the code that generates their results are in the [MIT 14.33 project template on GitHub](https://github.com/jonpcohen/mit-14.33-project-template). Use it as a reference while continuing in your existing project repository.
+
 ## 1. Install the paper tools {#set-up-quarto}
 
 Treat the paper tools as project dependencies, just as you do Python or an R package. Your analysis needs its own tools to produce results, and the paper build needs its tools to turn those results and your draft into a PDF.
@@ -155,6 +157,8 @@ In the Python template, `pyproject.toml` says the project needs Python 3.11 or l
 For an R project that uses renv, `renv::snapshot()` records the package versions in `renv.lock`. A reader opens the project with the documented version of R and runs `renv::restore()` to install those packages. Commit the lockfile and the project setup files renv creates. If you already manage your environment with a tool such as Pixi, document how to restore from that tool's lockfile. [Introduction to renv](https://rstudio.github.io/renv/articles/renv.html)
 
 Before you hand off your project, try your README instructions from a fresh clone in another folder, or ask a classmate to try them on their computer. Start with the documented inputs and rebuild without reusing your existing output files. Check that the PDF is produced and that a key result, such as the main regression's observation count, matches your draft.
+
+The template's [research reproducibility audit](https://github.com/jonpcohen/mit-14.33-project-template/tree/main/tools/research-audit) can also review your code and README for gaps in the setup instructions, data documentation, and master script. It reviews the repository without running the analysis, so use the fresh-clone build to check that the project actually runs.
 
 # Practice with the sample project (optional)
 
