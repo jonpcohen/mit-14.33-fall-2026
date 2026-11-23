@@ -1,189 +1,110 @@
-# Compiling Your Paper from Google Docs and Your Output Files
+# Build your paper from your Google Docs draft and research outputs
 
-Your paper pulls every number, table and figure from files in a `paper_output` folder. You never copy a result in by hand.
+You already have a draft in Google Docs and analysis in your project repo. This guide shows how to connect them so that when your analysis changes, you can rebuild the PDF with the latest numbers, tables, and figures.
 
-## How it works
+Keep writing and revising your prose in Google Docs, as required by the [course writing policy](../syllabus/syllabus.pdf). The copy in your repo is for building the PDF.
 
-1. **Your code writes the outputs.** Every statistic, table and figure the paper reports is saved to `paper_output`. Each time you rerun your code, these files update.
-2. **Your paper reads the outputs.** The paper never contains a result itself. It holds a command that points to a file in `paper_output`, and each build pulls in the current file.
-3. **You connect the two once.** Go through your draft and replace each hard-coded result with the command for its file.
+Use Quarto if you have no preference. The walkthrough uses a `paper.qmd` file, which holds your prose in Markdown and builds a PDF. If you already prefer writing in LaTeX, use the [LaTeX option](#latex-option) with the same result files.
 
-After that, rerunning your code and rebuilding the PDF keeps every number, table and figure in sync with your analysis.
+## Try the example first (optional)
 
-```
-code  →  paper_output/  →  paper.qmd or paper.tex  →  PDF
-```
+Use a separate copy of the [project template](https://github.com/jonpcohen/mit-14.33-project-template). Open a terminal in that copy, in the folder containing `run_all.sh`.
 
-You need a LaTeX installation (TeX Live or MiKTeX). For a Quarto paper, you also need [Quarto](https://quarto.org/docs/get-started/).
+1. Install [Quarto](https://quarto.org/docs/get-started/) and [uv](https://docs.astral.sh/uv/getting-started/installation/). If you need a TeX distribution for Quarto's PDF build, run `quarto install tinytex`.
+2. Run `uv sync --locked`, then `bash run_all.sh`. On Windows, run the shell script from Git Bash or WSL. The example generates its own data, so there are no data files to download.
+3. Open `paper/paper.pdf` and find the **$5.98** mean posted price. Search for `mean-price` in `paper/paper.qmd` and see which file its command reads. Open `output/mean-price.txt` to check the value.
+4. In `code/analyze.py`, change the format for `mean-price` from `.2f` to `.1f`. Predict how the price will print, then run `bash run_all.sh` again and reopen the PDF. Check your prediction against the output file and the PDF. Restore `.2f` when you finish.
 
-## Step 1: Create paper_output
+<details>
+<summary>Check your prediction</summary>
 
-Create a `paper_output` folder in your project root. Save every result your paper reports into it:
+The output file should say `6.0`, and the rebuilt PDF should say **$6.0**. The calculation and paper source are the same. The code saved the result with one decimal place, and the paper read that file again.
 
-| Result | File | Contains |
+</details>
+
+## Link your first result in your existing project
+
+Install [Quarto](https://quarto.org/docs/get-started/) if you skipped the example. If you need a TeX distribution for PDF output, run `quarto install tinytex`. Keep using the analysis software and environment already set up for your project.
+
+### 1. Put a copy of your draft in `paper/`
+
+In Google Docs, choose **File → Download → Plain text (.txt)**. If you need a starter, copy only the template's `paper/paper.qmd` into your existing project's `paper/` directory. If you already have a Quarto paper, add the [result commands](#result-commands-for-an-existing-paper) to it.
+
+Set your title and author, then replace the sample text below the closing `---` with your own draft. Keep a blank line between paragraphs and start section headings with `#`. If your bibliography is ready, put it in `paper/references.bib`. Otherwise, remove the `bibliography:` line until you are ready to add it.
+
+### 2. Connect a number you already report
+
+Pick one number in your draft, such as the mean age in your analysis sample. In the code that already computes that number, add an export that writes the formatted value to `output/mean-age.txt`. If the file contains `20.4`, this sentence in your paper will print “The mean age is 20.4 years.”
+
+~~~markdown
+The mean age is \stat{mean-age} years.
+~~~
+
+Run your analysis as usual. Open the result file to check the value, then build the paper from the project root (the folder containing `code/`, `output/`, and `paper/`).
+
+~~~sh
+(cd paper && quarto render paper.qmd)
+~~~
+
+Open `paper/paper.pdf` and check the sentence. Once the first link works, repeat for other results. Keep their units and captions in the paper so you can edit them alongside the surrounding text.
+
+| To insert | Write in the paper | File in your existing `output/` |
 | --- | --- | --- |
-| Statistic | `name.txt` | Only the number, as it should print: `20.4`, `1,204` |
-| Table | `name.tex` | Only the table, from `\begin{tabular}` to `\end{tabular}` |
-| Figure | `name.pdf` | Only the figure, with no title |
+| A number | `\stat{mean-age}` | `mean-age.txt`, containing only the formatted number |
+| A figure | `\fig{income-hist}{Household income.}` | `income-hist.pdf`, with labeled axes |
+| A table | `\tbl{regression}{Regression estimates.}` | `regression.tex`, containing a LaTeX `tabular` without a caption |
+| A figure or table number | `Figure \ref{fig:income-hist}` or `Table \ref{tbl:regression}` | Uses the label from the command above |
 
-Names use lowercase letters, digits and hyphens: `mean-age`, `income-hist`.
+Use matching filenames without extensions inside the braces. Give each figure or table command its own paragraph. For a caption containing a percent sign, write `\%` inside the braces.
 
-### Modify your codebase
+### 3. Add the paper build to the way you already run your project
 
-You will need to modify your codebase so that it writes each result to `paper_output` in the format above and under the name your paper will use. Your paper finds a file only by its exact name, so `\stat{mean-age}` works only if your code saves `paper_output/mean-age.txt`. Change only how results are saved, not how they are computed.
+**If you already have a master script**, add the paper build after the last successful analysis step. The command above assumes the script is at the project root when it reaches the paper step. If an earlier step fails, the script should stop before it builds the paper.
 
-### Instructions for your coding agent
+**If you run scripts by hand**, copy `run_all.sh` from the template into your project root. Replace everything inside `run_analysis() { ... }` with the commands you already run, in order. For example, if those commands are `Rscript code/clean.R` and `Rscript code/analyze.R`, put those two lines in the function. Use your project's existing software environment. The template's Python analysis, `pyproject.toml`, and `uv.lock` are for the exercise.
 
-When you modify your code to produce these outputs, each file must be in exactly the right form for your paper to read it. If you use a coding agent, save the instructions below in your project root as `AGENTS.md` (Claude Code reads `CLAUDE.md`), so the agent follows them every time. Then ask for each output in plain words, for example: "Save the mean age after cleaning as the paper output `mean-age`."
+Run `bash run_all.sh` from your project root. Make sure each successful analysis run overwrites every result the paper reads. If a step fails, fix it and rerun the script before using the PDF.
 
-```markdown
-# Paper outputs
+## Formatting and citations
 
-The paper reads results from the paper_output folder in the project root.
-When asked to save a result as a paper output, find where the code computes
-it and add code that writes it to paper_output, following these rules.
+- Use `# Heading` and `## Subheading` in Quarto. The starter numbers sections, so remove numbers you typed into headings in Google Docs.
+- Check equations and footnotes against the Google Doc. Restore inline math with `$\beta_1$`, display math with `$$` blocks, and footnotes with `text.^[Footnote text.]`.
+- If you use a reference manager, export your sources as BibTeX to `paper/references.bib`. Replace the citations in the text with their matching keys, such as `[@stigler1961economics]` for a parenthetical citation or `@stigler1961economics` for a citation in the sentence. Quarto builds the bibliography from the cited entries. End the paper with `# References` to give it a heading.
+- In ordinary Quarto prose, write `%` and `&` normally. Use `\$5` for money. Captions inside `\fig` and `\tbl` use LaTeX syntax, so use `\%`, `\&`, and `\_` there. For italics in those captions, use `\emph{word}`.
 
-## Names
-- Use the name given, as the file name: lowercase letters, digits and
-  hyphens only (mean-age, income-hist).
-- Statistics end in .txt, tables in .tex, figures in .pdf.
+If you use a coding agent for the conversion, ask it to apply formatting and link results while preserving your wording. Check each link against the analysis output and compare the PDF with your draft.
 
-## Statistics (name.txt)
-- Only the number, formatted exactly as it should print (20.4, 1,204).
-- No %, units, words, labels, quotes or extra lines.
+## Result commands for an existing paper
 
-## Tables (name.tex)
-- Only a LaTeX tabular: start with \begin{tabular}, end with \end{tabular}.
-- No table environment, \caption, \label or \centering.
-- Use booktabs rules (\toprule, \midrule, \bottomrule).
-- Escape _ % & $ # in all cell and header text.
+If you use the supplied starter, these commands are already defined. For your own Quarto file, add the following to the YAML header. If you already have an `include-in-header` section, add the lines under its existing header setup.
 
-## Figures (name.pdf)
-- A vector PDF, about 6.5 x 4 inches.
-- No title or caption in the image. Label the axes.
-
-## Always
-- Create paper_output if it does not exist.
-- Change only how results are saved, never how they are computed.
-- Run the code and confirm the file was written in the right form.
-```
-
-## Step 2: Paste your draft into a template
-
-1. In Google Docs, choose **File → Download → Plain text (.txt)**.
-2. In your project root, create `paper.qmd` or `paper.tex` from a template below, and add your title and name.
-3. Replace `PASTE YOUR TEXT HERE` with your text.
-4. Leave an empty line between paragraphs.
-5. In `paper.tex` only, write `%`, `&`, `$`, `#` and `_` as `\%`, `\&`, `\$`, `\#` and `\_`.
-
-Use these templates rather than your own. They define the `\stat`, `\fig` and `\tbl` commands and tell the paper to look in `paper_output`; without them, the commands in Step 3 will not work. If you must use your own template, copy the lines from `% Find every file` through the `\tbl` definition into its preamble.
-
-`paper.qmd`:
-
-```markdown
----
-title: "Your Title"
-author: "Your Name"
-format: pdf
+~~~yaml
 include-in-header:
   text: |
-    \usepackage{booktabs}
-    % Find every file by name in the paper_output folder
-    \makeatletter\def\input@path{{paper_output/}}\makeatother
-    \graphicspath{{paper_output/}}
-    % \stat{name}: the number in name.txt
+    \usepackage{graphicx,booktabs,amsmath}
+    \makeatletter\def\input@path{{../output/}}\makeatother
+    \graphicspath{{../output/}}
     \newcommand{\stat}[1]{\input{#1.txt}\unskip}
-    % \fig{name}{caption}: name.pdf as a numbered figure
     \newcommand{\fig}[2]{\begin{figure}[htbp]\centering
       \includegraphics[width=0.8\textwidth]{#1.pdf}\caption{#2}\label{fig:#1}\end{figure}}
-    % \tbl{name}{caption}: name.tex as a numbered table
     \newcommand{\tbl}[2]{\begin{table}[htbp]\centering
       \caption{#2}\label{tbl:#1}\input{#1.tex}\end{table}}
----
+~~~
 
-PASTE YOUR TEXT HERE
-```
+These paths assume the paper is built from `paper/`. If a result is missing, check the filename in `output/` and check that the analysis wrote it before building. If a reference prints as `??`, check the label, including the `fig:` or `tbl:` prefix.
 
-`paper.tex`:
+## LaTeX option {#latex-option}
 
-```latex
-\documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
-\usepackage{graphicx, booktabs, hyperref}
+If you prefer LaTeX, copy `paper/paper-latex.tex` into your project's `paper/` directory as a starter. Change the title and author, then replace the sample body between `\maketitle` and `\bibliographystyle{plainnat}` with your draft. Keep the preamble, which defines the same result commands and reads from the same `output/` directory. If you already have a LaTeX paper, copy the LaTeX lines from the YAML example above into your preamble, adding any packages your paper does not already load.
 
-% Find every file by name in the paper_output folder
-\makeatletter\def\input@path{{paper_output/}}\makeatother
-\graphicspath{{paper_output/}}
-% \stat{name}: the number in name.txt
-\newcommand{\stat}[1]{\input{#1.txt}\unskip}
-% \fig{name}{caption}: name.pdf as a numbered figure
-\newcommand{\fig}[2]{\begin{figure}[htbp]\centering
-  \includegraphics[width=0.8\textwidth]{#1.pdf}\caption{#2}\label{fig:#1}\end{figure}}
-% \tbl{name}{caption}: name.tex as a numbered table
-\newcommand{\tbl}[2]{\begin{table}[htbp]\centering
-  \caption{#2}\label{tbl:#1}\input{#1.tex}\end{table}}
+Use a TeX distribution with `latexmk`, `pdflatex`, and `bibtex` on your terminal's path. MacTeX includes them. On Debian or Ubuntu, install `latexmk texlive-latex-extra texlive-fonts-recommended`. On Windows with MiKTeX, install the `latexmk` package and [Perl](https://miktex.org/kb/fix-script-engine-not-found).
 
-\title{Your Title}
-\author{Your Name}
+Set `PIPELINE="latex"` if you are using the template's `run_all.sh`. If you are adding the paper step to an existing master script, run this from the project root.
 
-\begin{document}
-\maketitle
+~~~sh
+(cd paper && latexmk -pdf -interaction=nonstopmode -halt-on-error -jobname=paper paper-latex.tex)
+~~~
 
-PASTE YOUR TEXT HERE
+The PDF is `paper/paper.pdf`. Keep the name `paper-latex.tex` if you keep both sources, since Quarto uses `paper.tex` while building `paper.qmd`.
 
-\end{document}
-```
-
-## Step 3: Add the commands and build
-
-Replace each result in your text with its command. The first set of braces holds **name**: the file's name in `paper_output`, without the extension. It must match the file name exactly.
-
-| Result | Command | File it reads | Example |
-| --- | --- | --- | --- |
-| Statistic | `\stat{name}` | `paper_output/name.txt` | `\stat{mean-age}` reads `mean-age.txt` |
-| Figure | `\fig{name}{caption}` | `paper_output/name.pdf` | `\fig{income-hist}{Household income.}` reads `income-hist.pdf` |
-| Table | `\tbl{name}{caption}` | `paper_output/name.tex` | `\tbl{regression}{OLS estimates.}` reads `regression.tex` |
-| Figure number | `Figure \ref{fig:name}` | the `\fig` with that name | `Figure \ref{fig:income-hist}` |
-| Table number | `Table \ref{tbl:name}` | the `\tbl` with that name | `Table \ref{tbl:regression}` |
-
-For figures and tables, the second set of braces holds the caption you write. For a figure or table number, put `fig:` or `tbl:` before the name.
-
-Put each `\fig` and `\tbl` on its own line, with an empty line above and below. Keep units outside the command: `\stat{share}%`.
-
-Build the PDF with `quarto render paper.qmd` or `latexmk -pdf paper.tex`.
-
-## Troubleshooting
-
-| Problem | Fix |
-| --- | --- |
-| `File 'mean-age.txt' not found` | The command's name doesn't match a file in `paper_output`. |
-| Every file not found | `paper.qmd` or `paper.tex` must sit in the project root, next to `paper_output`. |
-| `Figure ??` | The name in `\ref` doesn't match a `\fig` or `\tbl`. Check the `fig:` or `tbl:` prefix. |
-| Paragraphs run together | Add an empty line between them. |
-| Error near `%`, `&`, `$`, `#` or `_` | In `paper.tex`, escape it with `\`. |
-| Error inside a table | The `.tex` file has a caption or table environment, or an unescaped `_`. |
-
-## Using a coding agent for Steps 2 and 3
-
-A coding agent with access to your full project can fill in the commands for you: it can read your draft, find each hard-coded result, work out which file in `paper_output` it comes from, and swap in the command. This is risky. The agent can link a number to the wrong file, and nothing will flag it, because the paper still builds.
-
-**The agent may:**
-- Replace hard-coded results with commands.
-- Format your text: add headings, empty lines between paragraphs, and LaTeX code such as `\%` or `\section{}`.
-
-**The agent may not:**
-- Change your wording, fix typos, reorder text, or add or remove sentences.
-- Change your code or the files in `paper_output`.
-
-**All drafting still happens in Google Docs.** The agent only converts your finished text; it never writes or revises it. To change your writing, edit the Google Doc, then repeat Steps 2 and 3.
-
-A prompt to start from:
-
-```
-In paper.qmd [or paper.tex], replace each hard-coded statistic, table and
-figure with the matching command from the guide, using files in
-paper_output. You may also fix formatting. Do not change any wording.
-List every replacement: the original text, the command, and the file.
-```
-
-**Check every replacement yourself.** For each one, open the file it points to and confirm it holds the result your draft reported. Then read the PDF against your original draft to make sure no wording changed.
+In LaTeX prose, use `\section{Heading}`, `\emph{word}`, and `\footnote{Footnote text.}`. Escape characters such as `%`, `&`, and `_` with a backslash when they appear as ordinary text. The starter uses `\citep{key}` for parenthetical citations and `\citet{key}` for citations in the sentence. Use `paper/references.bib` for your bibliography, or remove the two bibliography commands until the file is ready.
