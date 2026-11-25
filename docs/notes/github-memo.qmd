@@ -129,7 +129,7 @@ Use two types of issues:
 
 ### Create a meeting agenda issue
 
-At least 24 hours before each one-on-one meeting:
+Submit your meeting agenda at least 12 hours before each one-on-one meeting, except on dates marked optional in the syllabus schedule.
 
 1. Select **Issues → New issue** in your project repository.
 2. Next to **Meeting preparation**, select **Get started**.
