@@ -1,0 +1,163 @@
+---
+title: "Giving an Effective Talk"
+subtitle: "14.33 Research and Communication in Economics"
+author: "Jon Cohen"
+date: "November 30, 2026"
+---
+
+## Warmup: Slides as a medium
+
+> “The medium is the message.”\
+> Marshall McLuhan, *Understanding Media* (1964)
+
+**Translation:** The means of communication is not neutral. It shapes what you choose to communicate and how others experience it.
+
+**Exercise**\
+Compare slides with a written document.
+
+1. What do slides push you to do?
+2. How do slides affect the audience?
+
+**Hints:** pacing, interactivity, comprehensiveness
+
+## Purpose of this lecture
+
+1. Guidance for 15-minute final presentation
+2. Lessons for real-world presentations
+
+## Summary of this lecture
+
+- Apply same structure principles as writing
+- Use slides as guide, not self-contained artifact
+- Speak clearly: slower and louder than you think you should
+
+## Agenda
+
+1. Applying Chaubey's "pyramid principle" to slide structure
+2. Calibrating level of detail for each slide
+3. Using AI
+4. Communicating clearly
+
+## Applying Chaubey's "pyramid principle" to slide structure {.center}
+
+## Analogies with the paper: Introduction
+
+- Adapt "part 1" of introduction to 1 or 2 motivation slides
+- Adapt "bridge" of introduction to 1 summary slide
+- For a 15-minute presentation, forgo detailed summary "part 2" of introduction
+- Adapt literature review "part 3" of introduction to 1 contribution slide
+- Adapt "roadmap" paragraph of introduction to an agenda slide
+
+## Analogies with the paper: Sections and Subsections
+
+- Separate slides into sections
+    - Daydreamers get on-ramps back into presentation
+- Title slides informatively like subsections
+    - State slide's main (RAP-relevant!) takeaway at top
+
+## Analogies with the paper: Conclusion
+
+- Same content as in paper, but more important for slides
+    - Listeners aren't self-paced and can't flip back to prior sections
+
+## Calibrating level of detail for each slide {.center}
+
+## Avoid simultaneous reading and listening
+
+If you have a lot of text on the slide, then one of two things will happen:
+
+1. One possibility is that you will read the slide content verbatim. In this case, a presentation is just a less efficient way of reading out a document. The listeners can read, and you don't need to do it for them.
+2. Another possibility is that your voiceover will differ from the slide content. In that case, the listeners will be processing many words both visually and aurally. They will process both arguments inefficiently.
+
+## Aim for minimal text
+
+- Do: highlight big picture for presenter and listener
+- Don't: be self-contained
+
+## Slides as complement, not substitute, to voiceover
+
+- Use visual markers
+    - Highlighted coefficient of interest in equation
+    - Box around preferred specification in multi-column regression table
+- Omit anything that won't make it into voiceover
+    - Can have buttons to appendix slides
+
+## Prepare branchpoints in case pacing is off
+
+- Do not finish 10 minutes early
+- Do not rush through the final slides
+- Prepare what you will cover in more detail or skip based on pacing
+
+## Cover the actual estimating equation!
+
+- Do not skip this.
+
+## Using AI {.center}
+
+## Reminder of course learning objectives
+
+- Organize a version-controlled, one-click reproducible research pipeline
+    - Takeaway: use scripted code for slides\
+      (e.g., [Beamer](https://en.wikipedia.org/wiki/Beamer_(LaTeX)), [Quarto](https://quarto.org/), [ModernSlides](https://github.com/kevincure/ModernSlides))
+- Use AI productively for research and coding
+    - Takeaway: AI is allowed
+- Present and defend the project’s research design, analysis, code, and conclusions
+    - Takeaway: evaluation is primarily on your presentation and defense, not your slides
+
+## Course policy for AI usage in slides
+
+- Allowed, subject to AI disclosure
+    - Rationale: primary communication is voiceover
+- But strongly discouraged for drafting content
+    - Rationale: voiceover is stronger when you developed the structure
+- Strongly encouraged for dealing with formatting
+    - Rationale: you focus on content
+- Also strongly encouraged for evaluating recordings
+    - Rationale: always-available audience for practice talks
+
+## Avoid Claudeslop
+
+![](claudeslop.png){fig-alt="Jonah Rexer urges economists to edit Claude-generated slide language before presenting, citing a garbled sentence about regression estimates." fig-align="center"}
+
+## Communicating clearly {.center}
+
+## Make eye contact with the audience
+
+- Always face audience by using screens in back of room
+- Engage different audience members by periodically switching focus
+
+## Project confidence with body language and tone
+
+- Stand up straight
+- Avoid monotone
+
+## Speaking loud and slow
+
+- Speak louder than you think you should
+- Speak slower than you think you should
+- Both heuristics will help you enunciate better
+
+## Avoid filler words
+
+- Pause silently rather than say "um" or "like"
+- End slides confidently rather than trailing off
+
+## Practice, practice, practice
+
+- There's no substitute for practicing and iteratively adjusting your slides
+- But a complement is getting feedback from AI
+    - Gemini has high-quality multimodal capabilities with generous free tier
+    - Example Mac workflow: record in GarageBand, export to MP3, upload to [aistudio.google.com](https://aistudio.google.com/) with a feedback prompt
+
+## Recap
+
+1. Chaubey's "pyramid principle" applies to slides
+2. Include high-level detail to guide voiceover
+3. Speak slowly, loudly, and clearly
+4. Use AI thoughtfully for coding and feedback, not drafting
+
+## Exercise: Narrate draft title slides
+
+- Form groups of 2
+- Aim for a 5-minute condensed presentation
+- Present standing up while making eye contact with partner
