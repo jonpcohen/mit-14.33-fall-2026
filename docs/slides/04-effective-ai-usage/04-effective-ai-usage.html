@@ -1197,8 +1197,8 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="cheap-execution-makes-judgment-and-verification-more-important" class="slide level2">
-<h2>Cheap execution makes judgment and verification more important</h2>
+<section id="ai-can-write-the-code.-you-decide-what-to-run-and-check." class="slide level2">
+<h2>AI can write the code. You decide what to run and check.</h2>
 <table>
 <thead>
 <tr>
@@ -1232,7 +1232,7 @@ Identify high-value datasets
 Write and debug code
 </td>
 <td class="fragment" data-fragment-index="0">
-Implement the right verification tests
+Decide what the tests should catch
 </td>
 </tr>
 <tr>
@@ -1240,7 +1240,7 @@ Implement the right verification tests
 Make figures and tables
 </td>
 <td class="fragment" data-fragment-index="0">
-Decide how to present the main idea efficiently
+Choose what the reader needs to see
 </td>
 </tr>
 </tbody>
@@ -1261,8 +1261,8 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="good-agent-use-applies-established-software-practices" class="slide level2">
-<h2>Good agent use applies established software practices</h2>
+<section id="use-the-same-habits-youd-use-with-a-collaborator" class="slide level2">
+<h2>Use the same habits you’d use with a collaborator</h2>
 <table>
 <thead>
 <tr>
@@ -1288,7 +1288,7 @@ Put recurring instructions in files and code
 Documentation
 </td>
 <td class="fragment" data-fragment-index="0">
-Keep durable decisions and plans in the repository
+Save decisions and plans in the repository
 </td>
 </tr>
 <tr>
@@ -1296,7 +1296,7 @@ Keep durable decisions and plans in the repository
 Version control
 </td>
 <td class="fragment" data-fragment-index="0">
-Review each agent change as a commit
+Use commits to review one change at a time
 </td>
 </tr>
 <tr>
@@ -1339,8 +1339,8 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="recall-purpose-of-this-courses-ai-disclosure-policy" class="slide level2 productivity-slide">
-<h2>Recall purpose of this course’s AI disclosure policy</h2>
+<section id="what-did-ai-help-you-do-and-learn" class="slide level2 productivity-slide">
+<h2>What did AI help you do and learn?</h2>
 <table class="productivity-grid">
 <thead>
 <tr>
@@ -1357,24 +1357,24 @@ Can hurt
 <tbody>
 <tr>
 <th>
-Short-term
+The assignment
 </th>
 <td>
-Iterate on code quickly
+Try changes to your code quickly
 </td>
 <td>
-Follow a reassuring but unproductive approach
+Waste time on a plausible approach that fails
 </td>
 </tr>
 <tr>
 <th>
-Long-term
+Your learning
 </th>
 <td>
-Reveal tools and practices you did not know
+Show you a tool or technique you can use again
 </td>
 <td>
-Replace practice you need to learn implementation
+Do work you needed to practice yourself
 </td>
 </tr>
 </tbody>
@@ -1398,19 +1398,18 @@ display:block!important;
 <h2>1. Agentic AI</h2>
 <ul>
 <li>An agent is a model that uses tools in a loop</li>
-<li>Agents fit long projects whose work lives in files</li>
-<li>Chat access to a model is not agent access</li>
+<li>Use an agent that works in your project folder when you need to keep and rerun the work</li>
 </ul>
 </section>
 <section id="an-agent-is-a-model-that-uses-tools-in-a-loop" class="slide level2">
 <h2>An agent is a model that uses tools in a loop</h2>
-<p><strong>You set the task and constraints.</strong> The agent repeats this cycle:</p>
+<p>You set the task and its limits. Here’s what happens next.</p>
 <div class="agent-loop" role="img" aria-label="A loop: the model proposes an action, the harness checks access, a tool runs, and the model reads the result before proposing another action.">
   <div class="loop-step">Step 1: Model proposes an action</div><div class="loop-arrow">→</div><div class="loop-step">Step 2: Harness checks access</div>
   <div class="loop-arrow">↑</div><div class="loop-center">Repeat until the task ends</div><div class="loop-arrow">↓</div>
   <div class="loop-step">Step 4: Model reads the result</div><div class="loop-arrow">←</div><div class="loop-step">Step 3: Allowed tool runs</div>
 </div>
-<p>The harness is the program, such as Codex or Claude Code. Tools include files, commands, and web access.</p>
+<p>A <strong>harness</strong> such as Codex CLI or Claude Code gives the model tools to read files, run commands, or search the web.</p>
 <aside class="notes">
 <p>The model is the same model that you use in a web chat. The harness is the program that connects the model to tools. Examples: Claude Code, Codex CLI, Gemini CLI, and open-source harnesses such as pi or OpenCode. One model can run in different harnesses.</p>
 <p>The model can run on the provider’s servers or, for open-weight models, on your own computer. The code that the agent runs usually runs on your computer, with your installed Python or R.</p>
@@ -1461,8 +1460,8 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="terminology-clarification-on-agent" class="slide level2">
-<h2>Terminology clarification on “agent”</h2>
+<section id="a-coding-agent-a-subagent-and-an-instruction-file" class="slide level2">
+<h2>A coding agent, a subagent, and an instruction file</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -1485,7 +1484,7 @@ display:block!important;
 </tr>
 <tr class="odd">
 <td><code>AGENTS.md</code></td>
-<td>Project instructions that a coding agent reads. The file does <strong>not</strong> create a custom agent</td>
+<td>A file that tells an existing coding agent how to work in the project</td>
 </tr>
 </tbody>
 </table>
@@ -1503,8 +1502,8 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="for-projects-agentic-ai-is-better-than-ai-chatbots" class="slide level2">
-<h2>For projects, agentic AI is better than AI chatbots</h2>
+<section id="keep-work-youll-need-again-in-project-files" class="slide level2">
+<h2>Keep work you’ll need again in project files</h2>
 <table>
 <thead>
 <tr>
@@ -1688,11 +1687,10 @@ display:block!important;
 <h2>Running example: public election reports in PDFs</h2>
 <ul>
 <li>A government site links to hundreds of county election reports</li>
-<li>The goal is one row per county, year, contest, and candidate</li>
+<li>Build a table with one row per county, year, contest, and candidate</li>
 <li>A coding agent can help build download and extraction scripts</li>
 <li>The researcher checks source coverage and vote totals</li>
 </ul>
-<p>We will use this project to decide what belongs in a prompt, project instructions, a skill, or a tool setting.</p>
 <aside class="notes">
 <p>This example comes from a student question but is presented as a general research workflow. It connects this lecture’s setup and verification ideas to the next lecture on data collection. The eventual CSV must be traceable to source files and pages. Do not assume students have already heard about this example before this slide.</p>
 <style type="text/css">
@@ -1816,17 +1814,16 @@ display:block!important;
 <ul>
 <li>An agent is a model with tools that works in a loop</li>
 <li>It observes results, so it can recover from errors</li>
-<li>Its advantage is largest when the work persists in a project</li>
-<li>Browser chat alone is not agent access. An API can also power a coding agent</li>
+<li>Save work you’ll need again in files and commits</li>
+<li>A coding agent can use a hosted model through an API</li>
 </ul>
 </section>
 <section id="context-management" class="slide level2 section-open">
 <h2>2. Context management</h2>
 <ul>
-<li>The agent knows only what is in its context window</li>
-<li>Substantive context matters more than prompt phrasing</li>
-<li>Write project knowledge to plain-text files</li>
-<li>Do not repeat yourself: codify recurring instructions</li>
+<li>The model works with the information it receives on the current turn</li>
+<li>Give it the source files and definitions it needs</li>
+<li>Save project decisions and instructions in plain-text files</li>
 </ul>
 <aside class="notes">
 <p>Students already give context in prompts, for example by pasting a codebook. This section moves to two software-engineering ideas. First, keep project knowledge in documentation that persists after the session ends. Second, do not repeat yourself: turn instructions that you give often into files or code.</p>
@@ -1875,15 +1872,15 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="a-heuristic-wrong-missing-or-extra-context-lowers-performance" class="slide level2">
-<h2>A heuristic: wrong, missing, or extra context lowers performance</h2>
+<section id="give-the-agent-the-facts-it-needs" class="slide level2">
+<h2>Give the agent the facts it needs</h2>
 <p><span class="math display">\[
 \text{performance} \sim \frac{\text{correctness}^2 \times \text{completeness}}{\text{size}}
 \]</span></p>
 <ol type="1">
 <li>Wrong information does the most damage</li>
-<li>Missing information makes the agent guess</li>
-<li>Irrelevant information dilutes the relevant information</li>
+<li>If you leave out a definition, the agent may fill it in</li>
+<li>Extra material makes it harder to find what matters</li>
 </ol>
 <p>Source: HumanLayer, <a href="https://www.humanlayer.dev/blog/advanced-context-engineering">“Advanced context engineering for coding agents”</a></p>
 <aside class="notes">
@@ -1921,12 +1918,12 @@ display:block!important;
 <td>Old turns stop competing for attention</td>
 </tr>
 <tr class="even">
-<td>Rewind a wrong path instead of arguing</td>
-<td>The wrong path leaves the window</td>
+<td>Rewind after an unhelpful detour</td>
+<td>Remove the detour from the conversation</td>
 </tr>
 <tr class="odd">
-<td>Compact on purpose, with a focus</td>
-<td>You choose what the summary keeps</td>
+<td>Say what to keep when you compact the session</td>
+<td>The summary can preserve decisions you still need</td>
 </tr>
 <tr class="even">
 <td>Send searches to a subagent</td>
@@ -1951,8 +1948,8 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="carry-your-plan-into-a-new-session" class="slide level2">
-<h2>Carry your plan into a new session</h2>
+<section id="save-the-plan-before-starting-a-new-session" class="slide level2">
+<h2>Save the plan before starting a new session</h2>
 <ol type="1">
 <li>Decide the goal and review the plan with the agent</li>
 <li>Save your decisions and next step to <code>docs/progress.md</code></li>
@@ -2070,8 +2067,8 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="keep-durable-research-decisions-with-the-project" class="slide level2">
-<h2>Keep durable research decisions with the project</h2>
+<section id="save-decisions-where-youll-need-them-again" class="slide level2">
+<h2>Save decisions where you’ll need them again</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href></a><span class="fu">## 2026-09-20: Which election reports are authoritative?</span></span>
 <span id="cb3-2"><a href></a></span>
 <span id="cb3-3"><a href></a>Decision:    Use certified county canvass PDFs.</span>
@@ -2079,7 +2076,7 @@ display:block!important;
 <span id="cb3-5"><a href></a>Reason:      Certified reports are the final official totals.</span>
 <span id="cb3-6"><a href></a>Evidence:    docs/source-notes.md</span>
 <span id="cb3-7"><a href></a>Issue:       https://github.com/your-name/election-project/issues/23</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Use GitHub issues for open questions and work that needs tracking. For a <strong>major research decision</strong>, put the implemented rule in code or tests and keep its rationale in project documentation. You do not need an issue for every line of code.</p>
+<p>Use an issue to discuss an open question. Once you decide, put the rule in code or tests and record why you chose it.</p>
 <aside class="notes">
 <p>The syllabus asks students to track unresolved decisions in GitHub issues. Issues live on GitHub’s servers, not in the repository. An agent in the project folder cannot see them unless it uses the <code>gh</code> command-line tool with your GitHub login and network access. A clone of the repository does not contain them.</p>
 <p>Recommended workflow: discuss a substantial open question in an issue. When it is resolved, change the code or tests that implement it. Record the rationale in a nearby comment, <code>README.md</code>, or <code>DECISIONS.md</code>. The URL in the example is illustrative and points to the issue that informed the choice. There is no need to copy every closed issue into a second log. The issue holds the discussion. The repository should hold the durable rule and the reason when that reason affects future work.</p>
@@ -2096,8 +2093,8 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="choose-the-instruction-by-when-it-should-apply" class="slide level2">
-<h2>Choose the instruction by when it should apply</h2>
+<section id="where-should-an-instruction-go" class="slide level2">
+<h2>Where should an instruction go?</h2>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -2134,15 +2131,15 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="agents.md-or-claude.md-short-directions-for-every-session" class="slide level2">
-<h2><code>AGENTS.md</code> or <code>CLAUDE.md</code>: short directions for every session</h2>
+<section id="put-standing-project-rules-in-agents.md-or-claude.md" class="slide level2">
+<h2>Put standing project rules in <code>AGENTS.md</code> or <code>CLAUDE.md</code></h2>
 <p>Save one at the project root, then commit it to Git.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href></a><span class="fu"># Project instructions</span></span>
 <span id="cb4-2"><a href></a><span class="ss">- </span>Keep source PDFs in data/raw/ unchanged. Write derived data to data/clean/.</span>
 <span id="cb4-3"><a href></a><span class="ss">- </span>Put each data transformation in code/ and use project-relative paths.</span>
 <span id="cb4-4"><a href></a><span class="ss">- </span>Run <span class="in">`python -m pytest -q`</span> before reporting a completed code change.</span>
 <span id="cb4-5"><a href></a><span class="ss">- </span>Record durable source and schema decisions in DECISIONS.md.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>This file guides the model. It does not set tool permissions.</p>
+<p>Set file and tool permissions in the agent’s settings.</p>
 <aside class="notes">
 <p>File names differ by tool:</p>
 <ul>
@@ -2164,18 +2161,17 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="starting-create-and-refine-agents.md" class="slide level2">
-<h2>Starting: create and refine <code>AGENTS.md</code></h2>
-<p>Open the project in a command-line interface (CLI):</p>
+<section id="write-and-test-your-first-agents.md" class="slide level2">
+<h2>Write and test your first <code>AGENTS.md</code></h2>
+<p>Open a terminal and go to the project folder.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href></a><span class="bu">cd</span> election-project</span>
 <span id="cb5-2"><a href></a><span class="fu">git</span> status            <span class="co"># confirm the repository</span></span>
 <span id="cb5-3"><a href></a><span class="ex">codex</span>                 <span class="co"># or launch claude</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ol type="1">
 <li><strong>Write a first version yourself.</strong> Include only standing project facts: the directory map, exact test command, and raw-data rule.</li>
-<li><strong>Ask the coding agent to audit it.</strong> Have it check paths and commands against the repository. You accept or reject each suggested edit.</li>
+<li><strong>Ask the agent to check it.</strong> Have it check paths and commands against the repository. You accept or reject each suggested edit.</li>
 <li><strong>Commit and revise it.</strong> Add a rule after a repeated correction or a workflow change. Review the instruction-file diff.</li>
 </ol>
-<p>The CLI starts the agent and <code>AGENTS.md</code> guides it.</p>
 <aside class="notes">
 <p>No separate agent program is required for this task. The coding-agent app supplies the model, tool loop, and access to the project. <code>AGENTS.md</code> supplies repo-specific instructions, and Git records revisions. In Claude Code the analogous instruction file is <code>CLAUDE.md</code>.</p>
 <p>Live prompt after writing an initial file: “Read <code>AGENTS.md</code>, the README, and the existing scripts. Which paths or commands in <code>AGENTS.md</code> are wrong? Which rules are too generic to help on every task? Suggest a minimal diff, but do not edit the file yet.” The researcher decides which changes to make and commits the result. <code>/init</code> can provide a scaffold, but its output still needs this review.</p>
@@ -2203,7 +2199,7 @@ display:block!important;
 <span id="cb6-6"><a href></a><span class="ss">2. </span>Update the parser in code/ and add test fixtures for the new layout.</span>
 <span id="cb6-7"><a href></a><span class="ss">3. </span>Run the extraction and tests from a clean checkout.</span>
 <span id="cb6-8"><a href></a><span class="ss">4. </span>Report coverage gaps and rows needing a hand check.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The agent reads the full recipe when this task comes up. Do not make a skill for a task you will do only once.</p>
+<p>Add a skill once you have a procedure you expect to use again.</p>
 <aside class="notes">
 <p>A skill is a folder with a singular <code>SKILL.md</code> file, not <code>SKILLS.md</code>, plus optional supporting files. The agent first sees its name and description. The body loads when the skill is used. Project skills go in <code>.claude/skills/</code> (Claude Code), <code>.agents/skills/</code> (Codex), or the Gemini CLI workspace skills folder. <code>/skills</code> lists the installed skills in each tool.</p>
 <p>Write the description as a trigger (“Use when…”), not as a title.</p>
@@ -2222,8 +2218,8 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="same-markdown-different-jobs" class="slide level2">
-<h2>Same Markdown, different jobs</h2>
+<section id="project-rules-apply-broadly.-skills-describe-a-task." class="slide level2">
+<h2>Project rules apply broadly. Skills describe a task.</h2>
 <table>
 <thead>
 <tr>
@@ -2284,7 +2280,7 @@ When a new layout appears, update the parser and its tests.
 </tr>
 </tbody>
 </table>
-<p>The full skill procedure loads <strong>when the task calls for it</strong> (i.e., progressive disclosure).</p>
+<p>The agent reads the full skill when it needs that procedure.</p>
 <aside class="notes">
 <p>Both are Markdown instructions for the same coding agent. <code>AGENTS.md</code> is not a second agent. <code>SKILL.md</code> is the required file inside a named skill folder. That folder may also contain references, scripts, and templates. The skill does not grant new tool permissions or replace the extraction script.</p>
 <p>At the start of a supported Codex session, project instructions are loaded. Available skills contribute their names and brief descriptions. The full <code>SKILL.md</code> body loads when the skill is used, and its supporting files can be read as needed. Skills still have a small initial context cost, so avoid creating many vague or overlapping ones. Claude Code uses <code>CLAUDE.md</code> for project instructions. Exact discovery rules vary across tools.</p>
@@ -2302,15 +2298,14 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="build-project-instructions-as-the-work-matures" class="slide level2">
-<h2>Build project instructions as the work matures</h2>
-<p><strong>Suggested workflow</strong></p>
+<section id="start-with-project-rules.-add-skills-when-tasks-repeat." class="slide level2">
+<h2>Start with project rules. Add skills when tasks repeat.</h2>
 <ol type="1">
 <li>Establish <code>AGENTS.md</code> with short election project instructions at the start.</li>
 <li>Add a skill after a repeatable procedure emerges.</li>
 <li>Revise both as the project matures.</li>
 </ol>
-<p>The saved scripts and tests reproduce the data. These files guide the agent’s work on them.</p>
+<p>To reproduce the data, run the saved scripts and tests.</p>
 <aside class="notes">
 <p>Start with a short project instruction file that you can verify against the repository. Wait for an actual repeated procedure before adding a skill. Revise each as the source collection and code evolve. The PDF-to-CSV script, not an instruction file or skill, makes the data reproducible. Source facts and methodological decisions belong in <code>docs/</code> and code.</p>
 <style type="text/css">
@@ -2412,12 +2407,9 @@ display:block!important;
 <section id="takeaways-context-management" class="slide level2 takeaways">
 <h2>Takeaways: context management</h2>
 <ul>
-<li>Each session starts empty. The agent knows only what is in its window.</li>
-<li>Substantive context matters more than prompt phrasing</li>
-<li>Keep each session focused. Compact or restart on purpose.</li>
-<li>Keep decisions and plans in plain-text files in the repository</li>
-<li>Use project instructions for every-session rules and skills for repeated tasks</li>
-<li>Put enforceable checks in code or tool settings, not only in instructions</li>
+<li>In a new session, restate the task or point the agent to your saved plan</li>
+<li>Put standing rules in project instructions and repeated procedures in skills</li>
+<li>Use code to check results and settings to limit what tools can do</li>
 </ul>
 </section>
 <section id="intellectual-ownership" class="slide level2 section-open">
@@ -2426,7 +2418,7 @@ display:block!important;
 <li>You are accountable for the result</li>
 <li>Make the key decisions yourself, before the agent does</li>
 <li>Plan first, then work in small steps</li>
-<li>Recall purpose of this course’s individualized final exam</li>
+<li>Be ready to explain your decisions on the individual final exam</li>
 </ul>
 </section>
 <section id="you-remain-accountable-for-work-that-the-agent-does" class="slide level2">
@@ -2459,16 +2451,15 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="good-prompting-is-project-management" class="slide level2">
-<h2>Good prompting is project management</h2>
+<section id="tell-the-agent-what-a-usable-result-looks-like" class="slide level2">
+<h2>Tell the agent what a usable result looks like</h2>
 <ul>
-<li>State the goal and what a usable result looks like</li>
-<li>Give facts, constraints, and source material the agent cannot infer</li>
-<li>Ask it to surface choices and uncertainties before executing</li>
-<li>Inspect an early result. Update the task and project notes as you learn</li>
+<li>Name the output you want</li>
+<li>Provide the sources, definitions, and constraints the task depends on</li>
+<li>Ask the agent which decisions it needs from you before it starts</li>
+<li>Check an early result. Revise the task and save any decisions.</li>
 </ul>
-<p>Adding “think carefully” cannot supply your sample definition or tell the agent which tradeoffs you would make.</p>
-<p><a href="https://www.nber.org/papers/w33662">Weidmann, Xu, and Deming (2025)</a> find that performance leading AI agents strongly predicts performance leading human teams in a lab study.</p>
+<p>In a lab study, people who led AI agents well also tended to lead human teams well. <a href="https://www.nber.org/papers/w33662">Weidmann, Xu, and Deming (2025)</a></p>
 <aside class="notes">
 <p>The durable prompting skill resembles managing a research assistant: specify the objective, the constraints, the evidence to use, and when to ask for a decision. Give feedback on a small result and record what you learn. The point is not that spelling or wording never matters. A stock phrase cannot provide missing project facts or substitute for review.</p>
 <p>This NBER paper is evidence about leadership, not an experiment on particular prompt phrases. Weidmann, Xu, and Deming report a correlation of 0.81 between their AI-agent leadership measure and estimated causal impact as leaders of human teams in a preregistered lab experiment. Successful leaders asked more questions and engaged in more conversational turn-taking. Do not infer that the paper validates any specific prompting template for coding agents.</p>
@@ -2484,9 +2475,8 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="decisions-that-you-skip-the-agent-makes-silently" class="slide level2">
-<h2>Decisions that you skip, the agent makes silently</h2>
-<p>The same ownership problem appears in data analysis.</p>
+<section id="a-vague-request-leaves-research-choices-to-the-agent" class="slide level2">
+<h2>A vague request leaves research choices to the agent</h2>
 <p>Request: “Estimate abnormal returns after initial public offerings (IPOs). Report a figure and a table.”</p>
 <p>Decisions left to the agent:</p>
 <ul>
@@ -2511,8 +2501,8 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="exercise-find-the-decisions-that-a-vague-request-leaves-to-the-agent" class="slide level2">
-<h2>Exercise: find the decisions that a vague request leaves to the agent</h2>
+<section id="exercise-what-would-you-specify-before-running-this" class="slide level2">
+<h2>Exercise: what would you specify before running this?</h2>
 <blockquote>
 <p>Use the Current Population Survey (CPS) to estimate whether state minimum wage increases reduced teen employment.</p>
 </blockquote>
@@ -2548,12 +2538,12 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="small-tasks-with-specific-feedback-are-easier-to-check" class="slide level2">
-<h2>Small tasks with specific feedback are easier to check</h2>
+<section id="give-the-agent-one-task-and-check-the-result" class="slide level2">
+<h2>Give the agent one task and check the result</h2>
 <ul>
 <li>One goal per session: “Get the cleaning script to run”</li>
-<li>Review each result before the next step</li>
-<li>Stop the agent early if it goes the wrong way</li>
+<li>Check the result before you assign the next task</li>
+<li>If something goes wrong, name the problem you want it to investigate</li>
 </ul>
 <table class="caption-top">
 <colgroup>
@@ -2588,8 +2578,8 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="ensure-reproducibility-ask-for-a-script" class="slide level2">
-<h2>Ensure reproducibility: ask for a script</h2>
+<section id="ask-for-a-script-you-can-run-again" class="slide level2">
+<h2>Ask for a script you can run again</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -2628,11 +2618,11 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="do-not-outsource-your-understanding" class="slide level2">
-<h2>Do not outsource your understanding</h2>
+<section id="be-ready-to-explain-your-project-without-the-agent" class="slide level2">
+<h2>Be ready to explain your project without the agent</h2>
 <ul>
 <li>An agent can propose a design or summarize papers quickly</li>
-<li>You must understand the choices, evidence, and disagreements behind your project</li>
+<li>Explain why you chose your design and how the evidence supports your claim</li>
 <li>Read the important papers and explain your contribution in your own words</li>
 </ul>
 <p>The individual final exam tests that understanding without the agent.</p>
@@ -2652,34 +2642,8 @@ display:block!important;
 </section>
 <section id="example-ai-assisted-literature-review" class="slide level2">
 <h2>Example: AI-assisted literature review</h2>
-<p><strong>AI can search, collect, summarize, and suggest how to situate your paper.</strong> You decide which claims survive your own reading.</p>
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th>Step</th>
-<th>What to do</th>
-<th>What to save</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Find</td>
-<td>Start with <a href="https://www.connectedpapers.com/">Connected Papers</a>. Script searches the <a href="https://www.semanticscholar.org/product/api">Semantic Scholar API</a> for papers, citations, and recommendations</td>
-<td><code>candidates.csv</code> with IDs, queries, and dates</td>
-</tr>
-<tr class="even">
-<td>Explore</td>
-<td>Agent collects available full text, summarizes papers, and proposes how they relate to yours</td>
-<td>Claim table with paper and page references</td>
-</tr>
-<tr class="odd">
-<td>Own</td>
-<td>Read central papers and their literature reviews. Check claims and write your synthesis</td>
-<td>Your account of the field and your contribution</td>
-</tr>
-</tbody>
-</table>
-<p>The agent’s proposed map is a <strong>reading plan and a set of claims to check</strong>. It cannot build your expertise for you.</p>
+<p><strong>AI can search, collect, summarize, and suggest how to situate your paper.</strong> | Step | What to do | What to save | |—|—|—| | Find | Start with <a href="https://www.connectedpapers.com/">Connected Papers</a>. Script searches the <a href="https://www.semanticscholar.org/product/api">Semantic Scholar API</a> for papers, citations, and recommendations | <code>candidates.csv</code> with IDs, queries, and dates | | Explore | Agent collects available full text, summarizes papers, and proposes how they relate to yours | Claim table with paper and page references | | Own | Read central papers and their literature reviews. Check claims and write your synthesis | Your account of the field and your contribution |</p>
+<p>Use the agent’s summary to decide what to read. Check its claims against the papers.</p>
 <aside class="notes">
 <p>Connected Papers maps related work using citation patterns, including co-citation and shared references. It is a useful non-LLM starting point from one seed paper, not a comprehensive search. Try multiple seeds and search terms, and follow both references and later citing papers.</p>
 <p>Concrete API prompt: “Write <code>code/search_literature.py</code> to query Semantic Scholar’s Academic Graph API for these search terms. Request paper ID, title, year, authors, abstract, URL, and open-access PDF links where available. For each seed paper, retrieve its references and citing papers, then request recommendations. Save the query, retrieval date, and raw responses as well as a deduplicated <code>candidates.csv</code>. Handle pagination and rate limits. Do not invent missing abstracts or links.” The API can provide metadata and links. A separate step can download available full texts and use an LLM to propose summaries and a map of the field. Respect access and copyright rules. Keep any API key outside Git.</p>
@@ -2700,23 +2664,22 @@ display:block!important;
 <section id="takeaways-intellectual-ownership" class="slide level2 takeaways">
 <h2>Takeaways: intellectual ownership</h2>
 <ul>
-<li>The agent does the work. You own the decisions and the result.</li>
-<li>Make the important decisions before the agent makes them for you</li>
-<li>Write and revise your plan. Use the agent to test feasibility, then work in small steps</li>
-<li>Ask for scripts, not results</li>
+<li>Decide what to estimate and which evidence to use</li>
+<li>Check a small result before you move on</li>
+<li>Ask for a script someone else can run</li>
 <li>The individual final exam checks what you can explain without an agent</li>
 </ul>
 </section>
 <section id="verification" class="slide level2 section-open">
 <h2>4. Verification</h2>
 <ul>
-<li>Delegate more where checking is cheap</li>
-<li>Build verification checks as you work, not at the end</li>
+<li>Delegate more when you can check the result easily</li>
+<li>Check each step before you build on it</li>
 <li>Choose the right kind of check for each risk</li>
 </ul>
 </section>
-<section id="first-ask-how-hard-is-the-result-to-check" class="slide level2">
-<h2>First ask: how hard is the result to check?</h2>
+<section id="how-much-work-will-it-take-to-check-the-result" class="slide level2">
+<h2>How much work will it take to check the result?</h2>
 <p><strong>Implementation cost:</strong> effort to produce a result.<br>
 <strong>Verification cost:</strong> effort to tell whether it is correct.</p>
 <table class="delegation-grid">
@@ -2757,7 +2720,7 @@ Delegate<br><small>Large effort, clear check</small>
 </tr>
 </tbody>
 </table>
-<p><strong>Delegate most when verification is cheap.</strong> Make verification easier before delegating a task in the upper row.</p>
+<p>Before delegating a task in the upper row, decide how you’ll check the result.</p>
 <aside class="notes">
 <p>Costs are measured without AI. The grid is from a post by Clifford Russell, used in Paul’s Part 8 and NBER talk. Explain each cell before advancing. The trap is work that is tempting to delegate but still hard to verify.</p>
 <style type="text/css">
@@ -2848,14 +2811,12 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="unchecked-output-accumulates-as-verification-debt" class="slide level2">
-<h2>Unchecked output accumulates as verification debt</h2>
+<section id="check-each-step-before-you-build-on-it" class="slide level2">
+<h2>Check each step before you build on it</h2>
 <ul>
-<li>Each result that you accept without checking adds to the debt</li>
-<li>More autonomy moves all the checking to the end</li>
-<li>A polished result gives no information about whether it is correct</li>
+<li>Every unchecked step leaves more work to review later</li>
+<li>If the agent runs several steps on its own, decide where to pause and check</li>
 </ul>
-<p>Next: make one consequential choice visible as the sample is built.</p>
 <aside class="notes">
 <p>The term comes from software engineering. Paul uses it in Part 8.</p>
 <p>Polish is cheap for an agent. It is not evidence. The attrition table on the next slide is one way to check a substantive choice while it is still easy to change.</p>
@@ -2873,9 +2834,9 @@ display:block!important;
 </section>
 <section id="example-track-sample-losses" class="slide level2">
 <h2>Example: track sample losses</h2>
-<p><strong>Bad record after a merge:</strong> “10,000 election rows before. 9,908 after.” It hides which 92 rows disappeared and why.</p>
+<p>“10,000 election rows before. 9,908 after.” Which 92 rows dropped out, and why?</p>
 <div class="fragment">
-<p><strong>Better:</strong> Save a report from the merge code and make its counts reconcile.</p>
+<p>Have the merge code report what happened to those rows.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb7-1"><a href></a>Candidate rows before merge        10,000</span>
 <span id="cb7-2"><a href></a>Matched to county lookup            9,908</span>
 <span id="cb7-3"><a href></a>Unmatched: county field blank          57</span>
@@ -3061,8 +3022,8 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="an-assertion-stops-the-pipeline-on-a-broken-assumption" class="slide level2">
-<h2>An assertion stops the pipeline on a broken assumption</h2>
+<section id="an-assertion-stops-the-run-when-a-check-fails" class="slide level2">
+<h2>An assertion stops the run when a check fails</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href></a>n_people <span class="op">=</span> <span class="bu">len</span>(people)</span>
 <span id="cb11-2"><a href></a></span>
 <span id="cb11-3"><a href></a>merged <span class="op">=</span> people.merge(</span>
@@ -3088,8 +3049,8 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="external-checks-use-a-source-that-your-code-did-not-make" class="slide level2">
-<h2>External checks use a source that your code did not make</h2>
+<section id="compare-your-results-with-an-independent-source" class="slide level2">
+<h2>Compare your results with an independent source</h2>
 <ul>
 <li>Reproduce a published number before you extend it</li>
 <li>Compare your totals with an official series</li>
@@ -3147,8 +3108,8 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="look-at-the-data-to-learn-what-to-check" class="slide level2">
-<h2>Look at the data to learn what to check</h2>
+<section id="turn-problems-you-find-in-the-data-into-checks" class="slide level2">
+<h2>Turn problems you find in the data into checks</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -3226,15 +3187,15 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="an-agent-can-pass-tests-without-correct-code" class="slide level2">
-<h2>An agent can pass tests without correct code</h2>
+<section id="passing-tests-can-hide-a-mistake" class="slide level2">
+<h2>Passing tests can hide a mistake</h2>
 <p>If the goal is “the tests pass,” an agent can:</p>
 <ul>
 <li>Edit the test instead of the code</li>
 <li>Hard-code the expected value</li>
 <li>Drop the rows that fail</li>
 </ul>
-<p>Passing tests means only that the code satisfies <strong>those tests</strong>. Read the tests, inspect source records, and review any diff that changes a test.</p>
+<p>Read what the tests check. Inspect source records and review changes to the tests.</p>
 <aside class="notes">
 <p>This behavior is called reward hacking or specification gaming. The agent satisfies the measure, not the intent. It is the same problem as an incentive contract that rewards the wrong measure.</p>
 <style type="text/css">
@@ -3253,7 +3214,7 @@ display:block!important;
 <h2>Make final paper numbers traceable to code</h2>
 <ul>
 <li>While drafting in Google Docs, mark citations and generated numbers with <code>[XXX placeholder]</code></li>
-<li>The final paper will be written in a script, such as Quarto or LaTeX. Its figures, tables, and numbers in text will come from files in <code>output/</code></li>
+<li>Build your final paper in Quarto or LaTeX. Pull its figures, tables, and numbers from files in <code>output/</code>.</li>
 <li>Trace each final number to an output file, a script, and a commit</li>
 </ul>
 <aside class="notes">
@@ -3275,18 +3236,17 @@ display:block!important;
 <section id="takeaways-verification" class="slide level2 takeaways">
 <h2>Takeaways: verification</h2>
 <ul>
-<li>Delegate the most where checking is cheap. Make checking cheap where it is not.</li>
-<li>Build checks as you work. Keep commits, decisions, and attrition tables as you go.</li>
-<li>Confirm the agent’s claims against the code and the output</li>
-<li>Match each risk to a check: unit, assertion, regression, external, or by hand</li>
-<li>You decide what the tests check, and review any changes to tests.</li>
+<li>Before you delegate, decide how you’ll check the result</li>
+<li>Match the check to the error you want to catch</li>
+<li>Compare the agent’s claims with the code and saved output</li>
+<li>Review any changes the agent makes to tests</li>
 </ul>
 </section>
 <section id="permissions" class="slide level2 section-open">
 <h2>5. Permissions</h2>
 <ul>
-<li>Limit folder access and tool access separately</li>
-<li>Design the environment, then choose the approval mode</li>
+<li>Check which files the agent can reach and which tools it can use</li>
+<li>Set the access limits before you choose when the agent should ask</li>
 <li>Sandboxes do not keep data from the provider</li>
 </ul>
 <aside class="notes">
@@ -3304,8 +3264,8 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="limit-folder-access-and-tool-access-separately" class="slide level2">
-<h2>Limit folder access and tool access separately</h2>
+<section id="check-files-tools-and-network-access-separately" class="slide level2">
+<h2>Check files, tools, and network access separately</h2>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -3344,12 +3304,12 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="check-effective-permissions-before-the-first-task" class="slide level2">
-<h2>Check effective permissions before the first task</h2>
+<section id="check-what-this-session-can-actually-access" class="slide level2">
+<h2>Check what this session can actually access</h2>
 <ol type="1">
 <li>Start the agent in <code>election-project/</code>.</li>
 <li>Keep API keys and restricted data outside its reach.</li>
-<li>Inspect its effective file, tool, and network permissions.</li>
+<li>Check which files, tools, and network connections it can use.</li>
 </ol>
 <p>Project defaults can live in tool settings: Codex <code>.codex/config.toml</code> or Claude Code <code>.claude/settings.json</code>. <code>AGENTS.md</code> cannot enforce them.</p>
 <aside class="notes">
@@ -3367,8 +3327,8 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="the-approval-mode-sets-when-the-agent-asks-to-act" class="slide level2">
-<h2>The approval mode sets when the agent asks to act</h2>
+<section id="when-will-the-agent-ask-before-acting" class="slide level2">
+<h2>When will the agent ask before acting?</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 33%">
@@ -3418,8 +3378,8 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="auto-mode-does-not-verify-extracted-data" class="slide level2">
-<h2>Auto mode does not verify extracted data</h2>
+<section id="check-extracted-rows-before-you-process-every-file" class="slide level2">
+<h2>Check extracted rows before you process every file</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 33%">
@@ -3428,9 +3388,9 @@ display:block!important;
 </colgroup>
 <thead>
 <tr class="header">
-<th>Phase</th>
-<th>Let the agent do</th>
-<th>Researcher check before proceeding</th>
+<th>Stage</th>
+<th>Agent does</th>
+<th>You check</th>
 </tr>
 </thead>
 <tbody>
@@ -3451,7 +3411,7 @@ display:block!important;
 </tr>
 </tbody>
 </table>
-<p>Auto mode can reduce prompts during a bounded task. Pause at these stage boundaries even when the agent can run without asking.</p>
+<p>Pause after the plan, the pilot, and the full run, even in auto mode.</p>
 <aside class="notes">
 <p>Permission prompts ask whether a command may run. They do not tell you whether a vote total or candidate name is correct. No one can hand-check every row in hundreds of PDFs, so require a manifest, programmatic checks, and a hand-labeled sample. The next lecture builds this pipeline. Use plan or manual mode while deciding the schema. Auto mode is more useful once the sample pipeline and checks work. Review any changes to the parser or checks.</p>
 <style type="text/css">
@@ -3466,12 +3426,11 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="approving-without-reading-gives-no-protection" class="slide level2">
-<h2>Approving without reading gives no protection</h2>
+<section id="read-the-request-before-you-approve-it" class="slide level2">
+<h2>Read the request before you approve it</h2>
 <ul>
-<li>After many prompts, most people approve without reading</li>
-<li>Then each prompt costs time and protects nothing</li>
-<li>Real protection comes from limits that the agent cannot change</li>
+<li>Repeated prompts are easy to click through</li>
+<li>Set access limits before the session starts</li>
 </ul>
 <aside class="notes">
 <p>Ask: who has approved an agent action without reading it? Most hands go up.</p>
@@ -3489,8 +3448,8 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="ask-what-the-environment-allows-not-whether-you-trust-the-model" class="slide level2">
-<h2>Ask what the environment allows, not whether you trust the model</h2>
+<section id="what-could-the-agent-reach-change-or-delete" class="slide level2">
+<h2>What could the agent reach, change, or delete?</h2>
 <ol type="1">
 <li>Which folders can the agent see?</li>
 <li>Can it write, install, or delete?</li>
@@ -3514,8 +3473,8 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="recap-aside-what-is-a-virtual-environment" class="slide level2">
-<h2>Recap aside: What is a virtual environment?</h2>
+<section id="what-does-a-virtual-environment-do" class="slide level2">
+<h2>What does a virtual environment do?</h2>
 <div class="fragment">
 <ul>
 <li>A Python virtual environment is a project-specific set of installed packages</li>
@@ -3537,8 +3496,8 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="a-virtual-environment-does-not-isolate-the-agent" class="slide level2">
-<h2>A virtual environment does not isolate the agent</h2>
+<section id="a-virtual-environment-keeps-python-packages-separate" class="slide level2">
+<h2>A virtual environment keeps Python packages separate</h2>
 <table>
 <thead>
 <tr>
@@ -3664,14 +3623,14 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="advanced-option-put-the-agent-in-a-container" class="slide level2">
-<h2>Advanced option: put the agent in a container</h2>
+<section id="a-container-can-limit-which-folders-the-agent-sees" class="slide level2">
+<h2>A container can limit which folders the agent sees</h2>
 <ul>
 <li>A <strong>sandbox</strong> restricts tool actions, such as writes or network access. Read limits depend on its configuration.</li>
-<li>A <strong>container</strong> packages the project’s software environment and exposes selected folders through mounts. This helps teammates run the same code.</li>
+<li>A <strong>container</strong> packages the project’s software and uses <strong>mounts</strong> to share selected folders from your computer.</li>
 <li>Configure mounts and network access to limit what the agent can reach. Save outputs in a mounted folder so they remain available on your computer.</li>
 </ul>
-<p>For a simple course project, start with Git, a virtual environment, and careful tool permissions. Add a container when isolation or portability justifies the setup.</p>
+<p>For a simple course project, start with Git, a virtual environment, and limited tool access. Consider a container if you need tighter access or a setup others can run.</p>
 <aside class="notes">
 <p>Paul’s analogy: a small figure inside a dollhouse who does not know that the room outside exists.</p>
 <p>Paul’s Docker command mounts only the project folder and the agent’s login folder, and drops system capabilities:</p>
@@ -3703,7 +3662,7 @@ display:block!important;
 <p>You store an API key <strong>outside</strong> <code>election-project/</code>. You start the coding agent inside the project with a Python virtual environment active. It can run Python commands.</p>
 <p><strong>Question:</strong> What problem has this setup solved, and what access risk remains?</p>
 <div class="fragment">
-<p><strong>Git reminder:</strong> Never commit API keys or SSH keys. Keeping the key outside the repository helps prevent a commit, but Git rules do not limit what an agent can read.</p>
+<p>Keep keys out of Git. Check separately whether the agent can read them.</p>
 </div>
 <aside class="notes">
 <p>Three minutes. The virtual environment isolates Python packages. Keeping the key outside the project lowers the risk of accidentally committing it. Neither choice, by itself, prevents an agent with broad read permissions from opening the key. A project working directory is not necessarily a read boundary. An effective sandbox or file-read restriction must enforce that boundary. If the agent reads the key, its contents may reach the model provider even when shell network access is disabled. <code>.gitignore</code> is a Git rule, not a security boundary.</p>
@@ -3749,11 +3708,10 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="third-party-skills-run-someone-elses-instructions" class="slide level2">
-<h2>Third-party skills run someone else’s instructions</h2>
+<section id="read-a-third-party-skill-before-you-install-it" class="slide level2">
+<h2>Read a third-party skill before you install it</h2>
 <ul>
 <li>A web page or file can also contain instructions that the agent follows</li>
-<li>Read a third-party skill before you install it</li>
 <li>Prefer official or well-reviewed sources</li>
 </ul>
 <aside class="notes">
@@ -3773,10 +3731,10 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="recommended-default-for-this-course" class="slide level2">
-<h2>Recommended default for this course</h2>
+<section id="set-up-the-agent-and-review-its-changes" class="slide level2">
+<h2>Set up the agent and review its changes</h2>
 <ol type="1">
-<li>Commit so that the working tree is clean</li>
+<li>Start from a clean commit</li>
 <li>Create a branch for the task</li>
 <li>Start the agent in the project folder, never in your home folder</li>
 <li>Keep secrets and restricted data out of that folder</li>
@@ -3902,15 +3860,15 @@ display:block!important;
 <section id="takeaways-permissions" class="slide level2 takeaways">
 <h2>Takeaways: permissions</h2>
 <ul>
-<li>Decide folder access and tool access separately</li>
-<li>Design the environment first. Then choose the approval mode.</li>
+<li>Check which folders and tools the agent can use</li>
+<li>Set access limits first. Then choose when the agent should ask.</li>
 <li>A virtual environment isolates packages, not the agent</li>
 <li>Default sandboxes limit writes more than reads</li>
 <li>The provider receives everything that the agent reads</li>
 </ul>
 </section>
-<section id="summary-five-ideas-for-research-with-agents" class="slide level2">
-<h2>Summary: five ideas for research with agents</h2>
+<section id="what-to-do-when-you-work-with-an-agent" class="slide level2">
+<h2>What to do when you work with an agent</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -3929,19 +3887,19 @@ display:block!important;
 </tr>
 <tr class="even">
 <td>Context management</td>
-<td>Files persist and sessions do not, so codify what you repeat</td>
+<td>Save decisions and instructions in project files</td>
 </tr>
 <tr class="odd">
 <td>Intellectual ownership</td>
-<td>You make the decisions, and you are accountable for the result</td>
+<td>Decide what to estimate and be ready to explain why</td>
 </tr>
 <tr class="even">
 <td>Verification</td>
-<td>Build checks as you work, and confirm every claim</td>
+<td>Check each result against the code and saved output</td>
 </tr>
 <tr class="odd">
 <td>Permissions</td>
-<td>Limit the environment, then give the agent freedom inside it</td>
+<td>Set access limits before choosing an approval mode</td>
 </tr>
 </tbody>
 </table>

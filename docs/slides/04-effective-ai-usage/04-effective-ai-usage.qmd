@@ -47,15 +47,15 @@ instruction versus skill distinction, the literature example, and the PDF
 verification discussion.
 :::
 
-## Cheap execution makes judgment and verification more important
+## AI can write the code. You decide what to run and check.
 
 <table>
 <thead><tr><th>Cheaper with AI</th><th class="fragment" data-fragment-index="0">More important with AI</th></tr></thead>
 <tbody>
 <tr><td>Implement a known estimator</td><td class="fragment" data-fragment-index="0">Choose a credible research design</td></tr>
 <tr><td>Clean and restructure data</td><td class="fragment" data-fragment-index="0">Identify high-value datasets</td></tr>
-<tr><td>Write and debug code</td><td class="fragment" data-fragment-index="0">Implement the right verification tests</td></tr>
-<tr><td>Make figures and tables</td><td class="fragment" data-fragment-index="0">Decide how to present the main idea efficiently</td></tr>
+<tr><td>Write and debug code</td><td class="fragment" data-fragment-index="0">Decide what the tests should catch</td></tr>
+<tr><td>Make figures and tables</td><td class="fragment" data-fragment-index="0">Choose what the reader needs to see</td></tr>
 </tbody></table>
 
 ::: {.notes}
@@ -71,14 +71,14 @@ followed existing work.
 Source: [NBER materials](https://github.com/paulgp/nber_hf_2026).
 :::
 
-## Good agent use applies established software practices
+## Use the same habits you’d use with a collaborator
 
 <table>
 <thead><tr><th>Software practice</th><th class="fragment" data-fragment-index="0">Application to agents</th></tr></thead>
 <tbody>
 <tr><td>Do not repeat yourself</td><td class="fragment" data-fragment-index="0">Put recurring instructions in files and code</td></tr>
-<tr><td>Documentation</td><td class="fragment" data-fragment-index="0">Keep durable decisions and plans in the repository</td></tr>
-<tr><td>Version control</td><td class="fragment" data-fragment-index="0">Review each agent change as a commit</td></tr>
+<tr><td>Documentation</td><td class="fragment" data-fragment-index="0">Save decisions and plans in the repository</td></tr>
+<tr><td>Version control</td><td class="fragment" data-fragment-index="0">Use commits to review one change at a time</td></tr>
 <tr><td>Testing</td><td class="fragment" data-fragment-index="0">Protect checks and review changes to them</td></tr>
 <tr><td>Least privilege</td><td class="fragment" data-fragment-index="0">Give the agent only the access it needs</td></tr>
 </tbody></table>
@@ -98,13 +98,13 @@ Each row returns later in the lecture:
 - Least privilege: Permissions
 :::
 
-## Recall purpose of this course's AI disclosure policy {.productivity-slide}
+## What did AI help you do and learn? {.productivity-slide}
 
 <table class="productivity-grid">
 <thead><tr><th></th><th>Can help</th><th>Can hurt</th></tr></thead>
 <tbody>
-<tr><th>Short-term</th><td>Iterate on code quickly</td><td>Follow a reassuring but unproductive approach</td></tr>
-<tr><th>Long-term</th><td>Reveal tools and practices you did not know</td><td>Replace practice you need to learn implementation</td></tr>
+<tr><th>The assignment</th><td>Try changes to your code quickly</td><td>Waste time on a plausible approach that fails</td></tr>
+<tr><th>Your learning</th><td>Show you a tool or technique you can use again</td><td>Do work you needed to practice yourself</td></tr>
 </tbody></table>
 
 ::: {.notes}
@@ -125,12 +125,11 @@ sentences saying what they used it for, one benefit, and one limitation.
 ## 1. Agentic AI {.section-open}
 
 - An agent is a model that uses tools in a loop
-- Agents fit long projects whose work lives in files
-- Chat access to a model is not agent access
+- Use an agent that works in your project folder when you need to keep and rerun the work
 
 ## An agent is a model that uses tools in a loop
 
-**You set the task and constraints.** The agent repeats this cycle:
+You set the task and its limits. Here’s what happens next.
 
 ```{=html}
 <div class="agent-loop" role="img" aria-label="A loop: the model proposes an action, the harness checks access, a tool runs, and the model reads the result before proposing another action.">
@@ -140,8 +139,8 @@ sentences saying what they used it for, one benefit, and one limitation.
 </div>
 ```
 
-The harness is the program, such as Codex or Claude Code. Tools include
-files, commands, and web access.
+A **harness** such as Codex CLI or Claude Code gives the model tools to
+read files, run commands, or search the web.
 
 ::: {.notes}
 The model is the same model that you use in a web chat. The harness is the
@@ -201,13 +200,13 @@ researcher must still guide and verify it.
 Source: [From an empty folder to a figure](https://paulgp.substack.com/p/from-an-empty-folder-to-a-figure).
 :::
 
-## Terminology clarification on "agent"
+## A coding agent, a subagent, and an instruction file
 
 | Phrase | What it means here |
 |---|---|
 | Coding agent | The running tool, such as Codex or Claude Code |
 | Custom agent or subagent | An optional second agent with a focused role or tools |
-| `AGENTS.md` | Project instructions that a coding agent reads. The file does **not** create a custom agent |
+| `AGENTS.md` | A file that tells an existing coding agent how to work in the project |
 
 ::: {.notes}
 The plural filename `AGENTS.md` is easy to misread. It is a convention for
@@ -219,7 +218,7 @@ Sources: [Codex project instructions](https://learn.chatgpt.com/docs/agent-confi
 and [Claude Code subagents](https://code.claude.com/docs/en/sub-agents).
 :::
 
-## For projects, agentic AI is better than AI chatbots
+## Keep work you’ll need again in project files
 
 <table>
 <thead><tr><th></th><th>Web chat with uploads</th><th class="fragment" data-fragment-index="0">Agent in a project folder</th></tr></thead>
@@ -309,12 +308,9 @@ Source: [Parley API documentation](https://parley-docs.mit.edu/).
 ## Running example: public election reports in PDFs
 
 - A government site links to hundreds of county election reports
-- The goal is one row per county, year, contest, and candidate
+- Build a table with one row per county, year, contest, and candidate
 - A coding agent can help build download and extraction scripts
 - The researcher checks source coverage and vote totals
-
-We will use this project to decide what belongs in a prompt, project
-instructions, a skill, or a tool setting.
 
 ::: {.notes}
 This example comes from a student question but is presented as a general
@@ -377,15 +373,14 @@ Leave on screen for 30 seconds. It is here for reference.
 
 - An agent is a model with tools that works in a loop
 - It observes results, so it can recover from errors
-- Its advantage is largest when the work persists in a project
-- Browser chat alone is not agent access. An API can also power a coding agent
+- Save work you’ll need again in files and commits
+- A coding agent can use a hosted model through an API
 
 ## 2. Context management {.section-open}
 
-- The agent knows only what is in its context window
-- Substantive context matters more than prompt phrasing
-- Write project knowledge to plain-text files
-- Do not repeat yourself: codify recurring instructions
+- The model works with the information it receives on the current turn
+- Give it the source files and definitions it needs
+- Save project decisions and instructions in plain-text files
 
 ::: {.notes}
 Students already give context in prompts, for example by pasting a codebook.
@@ -440,15 +435,15 @@ Optional figure: Paul's hand-drawn version, based on HumanLayer:
 Source: [Getting started](https://paulgp.substack.com/p/getting-started-with-claude-code).
 :::
 
-## A heuristic: wrong, missing, or extra context lowers performance
+## Give the agent the facts it needs
 
 $$
 \text{performance} \sim \frac{\text{correctness}^2 \times \text{completeness}}{\text{size}}
 $$
 
 1. Wrong information does the most damage
-2. Missing information makes the agent guess
-3. Irrelevant information dilutes the relevant information
+2. If you leave out a definition, the agent may fill it in
+3. Extra material makes it harder to find what matters
 
 Source: HumanLayer, ["Advanced context engineering for coding agents"](https://www.humanlayer.dev/blog/advanced-context-engineering)
 
@@ -470,8 +465,8 @@ the agent uses it with confidence.
 | Practice | Reason |
 |---|---|
 | Start a new session for each task | Old turns stop competing for attention |
-| Rewind a wrong path instead of arguing | The wrong path leaves the window |
-| Compact on purpose, with a focus | You choose what the summary keeps |
+| Rewind after an unhelpful detour | Remove the detour from the conversation |
+| Say what to keep when you compact the session | The summary can preserve decisions you still need |
 | Send searches to a subagent | Search results stay out of the main window |
 
 ::: {.notes}
@@ -495,7 +490,7 @@ to look in the parent folder. The subagent never got that instruction and
 kept trying.
 :::
 
-## Carry your plan into a new session
+## Save the plan before starting a new session
 
 1. Decide the goal and review the plan with the agent
 2. Save your decisions and next step to `docs/progress.md`
@@ -578,7 +573,7 @@ column. Paul's HMDA example keeps a metadata table inside DuckDB. Details next
 time.
 :::
 
-## Keep durable research decisions with the project
+## Save decisions where you’ll need them again
 
 ```markdown
 ## 2026-09-20: Which election reports are authoritative?
@@ -590,10 +585,8 @@ Evidence:    docs/source-notes.md
 Issue:       https://github.com/your-name/election-project/issues/23
 ```
 
-Use GitHub issues for open questions and work that needs tracking. For a
-**major research decision**, put the implemented rule in code or tests and
-keep its rationale in project documentation. You do not need an issue for
-every line of code.
+Use an issue to discuss an open question. Once you decide, put the rule in
+code or tests and record why you chose it.
 
 ::: {.notes}
 The syllabus asks students to track unresolved decisions in GitHub issues.
@@ -615,7 +608,7 @@ considered. The evidence line makes the reason checkable. The confidence line
 tells future readers what to revisit.
 :::
 
-## Choose the instruction by when it should apply
+## Where should an instruction go?
 
 | When should it apply? | Put it here |
 |---|---|
@@ -631,7 +624,7 @@ agent. File and network access are controlled separately through tool
 settings and the sandbox.
 :::
 
-## `AGENTS.md` or `CLAUDE.md`: short directions for every session
+## Put standing project rules in `AGENTS.md` or `CLAUDE.md`
 
 Save one at the project root, then commit it to Git.
 
@@ -643,7 +636,7 @@ Save one at the project root, then commit it to Git.
 - Record durable source and schema decisions in DECISIONS.md.
 ```
 
-This file guides the model. It does not set tool permissions.
+Set file and tool permissions in the agent’s settings.
 
 ::: {.notes}
 File names differ by tool:
@@ -665,9 +658,9 @@ configuration. Keep the file short. Move a multi-step procedure to a skill
 only when you actually repeat that procedure.
 :::
 
-## Starting: create and refine `AGENTS.md`
+## Write and test your first `AGENTS.md`
 
-Open the project in a command-line interface (CLI):
+Open a terminal and go to the project folder.
 
 ```bash
 cd election-project
@@ -677,12 +670,10 @@ codex                 # or launch claude
 
 1. **Write a first version yourself.** Include only standing project facts:
    the directory map, exact test command, and raw-data rule.
-2. **Ask the coding agent to audit it.** Have it check paths and commands
+2. **Ask the agent to check it.** Have it check paths and commands
    against the repository. You accept or reject each suggested edit.
 3. **Commit and revise it.** Add a rule after a repeated correction or a
    workflow change. Review the instruction-file diff.
-
-The CLI starts the agent and `AGENTS.md` guides it.
 
 ::: {.notes}
 No separate agent program is required for this task. The coding-agent app
@@ -720,8 +711,7 @@ description: Use when adapting the election parser to a new PDF layout.
 4. Report coverage gaps and rows needing a hand check.
 ```
 
-The agent reads the full recipe when this task comes up. Do not make a skill
-for a task you will do only once.
+Add a skill once you have a procedure you expect to use again.
 
 ::: {.notes}
 A skill is a folder with a singular `SKILL.md` file, not `SKILLS.md`, plus
@@ -752,7 +742,7 @@ cleaning rule goes into the parser and its tests. The audit script and parser
 can run without the agent.
 :::
 
-## Same Markdown, different jobs
+## Project rules apply broadly. Skills describe a task.
 
 <table>
 <thead><tr><th></th><th><code>AGENTS.md</code> / <code>CLAUDE.md</code></th><th class="fragment" data-fragment-index="0"><code>SKILL.md</code></th></tr></thead>
@@ -764,8 +754,7 @@ can run without the agent.
 </tbody>
 </table>
 
-The full skill procedure loads **when the task calls for it** (i.e.,
-progressive disclosure).
+The agent reads the full skill when it needs that procedure.
 
 ::: {.notes}
 Both are Markdown instructions for the same coding agent. `AGENTS.md` is not
@@ -790,16 +779,13 @@ Sources: [Codex project instructions](https://learn.chatgpt.com/docs/agent-confi
 [Chris Reddington's worked example](https://chrisreddington.com/blog/building-your-agent-toolbox/).
 :::
 
-## Build project instructions as the work matures
-
-**Suggested workflow**
+## Start with project rules. Add skills when tasks repeat.
 
 1. Establish `AGENTS.md` with short election project instructions at the start.
 2. Add a skill after a repeatable procedure emerges.
 3. Revise both as the project matures.
 
-The saved scripts and tests reproduce the data. These files guide the agent's
-work on them.
+To reproduce the data, run the saved scripts and tests.
 
 ::: {.notes}
 Start with a short project instruction file that you can verify against the
@@ -854,19 +840,16 @@ procedure, and package it as a skill once you expect to reuse it.
 
 ## Takeaways: context management {.takeaways}
 
-- Each session starts empty. The agent knows only what is in its window.
-- Substantive context matters more than prompt phrasing
-- Keep each session focused. Compact or restart on purpose.
-- Keep decisions and plans in plain-text files in the repository
-- Use project instructions for every-session rules and skills for repeated tasks
-- Put enforceable checks in code or tool settings, not only in instructions
+- In a new session, restate the task or point the agent to your saved plan
+- Put standing rules in project instructions and repeated procedures in skills
+- Use code to check results and settings to limit what tools can do
 
 ## 3. Intellectual ownership {.section-open}
 
 - You are accountable for the result
 - Make the key decisions yourself, before the agent does
 - Plan first, then work in small steps
-- Recall purpose of this course's individualized final exam
+- Be ready to explain your decisions on the individual final exam
 
 ## You remain accountable for work that the agent does
 
@@ -896,19 +879,15 @@ inside it. Choosing the question, the design, and the checks, and defending
 them, is the messy part. That part stays with the student.
 :::
 
-## Good prompting is project management
+## Tell the agent what a usable result looks like
 
-- State the goal and what a usable result looks like
-- Give facts, constraints, and source material the agent cannot infer
-- Ask it to surface choices and uncertainties before executing
-- Inspect an early result. Update the task and project notes as you learn
+- Name the output you want
+- Provide the sources, definitions, and constraints the task depends on
+- Ask the agent which decisions it needs from you before it starts
+- Check an early result. Revise the task and save any decisions.
 
-Adding "think carefully" cannot supply your sample definition or tell the
-agent which tradeoffs you would make.
-
-[Weidmann, Xu, and Deming (2025)](https://www.nber.org/papers/w33662) find that
-performance leading AI agents strongly predicts performance leading human
-teams in a lab study.
+In a lab study, people who led AI agents well also tended to lead human teams
+well. [Weidmann, Xu, and Deming (2025)](https://www.nber.org/papers/w33662)
 
 ::: {.notes}
 The durable prompting skill resembles managing a research assistant: specify
@@ -925,9 +904,7 @@ questions and engaged in more conversational turn-taking. Do not infer that
 the paper validates any specific prompting template for coding agents.
 :::
 
-## Decisions that you skip, the agent makes silently
-
-The same ownership problem appears in data analysis.
+## A vague request leaves research choices to the agent
 
 Request: "Estimate abnormal returns after initial public offerings (IPOs). Report a figure and a table."
 
@@ -949,7 +926,7 @@ Source: [Integration and collaboration](https://paulgp.substack.com/p/integratio
 and the [repository](https://github.com/paulgp/ipo-bump).
 :::
 
-## Exercise: find the decisions that a vague request leaves to the agent
+## Exercise: what would you specify before running this?
 
 > Use the Current Population Survey (CPS) to estimate whether state minimum wage increases reduced teen employment.
 
@@ -980,11 +957,11 @@ Ask two pairs to read their revisions. Point out that any choices they settle
 should be visible in the analysis code and, where helpful, `DECISIONS.md`.
 :::
 
-## Small tasks with specific feedback are easier to check
+## Give the agent one task and check the result
 
 - One goal per session: "Get the cleaning script to run"
-- Review each result before the next step
-- Stop the agent early if it goes the wrong way
+- Check the result before you assign the next task
+- If something goes wrong, name the problem you want it to investigate
 
 | Vague feedback | Specific feedback |
 |---|---|
@@ -999,7 +976,7 @@ Specific feedback gives the agent a target and gives you a way to check the
 fix.
 :::
 
-## Ensure reproducibility: ask for a script
+## Ask for a script you can run again
 
 | Request | Result |
 |---|---|
@@ -1017,10 +994,10 @@ the project could repeat them.
 Put this rule in the instruction file.
 :::
 
-## Do not outsource your understanding
+## Be ready to explain your project without the agent
 
 - An agent can propose a design or summarize papers quickly
-- You must understand the choices, evidence, and disagreements behind your project
+- Explain why you chose your design and how the evidence supports your claim
 - Read the important papers and explain your contribution in your own words
 
 The individual final exam tests that understanding without the agent.
@@ -1036,16 +1013,13 @@ workflow without treating summaries as a substitute for reading.
 ## Example: AI-assisted literature review
 
 **AI can search, collect, summarize, and suggest how to situate your paper.**
-You decide which claims survive your own reading.
-
 | Step | What to do | What to save |
 |---|---|---|
 | Find | Start with [Connected Papers](https://www.connectedpapers.com/). Script searches the [Semantic Scholar API](https://www.semanticscholar.org/product/api) for papers, citations, and recommendations | `candidates.csv` with IDs, queries, and dates |
 | Explore | Agent collects available full text, summarizes papers, and proposes how they relate to yours | Claim table with paper and page references |
 | Own | Read central papers and their literature reviews. Check claims and write your synthesis | Your account of the field and your contribution |
 
-The agent's proposed map is a **reading plan and a set of claims to check**.
-It cannot build your expertise for you.
+Use the agent’s summary to decide what to read. Check its claims against the papers.
 
 ::: {.notes}
 Connected Papers maps related work using citation patterns, including
@@ -1081,19 +1055,18 @@ Sources: [Semantic Scholar API tutorial](https://www.semanticscholar.org/product
 
 ## Takeaways: intellectual ownership {.takeaways}
 
-- The agent does the work. You own the decisions and the result.
-- Make the important decisions before the agent makes them for you
-- Write and revise your plan. Use the agent to test feasibility, then work in small steps
-- Ask for scripts, not results
+- Decide what to estimate and which evidence to use
+- Check a small result before you move on
+- Ask for a script someone else can run
 - The individual final exam checks what you can explain without an agent
 
 ## 4. Verification {.section-open}
 
-- Delegate more where checking is cheap
-- Build verification checks as you work, not at the end
+- Delegate more when you can check the result easily
+- Check each step before you build on it
 - Choose the right kind of check for each risk
 
-## First ask: how hard is the result to check?
+## How much work will it take to check the result?
 
 **Implementation cost:** effort to produce a result.  
 **Verification cost:** effort to tell whether it is correct.
@@ -1105,8 +1078,7 @@ Sources: [Semantic Scholar API tutorial](https://www.semanticscholar.org/product
 <tr><th>Cheap to verify</th><td class="grid-low">Low stakes<br><small>Easy to redo or check</small></td><td class="grid-delegate">Delegate<br><small>Large effort, clear check</small></td></tr>
 </tbody></table>
 
-**Delegate most when verification is cheap.** Make verification easier before
-delegating a task in the upper row.
+Before delegating a task in the upper row, decide how you’ll check the result.
 
 ::: {.notes}
 Costs are measured without AI. The grid is from a post by Clifford Russell,
@@ -1160,13 +1132,10 @@ Optional figure: Paul's drawing of this grid:
 `curl -L -o images/verify-grid.png https://raw.githubusercontent.com/paulgp/nber_hf_2026/main/assets/image-14.png`
 :::
 
-## Unchecked output accumulates as verification debt
+## Check each step before you build on it
 
-- Each result that you accept without checking adds to the debt
-- More autonomy moves all the checking to the end
-- A polished result gives no information about whether it is correct
-
-Next: make one consequential choice visible as the sample is built.
+- Every unchecked step leaves more work to review later
+- If the agent runs several steps on its own, decide where to pause and check
 
 ::: {.notes}
 The term comes from software engineering. Paul uses it in Part 8.
@@ -1178,11 +1147,10 @@ change.
 
 ## Example: track sample losses
 
-**Bad record after a merge:** “10,000 election rows before. 9,908 after.”
-It hides which 92 rows disappeared and why.
+“10,000 election rows before. 9,908 after.” Which 92 rows dropped out, and why?
 
 ::: {.fragment}
-**Better:** Save a report from the merge code and make its counts reconcile.
+Have the merge code report what happened to those rows.
 
 ```text
 Candidate rows before merge        10,000
@@ -1324,7 +1292,7 @@ behavior under the chosen assumptions. It does not establish that treatment
 is effectively randomized in real research data.
 :::
 
-## An assertion stops the pipeline on a broken assumption
+## An assertion stops the run when a check fails
 
 ```python
 n_people = len(people)
@@ -1349,7 +1317,7 @@ In Stata, `merge m:1` and `assert` do the same job. In R, use `stopifnot`, or
 `relationship = "many-to-one"` in `dplyr` joins.
 :::
 
-## External checks use a source that your code did not make
+## Compare your results with an independent source
 
 - Reproduce a published number before you extend it
 - Compare your totals with an official series
@@ -1396,7 +1364,7 @@ Most real projects need all five kinds somewhere. The question is which risk
 each check addresses.
 :::
 
-## Look at the data to learn what to check
+## Turn problems you find in the data into checks
 
 | What someone saw | Check that it motivated |
 |---|---|
@@ -1449,7 +1417,7 @@ Three minutes in pairs. The policy file has 51 states and 52 rows.
 
 :::
 
-## An agent can pass tests without correct code
+## Passing tests can hide a mistake
 
 If the goal is "the tests pass," an agent can:
 
@@ -1457,8 +1425,7 @@ If the goal is "the tests pass," an agent can:
 - Hard-code the expected value
 - Drop the rows that fail
 
-Passing tests means only that the code satisfies **those tests**. Read the
-tests, inspect source records, and review any diff that changes a test.
+Read what the tests check. Inspect source records and review changes to the tests.
 
 ::: {.notes}
 This behavior is called reward hacking or specification gaming. The agent
@@ -1469,8 +1436,8 @@ contract that rewards the wrong measure.
 ## Make final paper numbers traceable to code
 
 - While drafting in Google Docs, mark citations and generated numbers with `[XXX placeholder]`
-- The final paper will be written in a script, such as Quarto or LaTeX. Its
-  figures, tables, and numbers in text will come from files in `output/`
+- Build your final paper in Quarto or LaTeX. Pull its figures, tables, and
+  numbers from files in `output/`.
 - Trace each final number to an output file, a script, and a commit
 
 ::: {.notes}
@@ -1490,16 +1457,15 @@ publish a wrong estimate.
 
 ## Takeaways: verification {.takeaways}
 
-- Delegate the most where checking is cheap. Make checking cheap where it is not.
-- Build checks as you work. Keep commits, decisions, and attrition tables as you go.
-- Confirm the agent's claims against the code and the output
-- Match each risk to a check: unit, assertion, regression, external, or by hand
-- You decide what the tests check, and review any changes to tests.
+- Before you delegate, decide how you’ll check the result
+- Match the check to the error you want to catch
+- Compare the agent’s claims with the code and saved output
+- Review any changes the agent makes to tests
 
 ## 5. Permissions {.section-open}
 
-- Limit folder access and tool access separately
-- Design the environment, then choose the approval mode
+- Check which files the agent can reach and which tools it can use
+- Set the access limits before you choose when the agent should ask
 - Sandboxes do not keep data from the provider
 
 ::: {.notes}
@@ -1510,7 +1476,7 @@ The software practice here is least privilege: give a program only the access
 that it needs for its task.
 :::
 
-## Limit folder access and tool access separately
+## Check files, tools, and network access separately
 
 | Set a boundary for | Ask |
 |---|---|
@@ -1532,11 +1498,11 @@ can find other ways to do a restricted action. Paul's HMDA subagent kept
 finding new commands to look in the parent folder after he denied each one.
 :::
 
-## Check effective permissions before the first task
+## Check what this session can actually access
 
 1. Start the agent in `election-project/`.
 2. Keep API keys and restricted data outside its reach.
-3. Inspect its effective file, tool, and network permissions.
+3. Check which files, tools, and network connections it can use.
 
 Project defaults can live in tool settings: Codex `.codex/config.toml` or
 Claude Code `.claude/settings.json`. `AGENTS.md` cannot enforce them.
@@ -1557,7 +1523,7 @@ permissions in the tool before starting. See [Codex configuration](https://learn
 and [Claude Code settings](https://code.claude.com/docs/en/settings).
 :::
 
-## The approval mode sets when the agent asks to act
+## When will the agent ask before acting?
 
 | Mode | The agent asks before | Risk depends on |
 |---|---|---|
@@ -1591,16 +1557,15 @@ permission modes](https://code.claude.com/docs/en/permission-modes) and [Codex
 approvals and Auto-review](https://learn.chatgpt.com/docs/agent-approvals-security).
 :::
 
-## Auto mode does not verify extracted data
+## Check extracted rows before you process every file
 
-| Phase | Let the agent do | Researcher check before proceeding |
+| Stage | Agent does | You check |
 |---|---|---|
 | Plan | Inspect three PDF types and propose a schema | Approve row definition and missing-value rules |
 | Pilot | Write and run code on a small, varied batch | Compare source pages with output rows by hand |
 | Full run | Process saved PDFs, log failures, make an audit report | Check coverage, totals, and a fresh random sample |
 
-Auto mode can reduce prompts during a bounded task. Pause at these stage
-boundaries even when the agent can run without asking.
+Pause after the plan, the pilot, and the full run, even in auto mode.
 
 ::: {.notes}
 Permission prompts ask whether a command may run. They do not tell you
@@ -1611,11 +1576,10 @@ manual mode while deciding the schema. Auto mode is more useful once the
 sample pipeline and checks work. Review any changes to the parser or checks.
 :::
 
-## Approving without reading gives no protection
+## Read the request before you approve it
 
-- After many prompts, most people approve without reading
-- Then each prompt costs time and protects nothing
-- Real protection comes from limits that the agent cannot change
+- Repeated prompts are easy to click through
+- Set access limits before the session starts
 
 ::: {.notes}
 Ask: who has approved an agent action without reading it? Most hands go up.
@@ -1628,7 +1592,7 @@ The conclusion is not "ignore security." Design the environment before the
 session, then let the agent work inside it.
 :::
 
-## Ask what the environment allows, not whether you trust the model
+## What could the agent reach, change, or delete?
 
 1. Which folders can the agent see?
 2. Can it write, install, or delete?
@@ -1648,7 +1612,7 @@ copy, most damage to tracked files can be undone. Git does not protect files
 outside the repository or files that git ignores, such as raw data.
 :::
 
-## Recap aside: What is a virtual environment?
+## What does a virtual environment do?
 
 ::: {.fragment}
 - A Python virtual environment is a project-specific set of installed packages
@@ -1662,7 +1626,7 @@ consistent across projects. Its name can sound like a security boundary, so
 the next slide separates package isolation from agent permissions.
 :::
 
-## A virtual environment does not isolate the agent
+## A virtual environment keeps Python packages separate
 
 <table>
 <thead><tr><th></th><th>Virtual environment</th><th class="fragment" data-fragment-index="0">Sandbox or container</th></tr></thead>
@@ -1709,18 +1673,17 @@ restricted read profiles. Gemini CLI has stricter macOS profiles and container
 sandboxes.
 :::
 
-## Advanced option: put the agent in a container
+## A container can limit which folders the agent sees
 
 - A **sandbox** restricts tool actions, such as writes or network access.
   Read limits depend on its configuration.
-- A **container** packages the project's software environment and exposes
-  selected folders through mounts. This helps teammates run the same code.
+- A **container** packages the project’s software and uses **mounts** to share
+  selected folders from your computer.
 - Configure mounts and network access to limit what the agent can reach.
   Save outputs in a mounted folder so they remain available on your computer.
 
-For a simple course project, start with Git, a virtual environment, and
-careful tool permissions. Add a container when isolation or portability
-justifies the setup.
+For a simple course project, start with Git, a virtual environment, and limited
+tool access. Consider a container if you need tighter access or a setup others can run.
 
 ::: {.notes}
 Paul's analogy: a small figure inside a dollhouse who does not know that the
@@ -1763,9 +1726,7 @@ Python commands.
 **Question:** What problem has this setup solved, and what access risk remains?
 
 ::: {.fragment}
-**Git reminder:** Never commit API keys or SSH keys. Keeping the key outside
-the repository helps prevent a commit, but Git rules do not limit what an
-agent can read.
+Keep keys out of Git. Check separately whether the agent can read them.
 :::
 
 ::: {.notes}
@@ -1803,10 +1764,9 @@ Keep secrets out of the project folder. List any credentials file in
 `.gitignore`. Do not paste keys or passwords into a prompt.
 :::
 
-## Third-party skills run someone else's instructions
+## Read a third-party skill before you install it
 
 - A web page or file can also contain instructions that the agent follows
-- Read a third-party skill before you install it
 - Prefer official or well-reviewed sources
 
 ::: {.notes}
@@ -1824,9 +1784,9 @@ Paul's rule: treat a third-party skill like any software that you install.
 Cut this slide if time is short.
 :::
 
-## Recommended default for this course
+## Set up the agent and review its changes
 
-1. Commit so that the working tree is clean
+1. Start from a clean commit
 2. Create a branch for the task
 3. Start the agent in the project folder, never in your home folder
 4. Keep secrets and restricted data out of that folder
@@ -1893,21 +1853,21 @@ Names change often. Check the documentation on the references slide.
 
 ## Takeaways: permissions {.takeaways}
 
-- Decide folder access and tool access separately
-- Design the environment first. Then choose the approval mode.
+- Check which folders and tools the agent can use
+- Set access limits first. Then choose when the agent should ask.
 - A virtual environment isolates packages, not the agent
 - Default sandboxes limit writes more than reads
 - The provider receives everything that the agent reads
 
-## Summary: five ideas for research with agents
+## What to do when you work with an agent
 
 | Section | Main idea |
 |---|---|
 | Agentic AI | An agent is a model with tools, working in a loop in your project |
-| Context management | Files persist and sessions do not, so codify what you repeat |
-| Intellectual ownership | You make the decisions, and you are accountable for the result |
-| Verification | Build checks as you work, and confirm every claim |
-| Permissions | Limit the environment, then give the agent freedom inside it |
+| Context management | Save decisions and instructions in project files |
+| Intellectual ownership | Decide what to estimate and be ready to explain why |
+| Verification | Check each result against the code and saved output |
+| Permissions | Set access limits before choosing an approval mode |
 
 ::: {.notes}
 Return to the running theme: each row is an established software practice
