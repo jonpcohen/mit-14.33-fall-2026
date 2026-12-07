@@ -11,8 +11,8 @@ format:
         <style>
         main { max-width: 850px; font-size: 15px; line-height: 1.4; }
         h1 { font-size: 1.65rem; }
-        h2 { font-size: 1.2rem; margin-top: 1.5rem; }
-        h3 { font-size: 1.02rem; margin-top: 1.1rem; }
+        h2 { font-size: 1.15rem; margin-top: 1.2rem; }
+        h3 { font-size: 1rem; margin-top: 1rem; }
         li { margin-bottom: 0.32rem; }
         pre { padding: 0.75rem; }
         a { color: #a31f34; }
@@ -36,8 +36,8 @@ format:
         #set enum(spacing: 0.24em)
         #show link: set text(fill: rgb("#a31f34"))
         #show heading.where(level: 1): set text(size: 16pt)
-        #show heading.where(level: 2): set text(size: 11.5pt)
-        #show heading.where(level: 3): set text(size: 10pt)
+        #show heading.where(level: 2): set text(size: 11pt)
+        #show heading.where(level: 3): set text(size: 9.5pt)
 ---
 
 **Complete this exercise before the Version Control and Reproducibility lecture.**

@@ -31,7 +31,7 @@ format:
         #set page(numbering: none)
         #set par(leading: 0.5em, spacing: 0.55em)
         #show link: set text(fill: rgb("#a31f34"))
-        #show heading.where(level: 1): set text(size: 17pt)
+        #show heading.where(level: 1): set text(size: 16pt)
         #show heading.where(level: 2): set text(size: 11pt)
 ---
 

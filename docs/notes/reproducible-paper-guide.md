@@ -5,6 +5,13 @@ format:
   html:
     toc: true
     toc-depth: 2
+    include-in-header:
+      text: |
+        <style>
+        section.level1 > h1 { font-size: 1.15rem; margin-top: 1.2rem; }
+        section.level2 > h2 { font-size: 1rem; margin-top: 1rem; }
+        section.level3 > h3 { font-size: 0.95rem; }
+        </style>
   typst:
     papersize: us-letter
     fontsize: 10.5pt
@@ -19,8 +26,9 @@ format:
         #set block(spacing: 0.55em)
         #set par(justify: false, leading: 0.47em, spacing: 0.72em)
         #show link: set text(fill: rgb("#8a2133"))
-        #show heading.where(level: 1): set text(size: 17pt, fill: rgb("#8a2133"))
-        #show heading.where(level: 2): set text(size: 12pt)
+        #show heading.where(level: 1): set text(size: 16pt, fill: rgb("#8a2133"))
+        #show heading.where(level: 2): set text(size: 11pt)
+        #show heading.where(level: 3): set text(size: 9.5pt)
 ---
 
 # What makes a result reproducible?
