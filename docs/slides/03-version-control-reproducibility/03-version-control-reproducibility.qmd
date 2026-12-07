@@ -8,10 +8,10 @@ css: version-control-reproducibility.css
 
 ## Agenda {.agenda}
 
-1. Use the command line to navigate a project and run programs
-2. Use Git to record and recover project states
-3. Use Git while building an individual research project
-4. Record the inputs, environment, and commands needed to reproduce a result
+1. Find files and run programs from the terminal
+2. Save and recover versions of your project with Git
+3. Use branches to try changes to your analysis
+4. Give someone else what they need to rerun your analysis
 
 ::: {.notes}
 The lecture has two connected layers. Git records project history. Reproducible
@@ -72,7 +72,7 @@ identify its parts, and verify its effect.
 Source: [Missing Semester: Command-line Environment](https://missing.csail.mit.edu/2026/command-line-environment/).
 :::
 
-## A small command-line vocabulary
+## Commands for finding files and getting help
 
 | Goal | Command |
 |---|---|
@@ -106,7 +106,7 @@ pre-class Git workflow. Use this section to explain what each command changed.
 Do not repeat the assignment as a syntax demonstration.
 :::
 
-## Organization without version control
+## Which file produced the result?
 
 ```text
 analysis.py
@@ -121,14 +121,14 @@ analysis_final_final_2026-09-22.py
 The filenames record guesses about importance, not a reliable history. Copies
 also hide which lines changed and why.
 
-The problem is not only untidy filenames. The researcher cannot connect a
-result to a specific state of the complete project.
+The filenames leave you guessing which version of the project produced
+each result.
 :::
 
 ## Version control records project states
 
 ```text
-●  Add a quadratic age term to analysis.py
+●  Save the baseline estimate
 │
 ●  Correct the treatment variable in analysis.py
 │
@@ -145,7 +145,7 @@ Git stores file differences efficiently. Think of its history as a sequence
 or graph of complete project states.
 :::
 
-## Git records history and GitHub stores a remote copy
+## Git saves your history. GitHub hosts a copy.
 
 ```text
 Your computer                         GitHub
@@ -165,21 +165,17 @@ Students will use GitHub in the course, but GitHub is not the version-control
 system.
 :::
 
-## A Git repository contains a graph
+## Git’s arrows point to parent commits
 
 <div class="commit-graph linear">
 <div class="commit"><span>C1</span><small>Baseline code</small></div>
 <div class="arrow">←</div>
 <div class="commit"><span>C2</span><small>Treatment variable fixed</small></div>
 <div class="arrow">←</div>
-<div class="commit current"><span>C3</span><small>Quadratic term added</small></div>
+<div class="commit current"><span>C3</span><small>Baseline estimate saved</small></div>
 </div>
 
-- Each commit records a snapshot
-- Each commit identifies its parent
-- The history records relationships, not only dates
-
-Each circle represents a recorded state of the project.
+Each circle is a saved snapshot. Follow the arrows to see where it came from.
 
 ::: {.notes}
 The arrows point from a commit to its parent. Git history is a directed acyclic
@@ -192,7 +188,7 @@ teaching only. Git uses hashes.
 Source: [Missing Semester: Version Control and Git](https://missing.csail.mit.edu/2026/version-control/).
 :::
 
-## A commit is more than a saved file
+## A commit records a snapshot and a message
 
 ```text
 commit 8e12c4a
@@ -203,7 +199,7 @@ Date:    2026-09-16
     Correct treatment coding
 ```
 
-Best practice: make each commit one coherent change that you can explain in one sentence.
+Make one change per commit. Give it a message that says what changed.
 
 ::: {.notes}
 The snapshot covers the repository, not only one file. The parent connects the
@@ -269,15 +265,13 @@ the working file does not update the staged copy. Run `git add` again if the
 later edit belongs in the commit.
 :::
 
-## The correct undo command depends on the state
+## Find the change before you undo it
 
 | Where is the unwanted change? | Goal | Command model |
 |---|---|---|
 | Working file only | Discard the local edit | `git restore <file>` |
 | Staging area | Remove it from the proposed commit and keep the edit | `git restore --staged <file>` |
 | A commit others might have | Preserve history and reverse its effect | `git revert <commit>` |
-
-First locate the change. Then choose how Git should handle it.
 
 ::: {.notes}
 The same word, “undo,” describes different operations. Students should first
@@ -291,22 +285,25 @@ history-rewriting commands as the default recovery method.
 
 ## A branch is a movable name for a commit
 
-<svg class="branch-map" viewBox="0 0 1100 330" role="img" aria-label="Commit graph with main and alternative-specification branches">
-  <line x1="100" y1="120" x2="530" y2="120" />
-  <line x1="300" y1="120" x2="500" y2="245" />
-  <line x1="500" y1="245" x2="700" y2="245" />
+<svg class="branch-map" viewBox="0 0 1100 330" role="img" aria-label="Main points to C3. HEAD is on alternative-specification at C4, whose parent is C3.">
+  <defs>
+    <marker id="branch-parent-arrow" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="17" refY="9" orient="auto">
+      <path d="M0,0 L18,9 L0,18 Z" fill="#6b7478" />
+    </marker>
+  </defs>
+  <line x1="263" y1="120" x2="141" y2="120" marker-end="url(#branch-parent-arrow)" />
+  <line x1="493" y1="120" x2="341" y2="120" marker-end="url(#branch-parent-arrow)" />
+  <line x1="680" y1="224" x2="563" y2="143" marker-end="url(#branch-parent-arrow)" />
   <circle cx="100" cy="120" r="34" /><circle cx="300" cy="120" r="34" />
-  <circle cx="530" cy="120" r="34" /><circle cx="500" cy="245" r="34" />
-  <circle cx="700" cy="245" r="34" class="current-node" />
+  <circle cx="530" cy="120" r="34" /><circle cx="710" cy="245" r="34" class="current-node" />
   <text x="100" y="130">C1</text><text x="300" y="130">C2</text>
-  <text x="530" y="130">C3</text><text x="500" y="255">C4</text>
-  <text x="700" y="255">C5</text>
-  <text x="590" y="130" class="branch-name">main</text>
-  <text x="750" y="238" class="branch-name alt-name">alternative-specification</text>
-  <text x="750" y="274" class="head-name">HEAD</text>
+  <text x="530" y="130">C3</text><text x="710" y="255">C4</text>
+  <text x="500" y="65" class="branch-name">main</text>
+  <text x="760" y="238" class="branch-name alt-name">alternative-specification</text>
+  <text x="760" y="274" class="head-name">HEAD</text>
 </svg>
 
-`main` points to C3; `alternative-specification` points to C5. `HEAD` identifies the current branch.
+Both branches share C1 through C3. `HEAD` marks your current branch.
 
 ::: {.notes}
 A branch is a movable name, not a copy of the project directory. Each new
@@ -320,7 +317,7 @@ tree. It does not delete the other line of work.
 ## Exercise: follow HEAD after a commit
 
 ```bash
-# Start on main at commit C3
+# Start at C3 before the alternative branch exists
 git switch main
 git switch -c alternative-specification
 # edit analysis.py
@@ -328,14 +325,12 @@ git add analysis.py
 git commit -m "Estimate quadratic specification"
 ```
 
-Think about the project immediately after the commit:
-
-- Which commit does `HEAD` identify?
+- After committing, where does `HEAD` point?
 - Which version of `analysis.py` appears if you switch to `main`?
 - Does switching to `main` delete the new commit?
 
 ::: {.notes}
-Answers: `HEAD` identifies the new commit on `alternative-specification`.
+Answers: `HEAD` points to `alternative-specification`, which now points to C4.
 Switching to `main` restores the version from C3. The new commit remains
 available through the `alternative-specification` label.
 
@@ -344,7 +339,7 @@ memorization. Students who can reason about the graph can usually recover from
 an unfamiliar situation.
 :::
 
-## A research decision determines what happens to a branch
+## When should you merge, keep, or delete a branch?
 
 | Decision | Use it when... |
 |---|---|
@@ -368,23 +363,22 @@ the redundant branch label.
 
 ## A fast-forward merge moves the current branch label
 
-```text
+Run `git switch main`, then `git merge alternative-specification`.
+
+<pre class="git-history" role="img" aria-label="Before the merge, main is at C3 and alternative-specification is one commit ahead at C4. After the merge, both point to C4.">
 Before merge
 
-C1 ← C2 ← C3             main (HEAD)
-          ↖ C4           alternative-specification
-
-git switch main                    # destination
-git merge alternative-specification
+C1 ← C2 ← C3 ← C4
+          main  alternative-specification
+          HEAD
 
 After merge
 
 C1 ← C2 ← C3 ← C4
-                  ├── main (HEAD)
-                  └── alternative-specification
-```
+               main (HEAD), alternative-specification
+</pre>
 
-Git moves `main` to C4 without creating a merge commit. The source branch still points to C4.
+Both names now point to C4. Git makes no new commit.
 
 ::: {.notes}
 `git merge alternative-specification` integrates that branch into the current
@@ -398,12 +392,13 @@ its separate name is no longer useful.
 
 ## Exercise: can Git fast-forward this merge?
 
-```text
+<pre class="git-history" role="img" aria-label="C5 on main and C4 on alternative-specification both point to their parent C3.">
 C1 ← C2 ← C3 ← C5        main (HEAD)
-          ↖ C4           alternative-specification
-```
+            ↖
+              C4         alternative-specification
+</pre>
 
-You run `git merge alternative-specification`.
+Suppose `main` advances to C5 before you merge. You run `git merge alternative-specification`.
 
 - Can Git move `main` directly to C4?
 - Why might Git need a merge commit?
@@ -418,25 +413,28 @@ changes that Git cannot combine automatically.
 
 ## A divergent merge combines two lines of work
 
-```text
-Before merge
+<svg class="branch-map" viewBox="0 0 1100 330" role="img" aria-label="Main moves to merge commit C6, which points to both parents, C5 and C4. Those commits both point back to C3. Alternative-specification stays at C4.">
+  <defs>
+    <marker id="merge-parent-arrow" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="17" refY="9" orient="auto">
+      <path d="M0,0 L18,9 L0,18 Z" fill="#6b7478" />
+    </marker>
+  </defs>
+  <line x1="203" y1="165" x2="140" y2="165" marker-end="url(#merge-parent-arrow)" />
+  <line x1="343" y1="165" x2="280" y2="165" marker-end="url(#merge-parent-arrow)" />
+  <line x1="551" y1="94" x2="417" y2="150" marker-end="url(#merge-parent-arrow)" />
+  <line x1="551" y1="236" x2="417" y2="180" marker-end="url(#merge-parent-arrow)" />
+  <line x1="800" y1="153" x2="623" y2="93" marker-end="url(#merge-parent-arrow)" />
+  <line x1="800" y1="177" x2="623" y2="237" marker-end="url(#merge-parent-arrow)" />
+  <circle cx="100" cy="165" r="34" /><circle cx="240" cy="165" r="34" />
+  <circle cx="380" cy="165" r="34" /><circle cx="585" cy="80" r="34" />
+  <circle cx="585" cy="250" r="34" /><circle cx="835" cy="165" r="34" class="current-node" />
+  <text x="100" y="175">C1</text><text x="240" y="175">C2</text><text x="380" y="175">C3</text>
+  <text x="585" y="90">C5</text><text x="585" y="260">C4</text><text x="835" y="175">C6</text>
+  <text x="885" y="175" class="branch-name">main (HEAD)</text>
+  <text x="472" y="315" class="branch-name alt-name">alternative-specification</text>
+</svg>
 
-             C5  main (HEAD)
-            ↗
-C1 ← C2 ← C3
-            ↘
-             C4  alternative-specification
-
-After merge
-
-             C5 ───────┐
-            ↗          ↓
-C1 ← C2 ← C3           C6  main (HEAD)
-            ↘          ↑
-             C4 ───────┘   alternative-specification stays at C4
-```
-
-C6 records the combined result. It has C5 and C4 as parents.
+`main` moves to C6. C6 has two parents, C5 and C4. The other branch stays at C4.
 
 ::: {.notes}
 `git merge alternative-specification` runs while `main` is current. Git
@@ -448,7 +446,7 @@ them automatically. If their changes disagree, a person must resolve the
 conflict before C6 can be recorded.
 :::
 
-## A merge conflict marks a decision Git cannot make
+## A merge conflict asks you to choose the result
 
 ```text
 Shared starting line:  weight = baseline_weight
@@ -499,7 +497,7 @@ the reason the baseline weights remain primary. This is a substantive
 research decision, not a Git conflict resolution rule.
 :::
 
-## Remote commands move commits between repositories
+## What clone, fetch, pull, and push change
 
 | Command | Mental model |
 |---|---|
@@ -517,30 +515,32 @@ when local and remote histories have diverged. It prevents Git from choosing a
 merge strategy before the student understands the situation.
 :::
 
-## Exercise: predict what these remote commands do
+## Exercise: what moves when you fetch, pull, or push?
 
-```text
-             C4  main (remote)   (README edit)
-            ↗
-C1 ← C2 ← C3
-            ↘
-             C5  main (local)    (analysis commit)
-```
+New example. You last fetched when both copies of `main` were at C3.
 
-Predict the result of each command:
+<pre class="git-history" role="img" aria-label="GitHub main is at C4. Local main is at C5. Both commits point to C3, where the local remote-tracking label origin/main still points.">
+              C4  main on GitHub
+            ↙
+C1 ← C2 ← C3  origin/main on your computer (last fetch)
+            ↖
+              C5  main on your computer (HEAD)
+</pre>
 
-1. Does `git push origin main` move remote `main` to C5, or does Git reject it? Explain from the graph.
-2. Does `git pull --ff-only origin main` move local `main` to include C4, or does it stop? Explain from the graph.
-3. After `git fetch origin`, does `origin/main` move? Do the project files change? What can `git log --oneline --graph --all` show?
+Start from this diagram for each command.
+
+1. Will `git push origin main` move GitHub’s `main` to C5?
+2. Will `git pull --ff-only origin main` move your `main`?
+3. After `git fetch origin`, where do `main` and `origin/main` point? Do your files change?
 
 ::: {.notes}
 `git push` is rejected because the remote `main` has C4, which the local branch
 does not contain. Accepting C5 as the new remote tip would make C4 no longer
-reachable from `main`. `git pull --ff-only` also stops because neither branch
-is an ancestor of the other. `git fetch` updates the local record of the remote
-tracking branch but does not change the project files. The log command lets
-students inspect both lines of history. After inspection, they can choose a
-merge or another integration method, resolve any conflicts, and push the result.
+reachable from `main`. `git pull --ff-only` fetches first, so `origin/main`
+moves to C4. The integration stops because neither tip is an ancestor of
+the other. Local `main` stays at C5, and the working files stay as they were.
+`git fetch` alone also moves `origin/main` from C3 to C4 and leaves local
+`main` and the files alone. `git log --oneline --graph --all` shows both lines.
 :::
 
 ## Build a reproducible research project {.section-divider}
@@ -677,7 +677,7 @@ not remove it from earlier commits.
 Source: [Git documentation: gitignore](https://git-scm.com/docs/gitignore).
 :::
 
-## Check the project state before recording work
+## Use `git status` to see what will go into the commit
 
 ```text
 $ git status
@@ -706,7 +706,7 @@ modified but unstaged, and `M ` for staged. Use the full status output when
 an abbreviation is unclear.
 :::
 
-## Record a coherent project change
+## Review what you staged before committing
 
 ```bash
 git status
@@ -715,7 +715,7 @@ git diff --staged
 git commit -m "Add baseline analysis"
 ```
 
-Review the staged diff before committing. The message completes: **This commit will...**
+Read the staged diff. Start the commit message with a verb, as in “Add baseline analysis.”
 
 ::: {.notes}
 Do not recommend `git add .` as the only starting habit. Explicit paths make
@@ -741,7 +741,7 @@ Run:     bash run.sh from the project root
 Output:  output/estimates.csv
 ```
 
-Record the commit ID with each important result; identify data separately.
+Name the code commit and the exact data used for each result.
 
 ::: {.notes}
 This example applies Git's commit model to a research result. The commit ID
@@ -763,7 +763,7 @@ alternative-specification
   working file: edits made after C4, not yet committed
 
 main
-  committed version: C2, with a different version of code/analyze.py
+  committed version: C5, with a different version of code/analyze.py
 ```
 
 You want to inspect the committed version on `main`, then return to the edits.
@@ -815,7 +815,7 @@ Goal:           run the committed version on main, then resume both files
 
 - Would a default `git stash push` save both files?
 - How can you preserve both files before switching branches?
-- Why might a checkpoint commit be better if this work is already coherent?
+- When would it make sense to commit this work before switching?
 
 ::: {.notes}
 Answer: a default stash saves changes to tracked files, but not the new
@@ -868,13 +868,13 @@ Sources: [Jupyter notebook format](https://docs.jupyter.org/en/latest/reference/
 [marimo project guidance](https://docs.marimo.io/guides/package_management/projects/).
 :::
 
-## Script each stage and run it from one entry point
+## Run the analysis in order with one command
 
 <div class="pipeline">
 <div class="optional-step">Extraction script(s)<small>optional step 0</small></div><span>→</span><div>Raw-data snapshot</div><span>→</span><div>Cleaning script(s)</div><span>→</span><div>Analysis script(s)</div><span>→</span><div>Results</div>
 </div>
 
-The workflow should have one documented entry point that runs the stages in order.
+Document the command that runs the stages in order.
 
 ::: {.notes}
 The entry point runs the stages in order. A reader should not need to infer
@@ -945,7 +945,7 @@ choose the right commands, automation must know which files each step reads
 and writes. This information forms a dependency graph.
 :::
 
-## Make records dependencies between inputs and outputs
+## Tell Make which files each output depends on
 
 | Output | Required inputs |
 |---|---|
@@ -1122,7 +1122,7 @@ point to the command that runs the analysis. That command should run a script,
 not require the user to copy commands from the README one at a time.
 :::
 
-## Summary: keep a clear path from research question to result
+## What someone else needs to rerun your analysis
 
 | Practice | Why it matters to another person and to your future self |
 |---|---|

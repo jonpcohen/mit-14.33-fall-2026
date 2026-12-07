@@ -647,6 +647,14 @@ background: white;
 .reveal .commit span { font-weight: 700; font-size: 1.15em; }
 .reveal .commit small { font-size: 0.48em; line-height: 1.2; padding: 0.2rem; }
 .reveal .commit-graph .arrow { font-size: 2.2em; padding: 0 0.8rem; }
+.reveal pre.git-history {
+width: 94%;
+box-sizing: border-box;
+padding: 0.6em 0.85em;
+font-family: monospace;
+font-size: 0.64em;
+line-height: 1.35;
+}
 .reveal .branch-map {
 display: block;
 width: 92%;
@@ -1317,10 +1325,10 @@ Jon Cohen
 <section id="agenda" class="slide level2 agenda">
 <h2>Agenda</h2>
 <ol type="1">
-<li>Use the command line to navigate a project and run programs</li>
-<li>Use Git to record and recover project states</li>
-<li>Use Git while building an individual research project</li>
-<li>Record the inputs, environment, and commands needed to reproduce a result</li>
+<li>Find files and run programs from the terminal</li>
+<li>Save and recover versions of your project with Git</li>
+<li>Use branches to try changes to your analysis</li>
+<li>Give someone else what they need to rerun your analysis</li>
 </ol>
 <aside class="notes">
 <p>The lecture has two connected layers. Git records project history. Reproducible research requires enough information to run a selected version again.</p>
@@ -1427,8 +1435,8 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="a-small-command-line-vocabulary" class="slide level2">
-<h2>A small command-line vocabulary</h2>
+<section id="commands-for-finding-files-and-getting-help" class="slide level2">
+<h2>Commands for finding files and getting help</h2>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -1503,8 +1511,8 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="organization-without-version-control" class="slide level2">
-<h2>Organization without version control</h2>
+<section id="which-file-produced-the-result" class="slide level2">
+<h2>Which file produced the result?</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb3-1"><a href></a>analysis.py</span>
 <span id="cb3-2"><a href></a>analysis_new.py</span>
 <span id="cb3-3"><a href></a>analysis_final.py</span>
@@ -1513,7 +1521,7 @@ display:block!important;
 <span id="cb3-6"><a href></a>analysis_final_final_2026-09-22.py</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <aside class="notes">
 <p>The filenames record guesses about importance, not a reliable history. Copies also hide which lines changed and why.</p>
-<p>The problem is not only untidy filenames. The researcher cannot connect a result to a specific state of the complete project.</p>
+<p>The filenames leave you guessing which version of the project produced each result.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -1528,7 +1536,7 @@ display:block!important;
 </section>
 <section id="version-control-records-project-states" class="slide level2">
 <h2>Version control records project states</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb4-1"><a href></a>●  Add a quadratic age term to analysis.py</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb4-1"><a href></a>●  Save the baseline estimate</span>
 <span id="cb4-2"><a href></a>│</span>
 <span id="cb4-3"><a href></a>●  Correct the treatment variable in analysis.py</span>
 <span id="cb4-4"><a href></a>│</span>
@@ -1549,8 +1557,8 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="git-records-history-and-github-stores-a-remote-copy" class="slide level2">
-<h2>Git records history and GitHub stores a remote copy</h2>
+<section id="git-saves-your-history.-github-hosts-a-copy." class="slide level2">
+<h2>Git saves your history. GitHub hosts a copy.</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb5-1"><a href></a>Your computer                         GitHub</span>
 <span id="cb5-2"><a href></a>Git + local repository  ←────────→   remote Git repository</span>
 <span id="cb5-3"><a href></a>                                      + website and collaboration tools</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1574,8 +1582,8 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="a-git-repository-contains-a-graph" class="slide level2">
-<h2>A Git repository contains a graph</h2>
+<section id="gits-arrows-point-to-parent-commits" class="slide level2">
+<h2>Git’s arrows point to parent commits</h2>
 <div class="commit-graph linear">
 <div class="commit">
 <span>C1</span><small>Baseline code</small>
@@ -1590,15 +1598,10 @@ display:block!important;
 ←
 </div>
 <div class="commit current">
-<span>C3</span><small>Quadratic term added</small>
+<span>C3</span><small>Baseline estimate saved</small>
 </div>
 </div>
-<ul>
-<li>Each commit records a snapshot</li>
-<li>Each commit identifies its parent</li>
-<li>The history records relationships, not only dates</li>
-</ul>
-<p>Each circle represents a recorded state of the project.</p>
+<p>Each circle is a saved snapshot. Follow the arrows to see where it came from.</p>
 <aside class="notes">
 <p>The arrows point from a commit to its parent. Git history is a directed acyclic graph. Students do not need that term, but they should understand that history can branch and later merge.</p>
 <p>The commit identifier is derived from content. Short labels such as C1 are for teaching only. Git uses hashes.</p>
@@ -1615,15 +1618,15 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="a-commit-is-more-than-a-saved-file" class="slide level2">
-<h2>A commit is more than a saved file</h2>
+<section id="a-commit-records-a-snapshot-and-a-message" class="slide level2">
+<h2>A commit records a snapshot and a message</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb6-1"><a href></a>commit 8e12c4a</span>
 <span id="cb6-2"><a href></a>Parent:  47d906b</span>
 <span id="cb6-3"><a href></a>Author:  Student Name</span>
 <span id="cb6-4"><a href></a>Date:    2026-09-16</span>
 <span id="cb6-5"><a href></a></span>
 <span id="cb6-6"><a href></a>    Correct treatment coding</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Best practice: make each commit one coherent change that you can explain in one sentence.</p>
+<p>Make one change per commit. Give it a message that says what changed.</p>
 <aside class="notes">
 <p>The snapshot covers the repository, not only one file. The parent connects the snapshot to history. The message records intent.</p>
 <p>Recommend small commits that leave the project in a coherent state. A commit should be large enough to represent one meaningful change and small enough to explain in one sentence.</p>
@@ -1730,8 +1733,8 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="the-correct-undo-command-depends-on-the-state" class="slide level2">
-<h2>The correct undo command depends on the state</h2>
+<section id="find-the-change-before-you-undo-it" class="slide level2">
+<h2>Find the change before you undo it</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 33%">
@@ -1763,7 +1766,6 @@ display:block!important;
 </tr>
 </tbody>
 </table>
-<p>First locate the change. Then choose how Git should handle it.</p>
 <aside class="notes">
 <p>The same word, “undo,” describes different operations. Students should first ask whether the change is only in a working file, staged, committed locally, or already pushed.</p>
 <p><code>git revert</code> creates a new commit. It is the safe default for reversing a commit that another copy of the repository might contain. Do not introduce history-rewriting commands as the default recovery method.</p>
@@ -1781,10 +1783,10 @@ display:block!important;
 </section>
 <section id="a-branch-is-a-movable-name-for-a-commit" class="slide level2">
 <h2>A branch is a movable name for a commit</h2>
-<svg class="branch-map" viewbox="0 0 1100 330" role="img" aria-label="Commit graph with main and alternative-specification branches">
-<line x1="100" y1="120" x2="530" y2="120"></line> <line x1="300" y1="120" x2="500" y2="245"></line> <line x1="500" y1="245" x2="700" y2="245"></line> <circle cx="100" cy="120" r="34"></circle><circle cx="300" cy="120" r="34"></circle> <circle cx="530" cy="120" r="34"></circle><circle cx="500" cy="245" r="34"></circle> <circle cx="700" cy="245" r="34" class="current-node"></circle> <text x="100" y="130">C1</text><text x="300" y="130">C2</text> <text x="530" y="130">C3</text><text x="500" y="255">C4</text> <text x="700" y="255">C5</text> <text x="590" y="130" class="branch-name">main</text> <text x="750" y="238" class="branch-name alt-name">alternative-specification</text> <text x="750" y="274" class="head-name">HEAD</text>
+<svg class="branch-map" viewbox="0 0 1100 330" role="img" aria-label="Main points to C3. HEAD is on alternative-specification at C4, whose parent is C3.">
+<defs> <marker id="branch-parent-arrow" markerunits="userSpaceOnUse" markerwidth="18" markerheight="18" refx="17" refy="9" orient="auto"> <path d="M0,0 L18,9 L0,18 Z" fill="#6b7478" /> </marker> </defs> <line x1="263" y1="120" x2="141" y2="120" marker-end="url(#branch-parent-arrow)"></line> <line x1="493" y1="120" x2="341" y2="120" marker-end="url(#branch-parent-arrow)"></line> <line x1="680" y1="224" x2="563" y2="143" marker-end="url(#branch-parent-arrow)"></line> <circle cx="100" cy="120" r="34"></circle><circle cx="300" cy="120" r="34"></circle> <circle cx="530" cy="120" r="34"></circle><circle cx="710" cy="245" r="34" class="current-node"></circle> <text x="100" y="130">C1</text><text x="300" y="130">C2</text> <text x="530" y="130">C3</text><text x="710" y="255">C4</text> <text x="500" y="65" class="branch-name">main</text> <text x="760" y="238" class="branch-name alt-name">alternative-specification</text> <text x="760" y="274" class="head-name">HEAD</text>
 </svg>
-<p><code>main</code> points to C3; <code>alternative-specification</code> points to C5. <code>HEAD</code> identifies the current branch.</p>
+<p>Both branches share C1 through C3. <code>HEAD</code> marks your current branch.</p>
 <aside class="notes">
 <p>A branch is a movable name, not a copy of the project directory. Each new commit advances the current branch name. Both branches retain their shared history before the split.</p>
 <p>Switching branches changes which recorded project state appears in the working tree. It does not delete the other line of work.</p>
@@ -1802,20 +1804,19 @@ display:block!important;
 </section>
 <section id="exercise-follow-head-after-a-commit" class="slide level2">
 <h2>Exercise: follow HEAD after a commit</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href></a><span class="co"># Start on main at commit C3</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href></a><span class="co"># Start at C3 before the alternative branch exists</span></span>
 <span id="cb8-2"><a href></a><span class="fu">git</span> switch main</span>
 <span id="cb8-3"><a href></a><span class="fu">git</span> switch <span class="at">-c</span> alternative-specification</span>
 <span id="cb8-4"><a href></a><span class="co"># edit analysis.py</span></span>
 <span id="cb8-5"><a href></a><span class="fu">git</span> add analysis.py</span>
 <span id="cb8-6"><a href></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Estimate quadratic specification&quot;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Think about the project immediately after the commit:</p>
 <ul>
-<li>Which commit does <code>HEAD</code> identify?</li>
+<li>After committing, where does <code>HEAD</code> point?</li>
 <li>Which version of <code>analysis.py</code> appears if you switch to <code>main</code>?</li>
 <li>Does switching to <code>main</code> delete the new commit?</li>
 </ul>
 <aside class="notes">
-<p>Answers: <code>HEAD</code> identifies the new commit on <code>alternative-specification</code>. Switching to <code>main</code> restores the version from C3. The new commit remains available through the <code>alternative-specification</code> label.</p>
+<p>Answers: <code>HEAD</code> points to <code>alternative-specification</code>, which now points to C4. Switching to <code>main</code> restores the version from C3. The new commit remains available through the <code>alternative-specification</code> label.</p>
 <p>The value of the question is reasoning about the graph, not command memorization. Students who can reason about the graph can usually recover from an unfamiliar situation.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
@@ -1829,8 +1830,8 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="a-research-decision-determines-what-happens-to-a-branch" class="slide level2">
-<h2>A research decision determines what happens to a branch</h2>
+<section id="when-should-you-merge-keep-or-delete-a-branch" class="slide level2">
+<h2>When should you merge, keep, or delete a branch?</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -1875,20 +1876,19 @@ display:block!important;
 </section>
 <section id="a-fast-forward-merge-moves-the-current-branch-label" class="slide level2">
 <h2>A fast-forward merge moves the current branch label</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb9-1"><a href></a>Before merge</span>
-<span id="cb9-2"><a href></a></span>
-<span id="cb9-3"><a href></a>C1 ← C2 ← C3             main (HEAD)</span>
-<span id="cb9-4"><a href></a>          ↖ C4           alternative-specification</span>
-<span id="cb9-5"><a href></a></span>
-<span id="cb9-6"><a href></a>git switch main                    # destination</span>
-<span id="cb9-7"><a href></a>git merge alternative-specification</span>
-<span id="cb9-8"><a href></a></span>
-<span id="cb9-9"><a href></a>After merge</span>
-<span id="cb9-10"><a href></a></span>
-<span id="cb9-11"><a href></a>C1 ← C2 ← C3 ← C4</span>
-<span id="cb9-12"><a href></a>                  ├── main (HEAD)</span>
-<span id="cb9-13"><a href></a>                  └── alternative-specification</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Git moves <code>main</code> to C4 without creating a merge commit. The source branch still points to C4.</p>
+<p>Run <code>git switch main</code>, then <code>git merge alternative-specification</code>.</p>
+<pre class="git-history" role="img" aria-label="Before the merge, main is at C3 and alternative-specification is one commit ahead at C4. After the merge, both point to C4.">Before merge
+
+C1 ← C2 ← C3 ← C4
+          main  alternative-specification
+          HEAD
+
+After merge
+
+C1 ← C2 ← C3 ← C4
+               main (HEAD), alternative-specification
+</pre>
+<p>Both names now point to C4. Git makes no new commit.</p>
 <aside class="notes">
 <p><code>git merge alternative-specification</code> integrates that branch into the current branch. The command does not mean “merge main into alternative-specification.” The current branch is the destination.</p>
 <p>The merge does not blindly overwrite the destination. In this example, the source branch began at <code>main</code> and contains all of its earlier work. The source branch label remains after the merge and can be deleted once its separate name is no longer useful.</p>
@@ -1906,9 +1906,11 @@ display:block!important;
 </section>
 <section id="exercise-can-git-fast-forward-this-merge" class="slide level2">
 <h2>Exercise: can Git fast-forward this merge?</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb10-1"><a href></a>C1 ← C2 ← C3 ← C5        main (HEAD)</span>
-<span id="cb10-2"><a href></a>          ↖ C4           alternative-specification</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>You run <code>git merge alternative-specification</code>.</p>
+<pre class="git-history" role="img" aria-label="C5 on main and C4 on alternative-specification both point to their parent C3.">C1 ← C2 ← C3 ← C5        main (HEAD)
+            ↖
+              C4         alternative-specification
+</pre>
+<p>Suppose <code>main</code> advances to C5 before you merge. You run <code>git merge alternative-specification</code>.</p>
 <ul>
 <li>Can Git move <code>main</code> directly to C4?</li>
 <li>Why might Git need a merge commit?</li>
@@ -1930,22 +1932,10 @@ display:block!important;
 </section>
 <section id="a-divergent-merge-combines-two-lines-of-work" class="slide level2">
 <h2>A divergent merge combines two lines of work</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb11-1"><a href></a>Before merge</span>
-<span id="cb11-2"><a href></a></span>
-<span id="cb11-3"><a href></a>             C5  main (HEAD)</span>
-<span id="cb11-4"><a href></a>            ↗</span>
-<span id="cb11-5"><a href></a>C1 ← C2 ← C3</span>
-<span id="cb11-6"><a href></a>            ↘</span>
-<span id="cb11-7"><a href></a>             C4  alternative-specification</span>
-<span id="cb11-8"><a href></a></span>
-<span id="cb11-9"><a href></a>After merge</span>
-<span id="cb11-10"><a href></a></span>
-<span id="cb11-11"><a href></a>             C5 ───────┐</span>
-<span id="cb11-12"><a href></a>            ↗          ↓</span>
-<span id="cb11-13"><a href></a>C1 ← C2 ← C3           C6  main (HEAD)</span>
-<span id="cb11-14"><a href></a>            ↘          ↑</span>
-<span id="cb11-15"><a href></a>             C4 ───────┘   alternative-specification stays at C4</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>C6 records the combined result. It has C5 and C4 as parents.</p>
+<svg class="branch-map" viewbox="0 0 1100 330" role="img" aria-label="Main moves to merge commit C6, which points to both parents, C5 and C4. Those commits both point back to C3. Alternative-specification stays at C4.">
+<defs> <marker id="merge-parent-arrow" markerunits="userSpaceOnUse" markerwidth="18" markerheight="18" refx="17" refy="9" orient="auto"> <path d="M0,0 L18,9 L0,18 Z" fill="#6b7478" /> </marker> </defs> <line x1="203" y1="165" x2="140" y2="165" marker-end="url(#merge-parent-arrow)"></line> <line x1="343" y1="165" x2="280" y2="165" marker-end="url(#merge-parent-arrow)"></line> <line x1="551" y1="94" x2="417" y2="150" marker-end="url(#merge-parent-arrow)"></line> <line x1="551" y1="236" x2="417" y2="180" marker-end="url(#merge-parent-arrow)"></line> <line x1="800" y1="153" x2="623" y2="93" marker-end="url(#merge-parent-arrow)"></line> <line x1="800" y1="177" x2="623" y2="237" marker-end="url(#merge-parent-arrow)"></line> <circle cx="100" cy="165" r="34"></circle><circle cx="240" cy="165" r="34"></circle> <circle cx="380" cy="165" r="34"></circle><circle cx="585" cy="80" r="34"></circle> <circle cx="585" cy="250" r="34"></circle><circle cx="835" cy="165" r="34" class="current-node"></circle> <text x="100" y="175">C1</text><text x="240" y="175">C2</text><text x="380" y="175">C3</text> <text x="585" y="90">C5</text><text x="585" y="260">C4</text><text x="835" y="175">C6</text> <text x="885" y="175" class="branch-name">main (HEAD)</text> <text x="472" y="315" class="branch-name alt-name">alternative-specification</text>
+</svg>
+<p><code>main</code> moves to C6. C6 has two parents, C5 and C4. The other branch stays at C4.</p>
 <aside class="notes">
 <p><code>git merge alternative-specification</code> runs while <code>main</code> is current. Git combines changes made since the shared ancestor C3. The merge commit C6 preserves both lines of history. The source branch name still identifies C4.</p>
 <p>If the branches changed unrelated parts of the project, Git can often combine them automatically. If their changes disagree, a person must resolve the conflict before C6 can be recorded.</p>
@@ -1961,15 +1951,15 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="a-merge-conflict-marks-a-decision-git-cannot-make" class="slide level2">
-<h2>A merge conflict marks a decision Git cannot make</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb12-1"><a href></a>Shared starting line:  weight = baseline_weight</span>
-<span id="cb12-2"><a href></a></span>
-<span id="cb12-3"><a href></a>main changes it to:   weight = revised_baseline_weight</span>
-<span id="cb12-4"><a href></a>branch changes it to: weight = alternative_weight</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="a-merge-conflict-asks-you-to-choose-the-result" class="slide level2">
+<h2>A merge conflict asks you to choose the result</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb9-1"><a href></a>Shared starting line:  weight = baseline_weight</span>
+<span id="cb9-2"><a href></a></span>
+<span id="cb9-3"><a href></a>main changes it to:   weight = revised_baseline_weight</span>
+<span id="cb9-4"><a href></a>branch changes it to: weight = alternative_weight</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Git pauses the merge and marks the conflicting lines in the file.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb13-1"><a href></a>Inspect both versions → choose the intended code</span>
-<span id="cb13-2"><a href></a>Run checks → stage the resolved file → commit the merge</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb10-1"><a href></a>Inspect both versions → choose the intended code</span>
+<span id="cb10-2"><a href></a>Run checks → stage the resolved file → commit the merge</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The result may keep one version, both versions, or a new solution.</p>
 <aside class="notes">
 <p>Conflicts are not evidence that either branch is wrong. Git cannot infer which research specification should be primary. It identifies the overlapping changes and asks the researcher to write the intended result.</p>
@@ -1988,9 +1978,9 @@ display:block!important;
 </section>
 <section id="exercise-integrate-a-robustness-check-without-replacing-the-baseline" class="slide level2">
 <h2>Exercise: integrate a robustness check without replacing the baseline</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb14-1"><a href></a>main:        baseline weights → primary estimate</span>
-<span id="cb14-2"><a href></a>alternative: replaces weights → different estimate</span>
-<span id="cb14-3"><a href></a>decision:    keep primary, report alternative as a check</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb11-1"><a href></a>main:        baseline weights → primary estimate</span>
+<span id="cb11-2"><a href></a>alternative: replaces weights → different estimate</span>
+<span id="cb11-3"><a href></a>decision:    keep primary, report alternative as a check</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Would merging the branch as written preserve both estimates?</li>
 <li>What should the code produce before you merge it into <code>main</code>?</li>
@@ -2010,8 +2000,8 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="remote-commands-move-commits-between-repositories" class="slide level2">
-<h2>Remote commands move commits between repositories</h2>
+<section id="what-clone-fetch-pull-and-push-change" class="slide level2">
+<h2>What clone, fetch, pull, and push change</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -2057,21 +2047,23 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="exercise-predict-what-these-remote-commands-do" class="slide level2">
-<h2>Exercise: predict what these remote commands do</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb15-1"><a href></a>             C4  main (remote)   (README edit)</span>
-<span id="cb15-2"><a href></a>            ↗</span>
-<span id="cb15-3"><a href></a>C1 ← C2 ← C3</span>
-<span id="cb15-4"><a href></a>            ↘</span>
-<span id="cb15-5"><a href></a>             C5  main (local)    (analysis commit)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Predict the result of each command:</p>
+<section id="exercise-what-moves-when-you-fetch-pull-or-push" class="slide level2">
+<h2>Exercise: what moves when you fetch, pull, or push?</h2>
+<p>New example. You last fetched when both copies of <code>main</code> were at C3.</p>
+<pre class="git-history" role="img" aria-label="GitHub main is at C4. Local main is at C5. Both commits point to C3, where the local remote-tracking label origin/main still points.">              C4  main on GitHub
+            ↙
+C1 ← C2 ← C3  origin/main on your computer (last fetch)
+            ↖
+              C5  main on your computer (HEAD)
+</pre>
+<p>Start from this diagram for each command.</p>
 <ol type="1">
-<li>Does <code>git push origin main</code> move remote <code>main</code> to C5, or does Git reject it? Explain from the graph.</li>
-<li>Does <code>git pull --ff-only origin main</code> move local <code>main</code> to include C4, or does it stop? Explain from the graph.</li>
-<li>After <code>git fetch origin</code>, does <code>origin/main</code> move? Do the project files change? What can <code>git log --oneline --graph --all</code> show?</li>
+<li>Will <code>git push origin main</code> move GitHub’s <code>main</code> to C5?</li>
+<li>Will <code>git pull --ff-only origin main</code> move your <code>main</code>?</li>
+<li>After <code>git fetch origin</code>, where do <code>main</code> and <code>origin/main</code> point? Do your files change?</li>
 </ol>
 <aside class="notes">
-<p><code>git push</code> is rejected because the remote <code>main</code> has C4, which the local branch does not contain. Accepting C5 as the new remote tip would make C4 no longer reachable from <code>main</code>. <code>git pull --ff-only</code> also stops because neither branch is an ancestor of the other. <code>git fetch</code> updates the local record of the remote tracking branch but does not change the project files. The log command lets students inspect both lines of history. After inspection, they can choose a merge or another integration method, resolve any conflicts, and push the result.</p>
+<p><code>git push</code> is rejected because the remote <code>main</code> has C4, which the local branch does not contain. Accepting C5 as the new remote tip would make C4 no longer reachable from <code>main</code>. <code>git pull --ff-only</code> fetches first, so <code>origin/main</code> moves to C4. The integration stops because neither tip is an ancestor of the other. Local <code>main</code> stays at C5, and the working files stay as they were. <code>git fetch</code> alone also moves <code>origin/main</code> from C3 to C4 and leaves local <code>main</code> and the files alone. <code>git log --oneline --graph --all</code> shows both lines.</p>
 <style type="text/css">
 span.MJX_Assistive_MathML {
 position:absolute!important;
@@ -2153,14 +2145,14 @@ display:block!important;
 </section>
 <section id="start-with-the-course-repository" class="slide level2">
 <h2>Start with the course repository</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb16-1"><a href></a>Course template → your GitHub repository → clone → your computer</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb17-1"><a href></a>fa26-1433-YOUR-KERBEROS/</span>
-<span id="cb17-2"><a href></a>├── README.md</span>
-<span id="cb17-3"><a href></a>├── .gitignore</span>
-<span id="cb17-4"><a href></a>├── code/</span>
-<span id="cb17-5"><a href></a>├── data/</span>
-<span id="cb17-6"><a href></a>└── output/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href></a><span class="fu">git</span> clone https://github.com/YOU/fa26-1433-YOUR-KERBEROS.git</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb12-1"><a href></a>Course template → your GitHub repository → clone → your computer</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb13-1"><a href></a>fa26-1433-YOUR-KERBEROS/</span>
+<span id="cb13-2"><a href></a>├── README.md</span>
+<span id="cb13-3"><a href></a>├── .gitignore</span>
+<span id="cb13-4"><a href></a>├── code/</span>
+<span id="cb13-5"><a href></a>├── data/</span>
+<span id="cb13-6"><a href></a>└── output/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href></a><span class="fu">git</span> clone https://github.com/YOU/fa26-1433-YOUR-KERBEROS.git</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <aside class="notes">
 <p>Students first created a repository from the course template on GitHub. The template supplied the starting directory structure and documentation. Their new repository is separate from the template repository.</p>
 <p><code>git clone</code> then created the local directory, downloaded the files and commit history, and recorded the GitHub repository as the remote named <code>origin</code>.</p>
@@ -2227,12 +2219,12 @@ display:block!important;
 <section id="gitignore-keeps-selected-local-files-out-of-commits" class="slide level2">
 <h2><code>.gitignore</code> keeps selected local files out of commits</h2>
 <p><strong>Contents of <code>.gitignore</code>:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb19-1"><a href></a># Restricted or large raw data</span>
-<span id="cb19-2"><a href></a>data/raw/</span>
-<span id="cb19-3"><a href></a></span>
-<span id="cb19-4"><a href></a># Local environments and system files</span>
-<span id="cb19-5"><a href></a>.venv/</span>
-<span id="cb19-6"><a href></a>.DS_Store</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb15-1"><a href></a># Restricted or large raw data</span>
+<span id="cb15-2"><a href></a>data/raw/</span>
+<span id="cb15-3"><a href></a></span>
+<span id="cb15-4"><a href></a># Local environments and system files</span>
+<span id="cb15-5"><a href></a>.venv/</span>
+<span id="cb15-6"><a href></a>.DS_Store</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Commit <code>.gitignore</code> so every clone uses the same rules</li>
 <li>Add an ignore rule before you stage the file</li>
@@ -2254,18 +2246,18 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="check-the-project-state-before-recording-work" class="slide level2">
-<h2>Check the project state before recording work</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb20-1"><a href></a>$ git status</span>
-<span id="cb20-2"><a href></a></span>
-<span id="cb20-3"><a href></a>Untracked files:</span>
-<span id="cb20-4"><a href></a>  notes/research-question.md</span>
-<span id="cb20-5"><a href></a></span>
-<span id="cb20-6"><a href></a>Changes not staged for commit:</span>
-<span id="cb20-7"><a href></a>  modified: code/analyze.py</span>
-<span id="cb20-8"><a href></a></span>
-<span id="cb20-9"><a href></a>Changes to be committed:</span>
-<span id="cb20-10"><a href></a>  modified: README.md</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="use-git-status-to-see-what-will-go-into-the-commit" class="slide level2">
+<h2>Use <code>git status</code> to see what will go into the commit</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb16-1"><a href></a>$ git status</span>
+<span id="cb16-2"><a href></a></span>
+<span id="cb16-3"><a href></a>Untracked files:</span>
+<span id="cb16-4"><a href></a>  notes/research-question.md</span>
+<span id="cb16-5"><a href></a></span>
+<span id="cb16-6"><a href></a>Changes not staged for commit:</span>
+<span id="cb16-7"><a href></a>  modified: code/analyze.py</span>
+<span id="cb16-8"><a href></a></span>
+<span id="cb16-9"><a href></a>Changes to be committed:</span>
+<span id="cb16-10"><a href></a>  modified: README.md</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><strong>Untracked:</strong> exists in the folder but not in a commit or the staging area</li>
 <li><strong>Modified, not staged:</strong> working file differs from the staged version</li>
@@ -2286,13 +2278,13 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="record-a-coherent-project-change" class="slide level2">
-<h2>Record a coherent project change</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href></a><span class="fu">git</span> status</span>
-<span id="cb21-2"><a href></a><span class="fu">git</span> add README.md code/analyze.py</span>
-<span id="cb21-3"><a href></a><span class="fu">git</span> diff <span class="at">--staged</span></span>
-<span id="cb21-4"><a href></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Add baseline analysis&quot;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Review the staged diff before committing. The message completes: <strong>This commit will…</strong></p>
+<section id="review-what-you-staged-before-committing" class="slide level2">
+<h2>Review what you staged before committing</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href></a><span class="fu">git</span> status</span>
+<span id="cb17-2"><a href></a><span class="fu">git</span> add README.md code/analyze.py</span>
+<span id="cb17-3"><a href></a><span class="fu">git</span> diff <span class="at">--staged</span></span>
+<span id="cb17-4"><a href></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Add baseline analysis&quot;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Read the staged diff. Start the commit message with a verb, as in “Add baseline analysis.”</p>
 <aside class="notes">
 <p>Do not recommend <code>git add .</code> as the only starting habit. Explicit paths make the selection visible. <code>git add .</code> can be appropriate after the researcher has inspected the complete status and ignore rules.</p>
 <p>An imperative message such as “Add baseline analysis” states what the commit does when applied.</p>
@@ -2310,14 +2302,14 @@ display:block!important;
 </section>
 <section id="trace-a-result-back-to-a-code-change" class="slide level2">
 <h2>Trace a result back to a code change</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href></a><span class="ex">$</span> git log <span class="at">--oneline</span> <span class="at">--decorate</span></span>
-<span id="cb22-2"><a href></a><span class="ex">3cb418f</span> <span class="er">(</span><span class="ex">HEAD</span> <span class="at">-</span><span class="op">&gt;</span> main<span class="kw">)</span> <span class="ex">Add</span> baseline analysis</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb23-1"><a href></a>Result:  Table 1 baseline estimate</span>
-<span id="cb23-2"><a href></a>Code:    commit 3cb418f</span>
-<span id="cb23-3"><a href></a>Data:    survey release 2026-09, crosswalk version 2</span>
-<span id="cb23-4"><a href></a>Run:     bash run.sh from the project root</span>
-<span id="cb23-5"><a href></a>Output:  output/estimates.csv</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Record the commit ID with each important result; identify data separately.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href></a><span class="ex">$</span> git log <span class="at">--oneline</span> <span class="at">--decorate</span></span>
+<span id="cb18-2"><a href></a><span class="ex">3cb418f</span> <span class="er">(</span><span class="ex">HEAD</span> <span class="at">-</span><span class="op">&gt;</span> main<span class="kw">)</span> <span class="ex">Add</span> baseline analysis</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb19-1"><a href></a>Result:  Table 1 baseline estimate</span>
+<span id="cb19-2"><a href></a>Code:    commit 3cb418f</span>
+<span id="cb19-3"><a href></a>Data:    survey release 2026-09, crosswalk version 2</span>
+<span id="cb19-4"><a href></a>Run:     bash run.sh from the project root</span>
+<span id="cb19-5"><a href></a>Output:  output/estimates.csv</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Name the code commit and the exact data used for each result.</p>
 <aside class="notes">
 <p>This example applies Git’s commit model to a research result. The commit ID identifies the code and documentation in Git; it does not identify raw data stored elsewhere. A data release, retrieval record, or checksum can identify the exact external input. <code>git show 3cb418f</code> displays the recorded code change. <code>git log --oneline -- code/analyze.py</code> traces one file’s history.</p>
 <p>The persistent log is one of Git’s principal benefits for independent work. It replaces memory and filename conventions with inspectable evidence. The result record can live in a research log or result manifest.</p>
@@ -2335,12 +2327,12 @@ display:block!important;
 </section>
 <section id="exercise-predict-what-happens-when-you-switch-branches" class="slide level2">
 <h2>Exercise: predict what happens when you switch branches</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb24-1"><a href></a>alternative-specification</span>
-<span id="cb24-2"><a href></a>  committed version: C4</span>
-<span id="cb24-3"><a href></a>  working file: edits made after C4, not yet committed</span>
-<span id="cb24-4"><a href></a></span>
-<span id="cb24-5"><a href></a>main</span>
-<span id="cb24-6"><a href></a>  committed version: C2, with a different version of code/analyze.py</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb20-1"><a href></a>alternative-specification</span>
+<span id="cb20-2"><a href></a>  committed version: C4</span>
+<span id="cb20-3"><a href></a>  working file: edits made after C4, not yet committed</span>
+<span id="cb20-4"><a href></a></span>
+<span id="cb20-5"><a href></a>main</span>
+<span id="cb20-6"><a href></a>  committed version: C5, with a different version of code/analyze.py</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>You want to inspect the committed version on <code>main</code>, then return to the edits. What might happen to the working file when you switch branches?</p>
 <aside class="notes">
 <p>Ask students to predict whether Git will switch branches, overwrite the uncommitted edits, or stop. Git stops when switching would lose local edits. It can switch when the changes do not conflict with the target branch. The point is to predict the interaction between the committed version and the current working file before running a command.</p>
@@ -2392,14 +2384,14 @@ display:block!important;
 </section>
 <section id="exercise-switch-branches-without-losing-unfinished-work" class="slide level2">
 <h2>Exercise: switch branches without losing unfinished work</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb25-1"><a href></a>Current branch: alternative-specification</span>
-<span id="cb25-2"><a href></a>Tracked file:   code/analyze.py has uncommitted edits</span>
-<span id="cb25-3"><a href></a>New file:       notes/weighting.md has never been staged</span>
-<span id="cb25-4"><a href></a>Goal:           run the committed version on main, then resume both files</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb21-1"><a href></a>Current branch: alternative-specification</span>
+<span id="cb21-2"><a href></a>Tracked file:   code/analyze.py has uncommitted edits</span>
+<span id="cb21-3"><a href></a>New file:       notes/weighting.md has never been staged</span>
+<span id="cb21-4"><a href></a>Goal:           run the committed version on main, then resume both files</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Would a default <code>git stash push</code> save both files?</li>
 <li>How can you preserve both files before switching branches?</li>
-<li>Why might a checkpoint commit be better if this work is already coherent?</li>
+<li>When would it make sense to commit this work before switching?</li>
 </ul>
 <aside class="notes">
 <p>Answer: a default stash saves changes to tracked files, but not the new <code>notes/weighting.md</code>. First inspect <code>git status</code>. Use <code>git stash push -u -m &quot;Pause alternative specification&quot;</code> to include untracked files, switch to <code>main</code>, then switch back and run <code>git stash pop</code>. The <code>-u</code> option includes untracked files. Check status after restoring the stash.</p>
@@ -2451,8 +2443,8 @@ display:block!important;
 </tbody>
 </table>
 <p><strong>Course recommendation:</strong> use marimo for new interactive Python work.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb26-1"><a href></a><span class="ex">marimo</span> edit notebooks/analysis.py  <span class="co"># explore</span></span>
-<span id="cb26-2"><a href></a><span class="ex">python</span> notebooks/analysis.py       <span class="co"># rerun from the command line</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href></a><span class="ex">marimo</span> edit notebooks/analysis.py  <span class="co"># explore</span></span>
+<span id="cb22-2"><a href></a><span class="ex">python</span> notebooks/analysis.py       <span class="co"># rerun from the command line</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <aside class="notes">
 <p>This is a choice for students who want an interactive Python document. They do not need to use a notebook at all. A Jupyter notebook is an <code>.ipynb</code> file that stores cells, metadata, and outputs as JSON. That format can create noisy Git diffs, and its interactive execution can leave values in memory that no longer match the visible order of cells. Jupyter files can still be versioned and executed from a command; do not imply otherwise.</p>
 <p>marimo stores notebooks as Python source files. That makes code changes easier to inspect in Git and gives a text-editing coding agent an ordinary Python file to work with. Its reactive execution reruns affected cells or marks them stale. A marimo notebook can also run as a script with <code>python notebook.py</code>. The recommendation is for new Python notebook work, not a demand to convert an existing Jupyter project or to replace simple scripts. Keep dependencies in the project’s environment recipe, and check data permissions before committing any generated output.</p>
@@ -2469,8 +2461,8 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="script-each-stage-and-run-it-from-one-entry-point" class="slide level2">
-<h2>Script each stage and run it from one entry point</h2>
+<section id="run-the-analysis-in-order-with-one-command" class="slide level2">
+<h2>Run the analysis in order with one command</h2>
 <div class="pipeline">
 <div class="optional-step">
 Extraction script(s)<small>optional step 0</small>
@@ -2492,7 +2484,7 @@ Analysis script(s)
 Results
 </div>
 </div>
-<p>The workflow should have one documented entry point that runs the stages in order.</p>
+<p>Document the command that runs the stages in order.</p>
 <aside class="notes">
 <p>The entry point runs the stages in order. A reader should not need to infer an undocumented manual step between boxes. The extraction step is optional when a raw-data snapshot is already available. The snapshot preserves the inputs used for one result even if the external source later changes.</p>
 <p>If the data source provides a stable download rather than an API, step 0 can be a documented download command or procedure.</p>
@@ -2510,10 +2502,10 @@ display:block!important;
 </section>
 <section id="use-project-relative-paths-so-the-workflow-can-run-elsewhere" class="slide level2">
 <h2>Use project-relative paths so the workflow can run elsewhere</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb27-2"><a href></a></span>
-<span id="cb27-3"><a href></a><span class="co"># Run the project command from the repository root.</span></span>
-<span id="cb27-4"><a href></a>data <span class="op">=</span> pd.read_csv(<span class="st">&quot;data/raw/survey.csv&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb23-2"><a href></a></span>
+<span id="cb23-3"><a href></a><span class="co"># Run the project command from the repository root.</span></span>
+<span id="cb23-4"><a href></a>data <span class="op">=</span> pd.read_csv(<span class="st">&quot;data/raw/survey.csv&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>A relative path works when the run command starts from the documented project root.</p>
 <aside class="notes">
 <p>The portable example assumes a defined project root. The run instructions must state where to execute the command, or the code should determine the root reliably.</p>
@@ -2532,11 +2524,11 @@ display:block!important;
 </section>
 <section id="a-shell-script-records-command-order" class="slide level2">
 <h2>A shell script records command order</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb28-1"><a href></a><span class="co">#!/usr/bin/env bash</span></span>
-<span id="cb28-2"><a href></a><span class="bu">set</span> <span class="at">-euo</span> pipefail</span>
-<span id="cb28-3"><a href></a><span class="ex">python</span> code/extract.py    <span class="co"># writes data/raw/survey.csv</span></span>
-<span id="cb28-4"><a href></a><span class="ex">python</span> code/clean.py      <span class="co"># reads survey and crosswalk; writes data/clean.csv</span></span>
-<span id="cb28-5"><a href></a><span class="ex">Rscript</span> code/estimate.R   <span class="co"># writes output/estimates.csv</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb24-1"><a href></a><span class="co">#!/usr/bin/env bash</span></span>
+<span id="cb24-2"><a href></a><span class="bu">set</span> <span class="at">-euo</span> pipefail</span>
+<span id="cb24-3"><a href></a><span class="ex">python</span> code/extract.py    <span class="co"># writes data/raw/survey.csv</span></span>
+<span id="cb24-4"><a href></a><span class="ex">python</span> code/clean.py      <span class="co"># reads survey and crosswalk; writes data/clean.csv</span></span>
+<span id="cb24-5"><a href></a><span class="ex">Rscript</span> code/estimate.R   <span class="co"># writes output/estimates.csv</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Run this from the project root. The script stops if a command fails.</p>
 <aside class="notes">
 <p>This shell script is a concrete entry point for the workflow above. Shell scripts can run several programs in sequence. The comments describe inputs and outputs for a person. The shell does not use those comments to decide which commands to run. Each successful run executes every listed command. <code>set -e</code> stops after a failed command, while <code>-u</code> catches unset variables and <code>pipefail</code> catches failures inside pipelines. This example assumes Bash is available. The crosswalk is a separately supplied raw input.</p>
@@ -2574,8 +2566,8 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="make-records-dependencies-between-inputs-and-outputs" class="slide level2">
-<h2>Make records dependencies between inputs and outputs</h2>
+<section id="tell-make-which-files-each-output-depends-on" class="slide level2">
+<h2>Tell Make which files each output depends on</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -2694,11 +2686,11 @@ display:block!important;
 </section>
 <section id="python-example-give-each-project-its-own-virtual-environment" class="slide level2">
 <h2>Python example: give each project its own virtual environment</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb29-1"><a href></a>Python installation</span>
-<span id="cb29-2"><a href></a>├── Project A/.venv/ → Project A&#39;s Python and packages</span>
-<span id="cb29-3"><a href></a>└── Project B/.venv/ → Project B&#39;s separate Python and packages</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb30-1"><a href></a><span class="ex">python</span> <span class="at">-m</span> venv .venv</span>
-<span id="cb30-2"><a href></a><span class="bu">source</span> .venv/bin/activate</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb25-1"><a href></a>Python installation</span>
+<span id="cb25-2"><a href></a>├── Project A/.venv/ → Project A&#39;s Python and packages</span>
+<span id="cb25-3"><a href></a>└── Project B/.venv/ → Project B&#39;s separate Python and packages</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb26-1"><a href></a><span class="ex">python</span> <span class="at">-m</span> venv .venv</span>
+<span id="cb26-2"><a href></a><span class="bu">source</span> .venv/bin/activate</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Activating <code>.venv</code> makes its Python and packages current in the terminal</li>
 <li>Packages installed in Project A’s environment do not change Project B’s</li>
@@ -2721,13 +2713,13 @@ display:block!important;
 </section>
 <section id="commit-the-environment-recipe-not-.venv" class="slide level2">
 <h2>Commit the environment recipe, not <code>.venv/</code></h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb31-1"><a href></a>research-project/</span>
-<span id="cb31-2"><a href></a>├── .venv/             local installed environment (ignore)</span>
-<span id="cb31-3"><a href></a>├── requirements.txt   pinned packages and versions (commit)</span>
-<span id="cb31-4"><a href></a>└── code/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb32-1"><a href></a><span class="ex">python</span> <span class="at">-m</span> venv .venv</span>
-<span id="cb32-2"><a href></a><span class="bu">source</span> .venv/bin/activate</span>
-<span id="cb32-3"><a href></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">-r</span> requirements.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb27-1"><a href></a>research-project/</span>
+<span id="cb27-2"><a href></a>├── .venv/             local installed environment (ignore)</span>
+<span id="cb27-3"><a href></a>├── requirements.txt   pinned packages and versions (commit)</span>
+<span id="cb27-4"><a href></a>└── code/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb28-1"><a href></a><span class="ex">python</span> <span class="at">-m</span> venv .venv</span>
+<span id="cb28-2"><a href></a><span class="bu">source</span> .venv/bin/activate</span>
+<span id="cb28-3"><a href></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">-r</span> requirements.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>A pinned dependency file helps another researcher recreate <code>.venv/</code>.</p>
 <aside class="notes">
 <p>A dependency file states what the project requires. A lock file or equivalent record states the exact versions selected. <code>requirements.txt</code> can record exact versions, including transitive dependencies. Other Python tools use <code>pyproject.toml</code> and lock files.</p>
@@ -2748,10 +2740,10 @@ display:block!important;
 </section>
 <section id="control-randomness" class="slide level2">
 <h2>Control randomness</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb33-2"><a href></a></span>
-<span id="cb33-3"><a href></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">1433</span>)</span>
-<span id="cb33-4"><a href></a>sample_indices <span class="op">=</span> rng.choice(<span class="dv">1000</span>, size<span class="op">=</span><span class="dv">500</span>, replace<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb29-2"><a href></a></span>
+<span id="cb29-3"><a href></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">1433</span>)</span>
+<span id="cb29-4"><a href></a>sample_indices <span class="op">=</span> rng.choice(<span class="dv">1000</span>, size<span class="op">=</span><span class="dv">500</span>, replace<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Set and record a seed</li>
 <li>Use the same random-number generator</li>
@@ -2774,7 +2766,7 @@ display:block!important;
 </section>
 <section id="language-model-api-calls-can-change-the-analysis-input" class="slide level2">
 <h2>Language-model API calls can change the analysis input</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb34-1"><a href></a>Input text → prompt + model call → cleaned or coded data → analysis</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb30-1"><a href></a>Input text → prompt + model call → cleaned or coded data → analysis</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -2840,8 +2832,8 @@ overflow: hidden!important;
 display:block!important;
 }</style></aside>
 </section>
-<section id="summary-keep-a-clear-path-from-research-question-to-result" class="slide level2">
-<h2>Summary: keep a clear path from research question to result</h2>
+<section id="what-someone-else-needs-to-rerun-your-analysis" class="slide level2">
+<h2>What someone else needs to rerun your analysis</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
