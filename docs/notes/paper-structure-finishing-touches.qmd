@@ -1,0 +1,61 @@
+---
+title: "Title, abstract, and conclusion"
+subtitle: "14.33 Research and Communication in Economics · Fall 2026"
+format:
+  html:
+    embed-resources: true
+    toc: false
+    include-in-header:
+      text: |
+        <style>
+        main { max-width: 850px; font-size: 15px; line-height: 1.35; }
+        h1 { font-size: 1.65rem; }
+        h2 { font-size: 1.15rem; margin-top: 1.2rem; }
+        h3 { font-size: 1rem; margin-top: 1rem; }
+        a { color: #a31f34; }
+        </style>
+  typst:
+    papersize: us-letter
+    fontsize: 10.5pt
+    margin:
+      top: 0.55in
+      bottom: 0.55in
+      left: 0.75in
+      right: 0.75in
+    number-sections: false
+    include-in-header:
+      text: |
+        #set par(leading: 0.5em, spacing: 0.55em)
+        #show link: set text(fill: rgb("#a31f34"))
+        #show heading.where(level: 1): set text(size: 16pt)
+        #show heading.where(level: 2): set text(size: 11pt)
+---
+
+Use this note to finish the title, abstract, and conclusion of your paper. The running example is Alex Chinco and Marco Sammon’s [paper on passive ownership](https://www.alexchinco.com/double-what-you-think-it-is-jfe2024.pdf). In my opinion, [Alex Chinco’s titles and abstracts](https://alexchinco.com/) embody the ideals of titles and abstracts discussed below.
+
+## Title
+
+The title is a distillation of your paper that should immediately communicate its essence to a reader. In my opinion, this is best done by communicating both the research question and answer, not just the research question. Inspired by the now-defunct Twitter account [Say What You Found](https://x.com/saywhatyoufound), my preference is a short sentence that says what you actually found. 
+
+An example of succinctly fitting the research question, answer, *and* positioning statement is Chinco and Sammon's paper: “The Passive-Ownership Share Is Double What You Think It Is.”
+
+It's possible to veer too far into succinctness. There's a style of paper with a one-word title, which simultaneously makes it memorable and stakes a broad claim of relevance. I personally find this grating, as it doesn't convey what the paper actually does. Examples from top economics journals: [Elephants](https://pubs.aeaweb.org/doi/abs/10.1257/aer.90.1.212), [Dams](https://academic.oup.com/qje/article-abstract/122/2/601/1942102), [Queens](https://www.journals.uchicago.edu/doi/abs/10.1086/707011), [Beeps](https://www.aeaweb.org/articles?id=10.1257/aer.20150218), [Folklore](https://doi.org/10.1093/qje/qjab003), [Speed](https://www.jstor.org/stable/26616234), [Courts](https://academic.oup.com/qje/article-abstract/118/2/453/1899580), [Ordeals](https://chicagounbound.uchicago.edu/jle/vol55/iss3/8/), [Kludged](https://www.aeaweb.org/articles?id=10.1257/mic.3.3.210), [SPACs](https://academic.oup.com/rfs/article-abstract/36/9/3463/7067751), [Big G](https://www.journals.uchicago.edu/doi/10.1086/730426), [CoVaR](https://www.aeaweb.org/articles?id=10.1257/aer.20120555), [r Minus g](https://doi.org/10.1016/j.red.2022.10.001), [∀ or ∃?](https://doi.org/10.3982/TE4946)
+
+## Abstract
+
+The abstract is formulaic. Distill Parts 1 and 2 of your introduction into one paragraph. Give the reader a reason to care about the question, then say how you answered it and what you found. Use plain English and give the headline number when it helps the reader understand the answer.
+
+Example from Chinco and Sammon:
+
+> Each time a stock gets added to or dropped from an index, we ask: “How much money would have to be tracking that index to explain the huge spike in rebalancing volume we observe on reconstitution day?” While index funds held 16% of the US stock market in 2021, we put the overall passive ownership share at 33.5%. Our number is twice as large because it reflects both index funds as well as other passive investors, such as institutional investors with internally managed index portfolios and closet-indexing active managers.
+
+## Conclusion
+
+The conclusion must review the content of your paper to ensure the reader ends with a clear picture, so it should essentially distill the "Part 2" of your introduction. Additionally, it can contain more speculative ideas that follow from your results. Marc F. Bellemare’s [conclusion formula](https://marcfbellemare.com/wordpress/12060) is a useful taxonomy. My view is that the first component is essential, while the last three are optional flourishes.
+
+1. **Summary.** Remind the reader what you did and what you found. Now that the reader has seen the evidence, say what the results add up to.
+2. **Limitations.** Focus on what could change qualitative conclusions.
+3. **Implications for policy or theory.** If your results could inform policy, explain how. Say what else you would need to know to weigh the costs and benefits. If your results support or falsify existing theories, explain how.
+4. **Future research.** Suggest a concrete follow-up that addresses a limitation or extends the results. It's always possible to collect more data or see if it holds in a different setting, so focus on future resarch that goes beyond essentially replicating your work.
+
+Chinco and Sammon's [conclusion](https://www.alexchinco.com/double-what-you-think-it-is-jfe2024.pdf#page=15) include only the summary and implications. The summary in the first paragraph essentially restates the abstract, copying the first sentence verbatim. The rest of it discusses implications for finance theory, pointing to which modeling conventions are closer to reality.
