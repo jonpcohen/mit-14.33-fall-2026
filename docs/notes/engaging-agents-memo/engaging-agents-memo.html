@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>GitHub setup and course workflow</title>
+<title>Git and AI coding agents on Engaging</title>
 <style>
 
 code{white-space: pre-wrap;}
@@ -2200,7 +2200,6 @@ main { max-width: 850px; font-size: 15px; line-height: 1.35; }
 h1 { font-size: 1.65rem; }
 h2 { font-size: 1.15rem; margin-top: 1.2rem; }
 h3 { font-size: 1rem; margin-top: 1rem; }
-h4 { font-size: 0.95rem; }
 li { margin-bottom: 0.25rem; }
 pre { padding: 0.7rem; }
 a { color: #a31f34; }
@@ -2209,16 +2208,15 @@ a { color: #a31f34; }
 
 </head>
 
-<body class="quarto-light">
+<body class="fullcontent quarto-light">
 
 <div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
-<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="../../github-memo.pdf"><i class="bi bi-file-pdf"></i>Typst</a></li></ul></div></div>
+
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">GitHub setup and course workflow</h1>
+<h1 class="title">Git and AI coding agents on Engaging</h1>
 <p class="subtitle lead">14.33 Research and Communication in Economics · Fall 2026</p>
 </div>
 
@@ -2236,149 +2234,244 @@ a { color: #a31f34; }
 </header>
 
 
-<p>Git tracks changes to files on your computer. GitHub stores a remote copy of the repository and supports collaboration, issues, and links to evidence. These instructions explain two ways to work with Git: the command line and GitHub Desktop, a user interface application.</p>
-<section id="create-a-repository-from-the-course-template" class="level2">
-<h2 class="anchored" data-anchor-id="create-a-repository-from-the-course-template">1. Create a repository from the course template</h2>
-<ol type="1">
-<li>Create a free account at <a href="https://github.com/">github.com</a>, or sign in to your existing account.</li>
-<li>Open the <a href="https://github.com/jonpcohen/mit-14.33-project-template">14.33 project template</a>.</li>
-<li>Select <strong>Use this template → Create a new repository</strong>.</li>
-<li>Select your personal GitHub account as the owner.</li>
-<li>Name the repository <code>fa26-1433-YOUR-KERBEROS</code>. Replace <code>YOUR-KERBEROS</code> with your MIT Kerberos username.</li>
-<li>Use the repository visibility specified in class, then select <strong>Create repository</strong>.</li>
-<li>In your new repository, select <strong>Settings → Collaborators</strong>. Add the instructor (<code>jonpcohen</code>) and the TA (<code>lbttrl</code>). This access is required by the <a href="../syllabus/syllabus.html#required-text-and-materials">course syllabus</a>.</li>
-</ol>
-<p>Your new repository contains the course directory structure and README files. It is separate from the original template. Do not commit confidential data, passwords, API keys, or other secrets.</p>
-</section>
-<section id="options-for-working-with-github" class="level2">
-<h2 class="anchored" data-anchor-id="options-for-working-with-github">2. Options for working with GitHub</h2>
-<p>You can use either method throughout the course. Both methods change the same files and Git history.</p>
-<section id="github-desktop" class="level3">
-<h3 class="anchored" data-anchor-id="github-desktop">GitHub Desktop</h3>
-<p>Install <a href="https://desktop.github.com/download/">GitHub Desktop</a> and sign in to your GitHub account. GitHub Desktop provides buttons and menus for the most common Git actions.</p>
-</section>
-<section id="command-line" class="level3">
-<h3 class="anchored" data-anchor-id="command-line">Command line</h3>
-<p>The command line lets you run Git commands in a terminal.</p>
-<section id="windows" class="level4">
-<h4 class="anchored" data-anchor-id="windows">Windows</h4>
-<p>Install <a href="https://git-scm.com/install/windows">Git for Windows</a>. Keep Git Credential Manager selected during installation.</p>
-</section>
-<section id="macos" class="level4">
-<h4 class="anchored" data-anchor-id="macos">macOS</h4>
-<p>If you use <a href="https://brew.sh/">Homebrew</a>, run:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">brew</span> install git</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">brew</span> install <span class="at">--cask</span> git-credential-manager</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Git Credential Manager opens a browser when GitHub authentication is required. Follow the browser prompts. See <a href="https://docs.github.com/en/get-started/git-basics/caching-your-github-credentials-in-git">GitHub’s authentication instructions</a> if authentication fails.</p>
-</section>
-<section id="identify-your-command-line-commits" class="level4">
-<h4 class="anchored" data-anchor-id="identify-your-command-line-commits">Identify your command-line commits</h4>
-<p>Run these commands once. Replace the example values with your name and the email address associated with GitHub.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> user.name <span class="st">&quot;Your Name&quot;</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> user.email <span class="st">&quot;your-email@example.com&quot;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-</section>
-</section>
-<section id="clone-your-repository" class="level2">
-<h2 class="anchored" data-anchor-id="clone-your-repository">3. Clone your repository</h2>
-<p>Cloning downloads the repository to your computer and connects the local copy to GitHub.</p>
-<section id="github-desktop-1" class="level3">
-<h3 class="anchored" data-anchor-id="github-desktop-1">GitHub Desktop</h3>
-<ol type="1">
-<li>On your repository’s GitHub page, select <strong>Code → Open with GitHub Desktop</strong>.</li>
-<li>Select the local folder where you want to keep the project.</li>
-<li>Select <strong>Clone</strong>.</li>
-</ol>
-</section>
-<section id="command-line-1" class="level3">
-<h3 class="anchored" data-anchor-id="command-line-1">Command line</h3>
-<ol type="1">
-<li>On your repository’s GitHub page, select <strong>Code → HTTPS</strong>.</li>
-<li>Copy the URL.</li>
-<li>In a terminal, type <code>git clone</code>, add a space, paste the copied URL, and press Enter.</li>
-<li>Type <code>cd</code>, add a space, type your repository name, and press Enter.</li>
-</ol>
-<p>For example, a student with the GitHub username <code>janedoe</code> and Kerberos username <code>jdoe</code> would run:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/janedoe/fa26-1433-jdoe.git</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> fa26-1433-jdoe</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-</section>
-<section id="use-github-issues-for-the-course" class="level2">
-<h2 class="anchored" data-anchor-id="use-github-issues-for-the-course">4. Use GitHub issues for the course</h2>
-<p>Use two types of issues:</p>
+<p>Set up Git and your choice of <strong>Codex, Claude Code, or Gemini CLI</strong> on Engaging. Complete the setup once, then use section 6 for later sessions.</p>
+<section id="connect-to-engaging" class="level2">
+<h2 class="anchored" data-anchor-id="connect-to-engaging">1. Connect to Engaging</h2>
+<p><strong>Purpose:</strong> Open a terminal on Engaging, where your files and agent will run.</p>
+<p>Choose either option:</p>
 <ul>
-<li>A <strong>meeting agenda issue</strong> summarizes the project before one scheduled meeting. Create a new agenda for each meeting.</li>
-<li>A <strong>work issue</strong> tracks one consequential decision, question, blocker, or incomplete task. Keep the issue open across meetings until you resolve it.</li>
+<li><strong>Web browser:</strong> Log into <a href="https://orcd-ood.mit.edu">OnDemand</a> with your MIT account. Under <strong>Clusters</strong>, open Engaging’s <strong>Shell Access</strong> to get a terminal.</li>
+<li><strong>SSH:</strong> Open a terminal on your computer and run the following, replacing <code>YOUR-KERBEROS</code> with your MIT username:</li>
 </ul>
-<section id="create-a-meeting-agenda-issue" class="level3">
-<h3 class="anchored" data-anchor-id="create-a-meeting-agenda-issue">Create a meeting agenda issue</h3>
-<p>Submit your meeting agenda at least 12 hours before each one-on-one meeting, except on dates marked optional in the syllabus schedule.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> YOUR-KERBEROS@orcd-login.mit.edu</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Run the remaining commands in your <strong>Engaging terminal</strong>, whether you opened it through OnDemand or SSH.</p>
+</section>
+<section id="connect-github-and-copy-your-project" class="level2">
+<h2 class="anchored" data-anchor-id="connect-github-and-copy-your-project">2. Connect GitHub and copy your project</h2>
+<p><strong>Purpose:</strong> Let Engaging access your GitHub repository, then download a working copy of your project. Git will help you review and save the agent’s changes.</p>
+<p>First check whether you already have an SSH public key, which identifies this computer to GitHub:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="st">&quot;</span><span class="va">$HOME</span><span class="st">/.ssh/id_ed25519.pub&quot;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>If it prints a key, reuse it. If it says the file does not exist, create one:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh-keygen</span> <span class="at">-t</span> ed25519 <span class="at">-C</span> <span class="st">&quot;</span><span class="va">$USER</span><span class="st">@mit.edu&quot;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Press Enter for the default location. You may add a passphrase for extra protection. <strong>Do not overwrite an existing key.</strong> Then print the public key:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="st">&quot;</span><span class="va">$HOME</span><span class="st">/.ssh/id_ed25519.pub&quot;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Copy the complete line. On GitHub, open <strong>Settings → SSH and GPG keys → New SSH key</strong>, title it <code>Engaging</code>, and paste the key. Only share the <code>.pub</code> file, never the private key without <code>.pub</code>.</p>
+<p>Test the connection:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> <span class="at">-T</span> git@github.com</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>If asked to accept GitHub’s identity, compare its fingerprint (the displayed identifier) with <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints">GitHub’s published fingerprints</a>. A successful test says you authenticated and that GitHub does not provide shell access. That is normal.</p>
+<p>Create your personal repository using the <a href="../github-memo/github-memo.html">GitHub memo</a>. On its GitHub page, select <strong>Code → SSH</strong> and copy the URL. Replace the name and email below, then paste the URL when prompted:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> user.name <span class="st">&quot;Your Name&quot;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> user.email <span class="st">&quot;your-email@example.com&quot;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">&quot;</span><span class="va">$HOME</span><span class="st">/course&quot;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="bu">read</span> <span class="at">-r</span> <span class="at">-p</span> <span class="st">&#39;Paste your repository SSH URL: &#39;</span> <span class="va">project_url</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="st">&quot;</span><span class="va">$project_url</span><span class="st">&quot;</span> <span class="st">&quot;</span><span class="va">$HOME</span><span class="st">/course/project&quot;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Your project is now in <code>$HOME/course/project</code>. Skip the clone command if you already have your project there.</p>
+</section>
+<section id="prepare-the-container" class="level2">
+<h2 class="anchored" data-anchor-id="prepare-the-container">3. Prepare the container</h2>
+<p><strong>Purpose:</strong> Give the agent a separate working environment that limits which of your files it can access. A <strong>container</strong> provides this environment; an <strong>image</strong> is the downloadable file containing its operating system and basic tools.</p>
+<p><a href="https://orcd-docs.mit.edu/software/apptainer/">Apptainer</a> runs containers on Engaging. Download a ready-made image. The same image works for all three agents and all your projects:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> load apptainer/1.4.2</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">&quot;</span><span class="va">$HOME</span><span class="st">/.local/share/agent-shell&quot;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="ex">salloc -c 4 --mem=8G -t 00:30:00</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="ex">apptainer</span> pull <span class="st">&quot;</span><span class="va">$HOME</span><span class="st">/.local/share/agent-shell/node22.sif&quot;</span> docker://node:22-bookworm</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Download once. If <code>node22.sif</code> already exists from this setup, skip the download. No administrator access or custom image build is needed.</p>
+<p>The agent will have access to these two folders:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Folder on Engaging</th>
+<th>Name inside the container</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The project folder you choose</td>
+<td><code>/workspace</code></td>
+<td>Your project files</td>
+</tr>
+<tr class="even">
+<td>A separate folder created automatically for that project</td>
+<td><code>/home/student</code></td>
+<td>Agent software, login, and conversations</td>
+</tr>
+</tbody>
+</table>
+<p>Your other personal folders and GitHub SSH keys are not shared. The agent can change or delete files in <strong>both shared folders</strong>, and it can still access the network. Keep backups and only share data approved for use with your chosen AI service.</p>
+</section>
+<section id="open-container" class="level2">
+<h2 class="anchored" data-anchor-id="open-container">4. Create your container command</h2>
+<p><strong>Purpose:</strong> Save the container-opening instructions in a <strong>Bash script</strong>, a file of terminal commands. Set it up once, then run <code>agent-shell</code> whenever you want to work.</p>
+<p>Expand the box below and paste the entire block into your <strong>ordinary Engaging terminal</strong>. It creates the script, makes it runnable, and tells your terminal where to find it. <strong>No paths need editing.</strong></p>
+<details>
+<summary>
+<strong>One-time setup: create the agent-shell command</strong>
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">&quot;</span><span class="va">$HOME</span><span class="st">/.local/bin&quot;</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="op">&gt;</span> <span class="st">&quot;</span><span class="va">$HOME</span><span class="st">/.local/bin/agent-shell&quot;</span> <span class="op">&lt;&lt;&#39;AGENT_SHELL_SCRIPT&#39;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="st">#!/usr/bin/env bash</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="st"># Open a container for the chosen project. No agent runs on the host.</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="st">set -eo pipefail</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="st">umask 077</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="st">if [[ ${1-} == --help || ${1-} == -h ]]; then</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="st">  echo &#39;Usage: agent-shell [PROJECT_FOLDER]&#39;</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="st">  echo &#39;Without an argument, share the current folder.&#39;</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="st">  exit 0</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="st">fi</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="st">if (( $# &gt; 1 )); then</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="st">  echo &#39;Use: agent-shell [PROJECT_FOLDER]. Quote paths containing spaces.&#39; &gt;&amp;2</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a><span class="st">  exit 1</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a><span class="st">fi</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a><span class="st">if [[ -n ${APPTAINER_CONTAINER-} || -n ${SINGULARITY_CONTAINER-} ]]; then</span></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a><span class="st">  echo &#39;You are already in a container. Type exit before opening another.&#39; &gt;&amp;2</span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a><span class="st">  exit 1</span></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a><span class="st">fi</span></span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a><span class="st">project=$(cd -- &quot;${1:-.}&quot; &amp;&amp; pwd -P)</span></span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a><span class="st">host_home=$(cd -- &quot;$HOME&quot; &amp;&amp; pwd -P)</span></span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a><span class="st">if [[ &quot;$project&quot; == / || &quot;$host_home/&quot; == &quot;$project/&quot;* ]]; then</span></span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a><span class="st">  echo &#39;Choose a project folder, not your home folder or a parent of it.&#39; &gt;&amp;2</span></span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a><span class="st">  exit 1</span></span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a><span class="st">fi</span></span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a><span class="st">case &quot;$project:$host_home&quot; in</span></span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a><span class="st">  *,*|*$&#39;\n&#39;*) echo &#39;Folder names cannot contain commas or newlines.&#39; &gt;&amp;2; exit 1 ;;</span></span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a><span class="st">esac</span></span>
+<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a><span class="st">if [[ &quot;$project&quot; == *:* || &quot;$host_home&quot; == *:* ]]; then</span></span>
+<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a><span class="st">  echo &#39;Folder names cannot contain colons.&#39; &gt;&amp;2</span></span>
+<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a><span class="st">  exit 1</span></span>
+<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a><span class="st">fi</span></span>
+<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-36"><a href="#cb8-36" aria-hidden="true" tabindex="-1"></a><span class="st">image=&quot;$host_home/.local/share/agent-shell/node22.sif&quot;</span></span>
+<span id="cb8-37"><a href="#cb8-37" aria-hidden="true" tabindex="-1"></a><span class="st">[[ -f &quot;$image&quot; ]] || { echo &#39;Download the image in memo section 3 first.&#39; &gt;&amp;2; exit 1; }</span></span>
+<span id="cb8-38"><a href="#cb8-38" aria-hidden="true" tabindex="-1"></a><span class="st"># Give each project its own persistent installation and login folder.</span></span>
+<span id="cb8-39"><a href="#cb8-39" aria-hidden="true" tabindex="-1"></a><span class="st">project_id=$(printf &#39;%s&#39; &quot;$project&quot; | sha256sum)</span></span>
+<span id="cb8-40"><a href="#cb8-40" aria-hidden="true" tabindex="-1"></a><span class="st">state=&quot;$host_home/.local/state/agent-shell/${project_id%% *}&quot;</span></span>
+<span id="cb8-41"><a href="#cb8-41" aria-hidden="true" tabindex="-1"></a><span class="st">if [[ &quot;$state/&quot; == &quot;$project/&quot;* ]]; then</span></span>
+<span id="cb8-42"><a href="#cb8-42" aria-hidden="true" tabindex="-1"></a><span class="st">  echo &#39;Choose a project folder outside the agent installation folders.&#39; &gt;&amp;2</span></span>
+<span id="cb8-43"><a href="#cb8-43" aria-hidden="true" tabindex="-1"></a><span class="st">  exit 1</span></span>
+<span id="cb8-44"><a href="#cb8-44" aria-hidden="true" tabindex="-1"></a><span class="st">fi</span></span>
+<span id="cb8-45"><a href="#cb8-45" aria-hidden="true" tabindex="-1"></a><span class="st">mkdir -p &quot;$state&quot;</span></span>
+<span id="cb8-46"><a href="#cb8-46" aria-hidden="true" tabindex="-1"></a><span class="st">chmod 700 &quot;$state&quot;</span></span>
+<span id="cb8-47"><a href="#cb8-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-48"><a href="#cb8-48" aria-hidden="true" tabindex="-1"></a><span class="st">if ! command -v apptainer &gt;/dev/null 2&gt;&amp;1; then</span></span>
+<span id="cb8-49"><a href="#cb8-49" aria-hidden="true" tabindex="-1"></a><span class="st">  if ! type module &gt;/dev/null 2&gt;&amp;1 &amp;&amp; [[ -r /etc/profile.d/modules.sh ]]; then</span></span>
+<span id="cb8-50"><a href="#cb8-50" aria-hidden="true" tabindex="-1"></a><span class="st">    source /etc/profile.d/modules.sh</span></span>
+<span id="cb8-51"><a href="#cb8-51" aria-hidden="true" tabindex="-1"></a><span class="st">  fi</span></span>
+<span id="cb8-52"><a href="#cb8-52" aria-hidden="true" tabindex="-1"></a><span class="st">  module load apptainer/1.4.2</span></span>
+<span id="cb8-53"><a href="#cb8-53" aria-hidden="true" tabindex="-1"></a><span class="st">fi</span></span>
+<span id="cb8-54"><a href="#cb8-54" aria-hidden="true" tabindex="-1"></a><span class="st"># Prevent inherited options from sharing extra folders or settings.</span></span>
+<span id="cb8-55"><a href="#cb8-55" aria-hidden="true" tabindex="-1"></a><span class="st">for variable in ${!APPTAINER_@} ${!APPTAINERENV_@} ${!SINGULARITY_@} ${!SINGULARITYENV_@}; do</span></span>
+<span id="cb8-56"><a href="#cb8-56" aria-hidden="true" tabindex="-1"></a><span class="st">  unset &quot;$variable&quot;</span></span>
+<span id="cb8-57"><a href="#cb8-57" aria-hidden="true" tabindex="-1"></a><span class="st">done</span></span>
+<span id="cb8-58"><a href="#cb8-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-59"><a href="#cb8-59" aria-hidden="true" tabindex="-1"></a><span class="st">printf &#39;Project: %s\nAgent installation and login: %s\n&#39; &quot;$project&quot; &quot;$state&quot;</span></span>
+<span id="cb8-60"><a href="#cb8-60" aria-hidden="true" tabindex="-1"></a><span class="st">exec apptainer exec --containall --cleanenv --no-privs \</span></span>
+<span id="cb8-61"><a href="#cb8-61" aria-hidden="true" tabindex="-1"></a><span class="st">  --no-mount hostfs,bind-paths,cwd,sys \</span></span>
+<span id="cb8-62"><a href="#cb8-62" aria-hidden="true" tabindex="-1"></a><span class="st">  --home &quot;$state:/home/student&quot; \</span></span>
+<span id="cb8-63"><a href="#cb8-63" aria-hidden="true" tabindex="-1"></a><span class="st">  --bind &quot;$project:/workspace:rw&quot; \</span></span>
+<span id="cb8-64"><a href="#cb8-64" aria-hidden="true" tabindex="-1"></a><span class="st">  --pwd /workspace &quot;$image&quot; \</span></span>
+<span id="cb8-65"><a href="#cb8-65" aria-hidden="true" tabindex="-1"></a><span class="st">  /usr/bin/env \</span></span>
+<span id="cb8-66"><a href="#cb8-66" aria-hidden="true" tabindex="-1"></a><span class="st">  PATH=/home/student/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \</span></span>
+<span id="cb8-67"><a href="#cb8-67" aria-hidden="true" tabindex="-1"></a><span class="st">  NO_BROWSER=true PS1=&#39;(agent container) \w $ &#39; \</span></span>
+<span id="cb8-68"><a href="#cb8-68" aria-hidden="true" tabindex="-1"></a><span class="st">  /bin/bash --noprofile --norc</span></span>
+<span id="cb8-69"><a href="#cb8-69" aria-hidden="true" tabindex="-1"></a><span class="op">AGENT_SHELL_SCRIPT</span></span>
+<span id="cb8-70"><a href="#cb8-70" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> 700 <span class="st">&quot;</span><span class="va">$HOME</span><span class="st">/.local/bin/agent-shell&quot;</span></span>
+<span id="cb8-71"><a href="#cb8-71" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">PATH</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$HOME</span><span class="st">/.local/bin:</span><span class="va">$PATH</span><span class="st">&quot;</span></span>
+<span id="cb8-72"><a href="#cb8-72" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="ot">! </span><span class="fu">grep</span> <span class="at">-qxF</span> <span class="st">&#39;export PATH=&quot;$HOME/.local/bin:$PATH&quot;&#39;</span> <span class="st">&quot;</span><span class="va">$HOME</span><span class="st">/.bashrc&quot;</span> <span class="dv">2</span><span class="op">&gt;</span>/dev/null<span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb8-73"><a href="#cb8-73" aria-hidden="true" tabindex="-1"></a>  <span class="bu">printf</span> <span class="st">&#39;\n%s\n&#39;</span> <span class="st">&#39;export PATH=&quot;$HOME/.local/bin:$PATH&quot;&#39;</span> <span class="op">&gt;&gt;</span> <span class="st">&quot;</span><span class="va">$HOME</span><span class="st">/.bashrc&quot;</span></span>
+<span id="cb8-74"><a href="#cb8-74" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<p>Now enter your project folder and open the container:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$HOME</span><span class="st">/course/project&quot;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="ex">agent-shell</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong><code>agent-shell</code> shares the folder you are currently in.</strong> Choose your project’s top folder, not your home folder. Alternatively, provide a folder directly:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">agent-shell</span> <span class="st">&quot;</span><span class="va">$HOME</span><span class="st">/course/project&quot;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>For another project, pass that project’s folder instead. Put paths containing spaces in quotes. You never need to edit the script. <code>agent-shell --help</code> shows a reminder.</p>
+<p>The script prints the folders it will share, then opens a prompt beginning with <strong><code>(agent container)</code></strong>. Your chosen project appears as <code>/workspace</code>. If opening the container fails, stop and ask course staff for help.</p>
+<p>The script automatically keeps a separate installation and login folder for each project. Reopening the same project preserves both. A new or moved project needs the installation and sign-in step again.</p>
+<p>You can <a href="scripts/agent-shell">read the script separately</a>. Its <code>--bind</code> line shares the selected project, and <code>--home</code> shares its login folder. The remaining restrictions prevent automatically sharing other personal folders and settings. System files needed to run programs remain available. See <a href="https://apptainer.org/docs/user/1.4/bind_paths_and_mounts.html">Apptainer’s folder-sharing controls</a>.</p>
+</section>
+<section id="install-and-sign-in-to-your-agent" class="level2">
+<h2 class="anchored" data-anchor-id="install-and-sign-in-to-your-agent">5. Install and sign in to your agent</h2>
+<p><strong>Purpose:</strong> Install one agent inside the container and connect it to your account. Complete only the option you plan to use, at the <strong><code>(agent container)</code></strong> prompt.</p>
+<section id="option-a-codex" class="level3">
+<h3 class="anchored" data-anchor-id="option-a-codex">Option A: Codex</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> https://chatgpt.com/codex/install.sh <span class="kw">|</span> <span class="fu">sh</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="ex">codex</span> login <span class="at">--device-auth</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Open the printed link in your computer’s browser. Sign in with your ChatGPT subscription account and enter the displayed code. If needed, enable device-code login in ChatGPT’s security settings.</p>
+<p>Start Codex:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">codex</span> <span class="at">--sandbox</span> danger-full-access <span class="at">--ask-for-approval</span> on-request</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Use these options only inside this container.</strong> Apptainer supplies the file-access restrictions, so Codex’s additional internal restrictions are disabled. Approval requests remain available, but not every action requires approval. <a href="https://learn.chatgpt.com/docs/auth">Codex setup and sign-in</a>.</p>
+</section>
+<section id="option-b-claude-code" class="level3">
+<h3 class="anchored" data-anchor-id="option-b-claude-code">Option B: Claude Code</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> https://claude.ai/install.sh <span class="kw">|</span> <span class="fu">bash</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="ex">claude</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Choose the Claude subscription sign-in option. Open the printed link in your computer’s browser and follow the terminal’s instructions. Use the account with Claude Code access, rather than the separate API billing option. Keep the normal permission prompts. <a href="https://code.claude.com/docs/en/setup">Claude Code setup</a>.</p>
+</section>
+<section id="option-c-gemini-cli" class="level3">
+<h3 class="anchored" data-anchor-id="option-c-gemini-cli">Option C: Gemini CLI</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> install <span class="at">--global</span> <span class="at">--prefix</span> <span class="st">&quot;</span><span class="va">$HOME</span><span class="st">/.local&quot;</span> @google/gemini-cli</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gemini</span> <span class="at">--sandbox</span><span class="op">=</span>false</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Choose <strong>Sign in with Google</strong>. Open the printed link in your computer’s browser and paste the authorization code into the terminal when prompted. Use the account associated with your Google AI subscription, if you have one. School accounts may require additional setup.</p>
+<p><code>--sandbox=false</code> prevents Gemini from trying to open a second container. The Apptainer container still restricts file access. <a href="https://geminicli.com/docs/get-started/authentication/">Gemini CLI sign-in</a>.</p>
+</section>
+</section>
+<section id="work-in-later-sessions" class="level2">
+<h2 class="anchored" data-anchor-id="work-in-later-sessions">6. Work in later sessions</h2>
+<p><strong>Purpose:</strong> Return to your existing environment without reinstalling anything.</p>
 <ol type="1">
-<li>Select <strong>Issues → New issue</strong> in your project repository.</li>
-<li>Next to <strong>Meeting preparation</strong>, select <strong>Get started</strong>.</li>
-<li>Add the meeting date to the issue title: <code>Meeting preparation — YYYY-MM-DD</code>.</li>
-<li>Complete each section of the issue template. Aim for approximately 250 words, excluding links and tables.</li>
-<li>Link each finding to supporting code, output, or documentation in the repository.</li>
-<li>In <strong>Decisions, questions, or blockers</strong>, link each relevant work issue by typing its number, such as <code>#23</code>.</li>
-<li>Select <strong>Submit new issue</strong>.</li>
+<li>Connect to Engaging through OnDemand or SSH.</li>
+<li>Use <code>cd</code> to enter your project folder, then run <code>agent-shell</code>.</li>
+<li>At the <strong><code>(agent container)</code></strong> prompt, run your agent:</li>
 </ol>
-<p>Report findings and decisions rather than time spent. Use the agenda as a concise guide for the meeting, not as the complete history of the project.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Agent</th>
+<th>Command inside the container</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Codex</td>
+<td><code>codex --sandbox danger-full-access --ask-for-approval on-request</code></td>
+</tr>
+<tr class="even">
+<td>Claude Code</td>
+<td><code>claude</code></td>
+</tr>
+<tr class="odd">
+<td>Gemini CLI</td>
+<td><code>gemini --sandbox=false</code></td>
+</tr>
+</tbody>
+</table>
+<p>Ask the agent to work on files in <code>/workspace</code>. You can close and restart an agent while keeping this container terminal open. To finish, close the agent (<code>/exit</code> for Codex or Claude, <code>/quit</code> for Gemini), then type <code>exit</code> to leave the container.</p>
+<p>Software installed elsewhere on Engaging is not automatically available inside the container. Run substantial computations through Engaging’s job scheduler, following the course’s computing instructions.</p>
 </section>
-<section id="create-and-link-a-work-issue" class="level3">
-<h3 class="anchored" data-anchor-id="create-and-link-a-work-issue">Create and link a work issue</h3>
-<p>Create a separate work issue when an item needs evidence, discussion, or follow-up beyond one meeting:</p>
-<ol type="1">
-<li>Select <strong>Issues → New issue</strong>.</li>
-<li>Next to <strong>Project decision or question</strong>, select <strong>Get started</strong>.</li>
-<li>Give the issue a specific title, such as <code>Choose the appropriate sample definition</code>.</li>
-<li>Complete the template with the relevant evidence, alternatives, and your current recommendation.</li>
-<li>Select <strong>Submit new issue</strong>.</li>
-<li>Link the work issue from the next meeting agenda by typing its issue number.</li>
-</ol>
-<p>You may test important alternatives on short-lived branches. Link each branch from the applicable work issue. After the meeting, update the agenda with agreed next steps. Record each decision and its rationale in the applicable work issue, then close that issue when the work is complete.</p>
-</section>
-</section>
-<section id="save-work-and-correct-mistakes-with-git" class="level2">
-<h2 class="anchored" data-anchor-id="save-work-and-correct-mistakes-with-git">5. Save work and correct mistakes with Git</h2>
-<p>Git records snapshots called <strong>commits</strong>. A commit exists only in your local repository until you <strong>push</strong> it to GitHub. <strong>Pull</strong> downloads commits that are on GitHub but not on your computer.</p>
-<section id="github-desktop-workflow" class="level3">
-<h3 class="anchored" data-anchor-id="github-desktop-workflow">GitHub Desktop workflow</h3>
-<ol type="1">
-<li>Select <strong>Fetch origin</strong>. If GitHub Desktop shows <strong>Pull origin</strong>, select it.</li>
-<li>Review the files and line-by-line changes in the <strong>Changes</strong> tab.</li>
-<li>Clear the checkbox for any file that does not belong in the next commit.</li>
-<li>Enter a short summary of the completed change.</li>
-<li>Select <strong>Commit to main</strong>.</li>
-<li>Select <strong>Push origin</strong>.</li>
-</ol>
-<p>If you must reverse a committed change, open <strong>History</strong>, right-click the commit, and select <strong>Revert Changes in Commit</strong>. Push the new reversal commit.</p>
-</section>
-<section id="command-line-workflow" class="level3">
-<h3 class="anchored" data-anchor-id="command-line-workflow">Command-line workflow</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull <span class="at">--ff-only</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add path/to/file</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--staged</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Describe the completed change&quot;</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>To remove a file from the next commit without deleting your changes, run:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> restore <span class="at">--staged</span> path/to/file</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>To reverse a commit that is already on GitHub, preserve the shared history:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> revert COMMIT-ID</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="practices-for-both-workflows" class="level3">
-<h3 class="anchored" data-anchor-id="practices-for-both-workflows">Practices for both workflows</h3>
-<ul>
-<li>Review each commit before you create it.</li>
-<li>Make small, coherent commits with summaries such as <code>Add baseline summary statistics</code>.</li>
-<li>Commit source code, documentation, and small outputs needed to understand the project.</li>
-<li>Do not commit large raw datasets unless the course staff approves them.</li>
-<li>Never commit confidential data, passwords, API keys, or other secrets.</li>
-<li>Keep <code>main</code> usable. Use a short-lived branch to test an important alternative.</li>
-<li>Ask the instructor or TA before you rewrite published history with <code>git reset --hard</code> or a force push.</li>
-</ul>
-</section>
+<section id="review-and-save-your-work" class="level2">
+<h2 class="anchored" data-anchor-id="review-and-save-your-work">7. Review and save your work</h2>
+<p><strong>Purpose:</strong> Check what changed and save the intended changes to GitHub. Do this after leaving the container, where your GitHub SSH key is available.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$HOME</span><span class="st">/course/project&quot;</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add path/to/changed-file</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--staged</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Describe the completed change&quot;</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>If you chose a different project folder, use it in the <code>cd</code> command. Replace <code>path/to/changed-file</code> with the file you want to save. See the <a href="../github-memo/github-memo.html">GitHub memo</a> for more detail.</p>
 </section>
 
 </main>

@@ -5,6 +5,7 @@ engine: markdown
 format:
   html:
     embed-resources: true
+    format-links: false
     toc: false
     link-external-newwindow: true
     include-in-header:
@@ -88,7 +89,7 @@ ssh -T git@github.com
 
 If asked to accept GitHub's identity, compare its fingerprint (the displayed identifier) with [GitHub's published fingerprints](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints). A successful test says you authenticated and that GitHub does not provide shell access. That is normal.
 
-Create your personal repository using the [GitHub memo](github-memo.html). On its GitHub page, select **Code → SSH** and copy the URL. Replace the name and email below, then paste the URL when prompted:
+Create your personal repository using the [GitHub memo](../github-memo/github-memo.html). On its GitHub page, select **Code → SSH** and copy the URL. Replace the name and email below, then paste the URL when prompted:
 
 ```bash
 git config --global user.name "Your Name"
@@ -306,4 +307,4 @@ git commit -m "Describe the completed change"
 git push
 ```
 
-If you chose a different project folder, use it in the `cd` command. Replace `path/to/changed-file` with the file you want to save. See the [GitHub memo](github-memo.html) for more detail.
+If you chose a different project folder, use it in the `cd` command. Replace `path/to/changed-file` with the file you want to save. See the [GitHub memo](../github-memo/github-memo.html) for more detail.

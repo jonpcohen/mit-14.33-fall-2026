@@ -56,7 +56,7 @@ You will also create and correct three safe mistakes. Each mistake will occur at
 
 ## Before you start
 
-Complete the [GitHub setup and course workflow](github-memo.html) first. You must have:
+Complete the [GitHub setup and course workflow](../github-memo/github-memo.html) first. You must have:
 
 - a personal course repository named `fa26-1433-YOUR-KERBEROS`;
 - a local clone of that repository; and
